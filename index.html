@@ -473,6 +473,20 @@ body.light-mode .setting-value{color:#24496e}
 .storage-file-actions{display:flex;gap:5px;flex-shrink:0}
 .storage-file-actions button{min-height:30px;padding:5px 8px;font-size:10px}
 @media(max-width:640px){.practice-chart{height:250px;min-height:220px}.storage-file{align-items:flex-start;flex-direction:column}.storage-file-actions{width:100%}}
+
+.strategy-hub .strategy-progress{display:grid;gap:8px;margin:14px 0;padding:12px;background:#0b131c;border:1px solid #263849;border-radius:6px;font:11px ui-monospace,monospace;color:#d6b66e}
+.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.strategy-lesson{background:#0b141d;border:1px solid #2a4052;border-radius:6px;padding:12px;min-width:0}
+.strategy-lesson[open]{border-color:#4a7895}
+.strategy-lesson summary{cursor:pointer;display:flex;flex-direction:column;gap:5px;color:#dceaf3;font:700 12px ui-monospace,monospace;list-style:none}
+.strategy-lesson summary::-webkit-details-marker{display:none}
+.strategy-lesson summary small{color:#8298aa;font:10px ui-monospace,monospace}
+.strategy-lesson p,.strategy-lesson li{font-size:12px;line-height:1.65;color:#c1ced9}
+.strategy-lesson ul{padding-left:18px}
+.strategy-check-label{display:flex;align-items:center;gap:8px;border-top:1px solid #263849;padding-top:10px;margin-top:12px;color:#9fc3d7;font-size:11px}
+.strategy-check{width:auto!important;margin:0!important;accent-color:#59a7cf}
+@media(max-width:760px){.strategy-grid{grid-template-columns:1fr}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./sigma-icon.svg">
@@ -615,17 +629,59 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </div>
 <div class="card">
 <h2>Learning Center</h2>
-<h3>What is EMA?</h3>
-<p class="muted">Exponential Moving Average የቀድሞ የዋጋ መረጃን በክብደት የሚያሳይ አማካይ ነው።</p>
-<h3>What is Fibonacci Retracement?</h3>
-<p class="muted">በሁለት የዋጋ ነጥቦች መካከል የሚታዩ የመመለሻ መጠኖችን ለማጥናት የሚረዳ መሳሪያ ነው።</p>
-<h3>What is Risk Management?</h3>
-<p class="muted">Risk management ማለት አደጋን መለየት፣ መለካት እና መቆጣጠር ላይ የሚያተኩር የትምህርት መርህ ነው።</p>
-<h3>What is a Trading Journal?</h3>
-<p class="muted">የተማርከውን፣ የተመለከትከውን እና የተሳሳትከውን ለመመዝገብ የሚረዳ ማስታወሻ ነው።</p>
+<h3>Core Learning Concepts / መሠረታዊ ጽንሰ-ሐሳቦች</h3>
+<p class="muted">EMA የቀድሞ የዋጋ መረጃን የሚያጠቃልል አማካይ ነው። Fibonacci Retracement የመመለሻ መጠኖችን ያጠናል። Risk Management አደጋን መለየትና መለካት ላይ ያተኩራል። Trading Journal ምልከታንና ትምህርትን ይመዘግባል።</p>
 </div>
 </section>
 
+
+
+<div class="card strategy-hub">
+<h2>Strategy Learning Center / የስትራቴጂ ትምህርት ማዕከል</h2>
+<p class="muted">Bilingual lessons · English + አማርኛ · Educational study only. No live signals or trade execution.</p>
+<div class="strategy-progress"><b id="strategyProgressText">0 / 9 lessons reviewed</b><div class="bar"><span id="strategyProgressBar" style="width:0%"></span></div></div>
+<div class="strategy-grid">
+<details class="strategy-lesson" open><summary>01 · ICT Concepts <small>Inner Circle Trader</small></summary>
+<p><b>English:</b> ICT is an educator-led framework discussing market structure, liquidity, displacement, Fair Value Gaps and time-based context.</p><p><b>አማርኛ:</b> ICT የዋጋ አወቃቀር፣ Liquidity፣ Displacement፣ FVG እና የጊዜ ክፍሎችን የሚያጠና የትምህርት ማዕቀፍ ነው።</p>
+<ul><li><b>Liquidity:</b> ከታወቁ High/Low አጠገብ የሚገመቱ የትዕዛዝ ስብስቦች።</li><li><b>FVG:</b> በሶስት ሻማዎች መካከል የሚታይ የዋጋ አለመመጣጠን።</li><li><b>Displacement:</b> ጠንካራ አቅጣጫዊ የዋጋ እንቅስቃሴ።</li><li><b>Kill Zones:</b> በICT ትምህርት የሚጠቀሱ የጊዜ መስኮቶች።</li></ul>
+<p class="muted">These labels are interpretations, not proof of what institutions actually did.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="ict"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>02 · Smart Money Concepts (SMC) <small>Structure · Liquidity · Zones</small></summary>
+<p><b>English:</b> SMC is a broad chart-reading vocabulary built around structure, liquidity, order blocks and imbalances. It overlaps with ICT.</p><p><b>አማርኛ:</b> SMC የገበያ መዋቅርን፣ Liquidityን፣ Order Blockን እና Imbalanceን ለማጥናት የሚረዳ የቻርት ቃላት ስብስብ ነው።</p>
+<ul><li><b>BOS:</b> በነባር አቅጣጫ የቀድሞ Swing ነጥብ መሻገር።</li><li><b>CHoCH:</b> ከነባሩ አቅጣጫ ተቃራኒ የመዋቅር ለውጥ ምልክት።</li><li><b>Order Block:</b> ከጠንካራ የዋጋ እንቅስቃሴ በፊት የሚመረጥ የሻማ ክልል።</li><li><b>Premium/Discount:</b> የአንድ ክልል የላይኛውና የታችኛው ግማሽ።</li></ul>
+<p class="muted">SMC has no single universal rulebook; charts do not reveal participant identity.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="smc"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>03 · Opening Candle / Opening Range (OC) <small>Session context · Range study</small></summary>
+<p><b>English:</b> Opening Range study records the high and low formed during a defined opening period and observes later candles relative to that range.</p><p><b>አማርኛ:</b> Opening Range በተወሰነ የመክፈቻ ጊዜ የተፈጠሩትን High እና Low በመመዝገብ ቀጣይ ሻማዎችን የሚያጠና ሞዴል ነው።</p>
+<ul><li>Define the session and observation window / የጊዜ ክፍሉን መለየት።</li><li>Record the opening range high and low / High እና Low መመዝገብ።</li><li>Study false breaks, closes and retests using historical or synthetic examples / በታሪካዊ ወይም ሰው ሰራሽ ምሳሌዎች መመርመር።</li></ul>
+<p class="muted">Session times vary by market and timezone. A range break does not guarantee continuation.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="oc"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>04 · Price Action <small>Structure · Candles · Levels</small></summary>
+<p><b>English:</b> Price Action studies price movement directly through swing highs/lows, trend structure, support/resistance and candle formations.</p><p><b>አማርኛ:</b> Price Action የዋጋ እንቅስቃሴን በSwing High/Low፣ Trend፣ Support/Resistance እና የሻማ ቅርጾች ያጠናል።</p>
+<ul><li><b>HH/HL:</b> Higher High / Higher Low — ከፍ የሚል መዋቅር።</li><li><b>LH/LL:</b> Lower High / Lower Low — ዝቅ የሚል መዋቅር።</li><li><b>Support/Resistance:</b> ቀድሞ ምላሽ የታየባቸው ክልሎች።</li><li>Doji, Engulfing and Pin Bar are candle-shape labels.</li></ul>
+<p class="muted">A candle pattern alone cannot predict the next move.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="priceaction"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>05 · Fibonacci Study <small>Retracement · Extension</small></summary>
+<p><b>English:</b> Fibonacci tools divide a selected price swing into proportional reference levels. Retracements study pullbacks; extensions measure possible distances.</p><p><b>አማርኛ:</b> Fibonacci የተመረጠ የዋጋ እንቅስቃሴን በመጠን ይከፋፍላል። Retracement የመመለሻ ደረጃዎችን፣ Extension ተጨማሪ ርቀትን ለማጥናት ይረዳል።</p>
+<ul><li>Common references: 38.2%, 50%, 61.8%, 78.6%.</li><li>50% is a midpoint reference, not a Fibonacci ratio.</li><li>Different swing anchors create different levels.</li></ul><p class="muted">Levels are references, not guaranteed reversal points.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="fibonacci"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>06 · Wyckoff Method <small>Accumulation · Distribution</small></summary>
+<p><b>English:</b> Wyckoff studies trading ranges, supply/demand and phases commonly called accumulation, markup, distribution and markdown.</p><p><b>አማርኛ:</b> Wyckoff የዋጋ ክልሎችን፣ Supply/Demandን እና Accumulation፣ Markup፣ Distribution፣ Markdown የሚባሉ ደረጃዎችን ያጠናል።</p>
+<ul><li>Study range boundaries and changing price behaviour.</li><li>Learn Spring, Upthrust, Sign of Strength and Sign of Weakness.</li><li>Compare more than one historical example.</li></ul><p class="muted">Phase labels can be ambiguous, especially before a range is complete.</p><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="wyckoff"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>07 · Trend & Multi-Timeframe Analysis <small>Context · Timeframes</small></summary>
+<p><b>English:</b> Multi-timeframe study compares broad structure on a higher timeframe with detailed behaviour on a lower timeframe. EMA summarizes past data; it does not forecast with certainty.</p><p><b>አማርኛ:</b> Multi-Timeframe Analysis በትልቅ Timeframe የሚታየውን መዋቅር ከትንሽ Timeframe ዝርዝር ምልከታ ጋር ያነጻጽራል። EMA ያለፈውን መረጃ ያጠቃልላል እንጂ ወደፊትን አያረጋግጥም።</p>
+<ul><li>Separate broad context from short-term noise.</li><li>Record when timeframes disagree.</li><li>Compare indicator readings with raw price data.</li></ul><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="mtf"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>08 · Volume & Indicator Literacy <small>Volume · RSI · ATR · ADX</small></summary>
+<p><b>English:</b> Volume measures activity reported by a provider or exchange. RSI summarizes recent gains/losses; ATR estimates recent range; ADX summarizes trend strength, not direction.</p><p><b>አማርኛ:</b> Volume የግብይት እንቅስቃሴን ያሳያል። RSI ጭማሪና ቅናሽን ያነጻጽራል፤ ATR የዋጋ ክልልን ይገምታል፤ ADX የTrend ጥንካሬን ያጠቃልላል እንጂ አቅጣጫውን አይነግርም።</p>
+<ul><li>Learn each indicator's calculation and limitations.</li><li>Compare indicators with raw price data.</li><li>Avoid overfitting and redundant indicators.</li></ul><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="indicators"> Reviewed / አጥንቻለሁ</label></details>
+<details class="strategy-lesson"><summary>09 · Research, Backtesting & Journaling <small>Evidence · Review</small></summary>
+<p><b>English:</b> A strategy is a testable set of definitions. Good research records sample size, costs, assumptions, losing and winning outcomes, and checks data not used to create the rules.</p><p><b>አማርኛ:</b> Strategy ሊፈተን የሚችል የተገለጸ ደንብ ስብስብ ነው። ጥናት የምሳሌ ብዛትን፣ ወጪዎችን፣ ግምቶችን እና ሁሉንም ውጤቶች መመዝገብ አለበት።</p>
+<ul><li>Define rules before reviewing results.</li><li>Separate development data from validation data.</li><li>Record limitations and mistakes.</li><li>Simulation does not promise future results.</li></ul><label class="strategy-check-label"><input class="strategy-check" type="checkbox" data-strategy="research"> Reviewed / አጥንቻለሁ</label></details>
+</div></div>
+<div class="card"><h2>Strategy Knowledge Check / የእውቀት ሙከራ</h2>
+<form id="strategyQuiz">
+<div class="check"><b>1. BOS usually describes / BOS ምንን ይገልጻል?</b><label><input type="radio" name="sq1" value="a" style="width:auto"> A relevant swing break / የSwing ነጥብ መሻገር</label><label><input type="radio" name="sq1" value="b" style="width:auto"> A guaranteed future move / የተረጋገጠ ውጤት</label></div>
+<div class="check"><b>2. Fibonacci retracement gives / Fibonacci ምን ይሰጣል?</b><label><input type="radio" name="sq2" value="a" style="width:auto"> Guaranteed turns / የተረጋገጡ መመለሻዎች</label><label><input type="radio" name="sq2" value="b" style="width:auto"> Proportional reference levels / የመጠን መለኪያዎች</label></div>
+<div class="check"><b>3. Does FVG prove institutional orders? / FVG የተቋማትን ትዕዛዝ ያረጋግጣል?</b><label><input type="radio" name="sq3" value="a" style="width:auto"> Yes / አዎ</label><label><input type="radio" name="sq3" value="b" style="width:auto"> No, it is a chart interpretation / አይደለም፣ የቻርት ትርጓሜ ነው</label></div>
+<div class="check"><b>4. Out-of-sample testing helps / Out-of-sample ሙከራ ለምን ይጠቅማል?</b><label><input type="radio" name="sq4" value="a" style="width:auto"> Check results beyond development data / ከተገነባበት ዳታ ውጭ መፈተሽ</label><label><input type="radio" name="sq4" value="b" style="width:auto"> Guarantee results / ውጤትን ማረጋገጥ</label></div>
+<button class="primary" type="submit">Check answers / መልሶችን አረጋግጥ</button></form>
+<p class="muted" id="strategyQuizResult" role="status">Answer all 4 questions / 4ቱንም ጥያቄዎች መልስ።</p></div>
+<div class="card"><h2>Research Note / አስፈላጊ ማስታወሻ</h2><p class="muted">ICT and SMC terminology varies by educator. Chart patterns cannot prove who placed orders. Treat each model as a hypothesis to study, not as a guaranteed edge or instruction to trade. / ICT እና SMC ቃላት እንደ አስተማሪው ሊለያዩ ይችላሉ። የቻርት ቅርጾች ትዕዛዙን ማን እንዳስገባ አያረጋግጡም።</p></div>
 
 <section id="practice" class="page">
 <div class="card">
@@ -1298,6 +1354,26 @@ void renderPracticeSessions();
 void renderQuizResults();
 void loadLearningFiles();
 }
+
+
+/* Strategy Learning Center: local-only lesson progress and knowledge check */
+(function initStrategyLearning(){
+ const boxes=[...document.querySelectorAll('.strategy-check')],key='sigmaStrategyProgressV1';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(error){}
+ function paint(){const done=boxes.filter(x=>x.checked).length,total=boxes.length||9;
+  if($('strategyProgressBar'))$('strategyProgressBar').style.width=Math.round(done/total*100)+'%';
+  if($('strategyProgressText'))$('strategyProgressText').textContent=done+' / '+total+' lessons reviewed';}
+ boxes.forEach(box=>{box.checked=!!saved[box.dataset.strategy];box.addEventListener('change',()=>{
+  const next={};boxes.forEach(x=>{if(x.checked)next[x.dataset.strategy]=true;});
+  try{localStorage.setItem(key,JSON.stringify(next));}catch(error){}paint();
+ });});paint();
+ const form=$('strategyQuiz');if(form)form.addEventListener('submit',event=>{
+  event.preventDefault();const data=new FormData(form),answers={sq1:'a',sq2:'b',sq3:'b',sq4:'a'},keys=Object.keys(answers);
+  if(keys.some(k=>!data.get(k))){$('strategyQuizResult').textContent='Please answer all 4 questions / እባክህ 4ቱንም ጥያቄዎች መልስ።';return;}
+  const score=keys.filter(k=>data.get(k)===answers[k]).length;
+  $('strategyQuizResult').textContent='Learning score: '+score+' / 4. This is a knowledge check, not trading performance. / የትምህርት ውጤት፦ '+score+' / 4።';
+ });
+})();
 
 /* Educational candlestick chart: deterministic synthetic data only */
 let sigmaChartInstance=null;
