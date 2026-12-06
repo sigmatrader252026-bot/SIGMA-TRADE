@@ -35,7 +35,7 @@ small,.muted,.small{font-size:13px;color:var(--muted)}
 .lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .lesson-btn{text-align:left;min-height:90px;background:#1d3554;border:1px solid #34577f}
 .lesson-btn strong{display:block;color:var(--gold);margin-bottom:5px}
-.lesson-image{width:100%;max-height:300px;object-fit:contain;background:#0b1423;border:1px solid #435a79;border-radius:12px;margin:10px 0}
+.lesson-visual{min-height:190px;border:1px solid #34577f;border-radius:12px;margin:10px 0;padding:22px;background:linear-gradient(135deg,#0b1423,#142b49);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}.lesson-visual strong{color:#e9b949;font-size:18px}.lesson-visual span{color:#aab6cc;font-size:13px}.visual-bars{height:85px;display:flex;align-items:center;gap:17px}.visual-bars i{display:block;width:13px;height:35px;background:#087cff;border-radius:3px;box-shadow:0 -13px 0 -4px #16c784,0 13px 0 -4px #ff5364}.visual-bars i:nth-child(even){height:58px;background:#16c784}.visual-bars i:nth-child(3n){height:24px;background:#e9b949}\n.lesson-image{width:100%;max-height:300px;object-fit:contain;background:#0b1423;border:1px solid #435a79;border-radius:12px;margin:10px 0}
 .lesson-image.hidden{display:none}
 .lesson-text{white-space:pre-line;line-height:1.8}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -351,8 +351,7 @@ function openLesson(i,scroll=true){
  const n=String(i+1).padStart(2,"0");
  box.innerHTML=`
  <h2>${n}. ${l[lang]}</h2>
- <img class="lesson-image" src="lesson-${n}.png" alt="${l.en} illustration"
- onerror="this.classList.add('hidden')">
+ <div class="lesson-visual"><div class="visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>${l.en}</strong><span>${t("Illustration coming soon","የትምህርት ሥዕል")}</span></div>
  <p class="lesson-text">${l[lang==="en"?"bodyEn":"bodyAm"]}</p>
  <h3>${t("Example","ምሳሌ")}</h3>
  <p>${l[lang==="en"?"exampleEn":"exampleAm"]}</p>
