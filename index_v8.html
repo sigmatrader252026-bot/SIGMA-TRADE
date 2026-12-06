@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
-<meta name="description" content="SIGMA TRADER V8 - Bilingual Educational Trading Academy">
-<title>SIGMA TRADER V8</title>
+<meta name="description" content="SIGMA TRADER V9 - Bilingual Educational Trading Academy">
+<title>SIGMA TRADER V9</title>
 <style>
 :root{
  --bg:#0b0c0e;--panel:#15171b;--panel2:#1c1f24;
@@ -74,7 +74,7 @@ footer{text-align:center;padding:25px;color:var(--muted);
 <header>
  <div class="top">
   <div>
-   <div class="brand">SIGMA TRADER <span class="gold">V8</span></div>
+   <div class="brand">SIGMA TRADER <span class="gold">V9</span></div>
    <div class="tag">LEARN • PRACTICE • REVIEW</div>
   </div>
   <button id="langBtn" onclick="toggleLanguage()">አማርኛ</button>
@@ -163,7 +163,7 @@ footer{text-align:center;padding:25px;color:var(--muted);
   <p data-en="Describe what you observe: direction, higher highs, lower lows, or sideways movement."
   data-am="የተመለከትከውን ግለጽ፦ አቅጣጫ፣ ከፍ ያሉ ጫፎች፣ ዝቅ ያሉ ጫፎች ወይም ወደ ጎን የሚንቀሳቀስ ገበያ።">
   Describe what you observe: direction, higher highs, lower lows, or sideways movement.</p>
-  <textarea id="observation" placeholder="Write your observation..."></textarea>
+  <textarea id="observation" placeholder="Write your observation..." data-placeholder-en="Write your observation..." data-placeholder-am="ምልከታህን ጻፍ..."></textarea>
   <button class="primary" onclick="savePractice()" data-en="Save Practice Session" data-am="የልምምድ ጊዜውን አስቀምጥ">Save Practice Session</button>
   <p id="practiceFeedback"></p>
  </div>
@@ -173,9 +173,9 @@ footer{text-align:center;padding:25px;color:var(--muted);
  <h1 data-en="Learning Journal" data-am="የትምህርት ማስታወሻ">Learning Journal</h1>
  <div class="card">
   <label data-en="Entry title" data-am="የማስታወሻ ርዕስ">Entry title</label>
-  <input id="journalTitle" placeholder="Example: Understanding Market Structure">
+  <input id="journalTitle" placeholder="Example: Understanding Market Structure" data-placeholder-en="Example: Understanding Market Structure" data-placeholder-am="ምሳሌ፦ የገበያ መዋቅርን መረዳት">
   <label data-en="Your notes" data-am="ማስታወሻህ">Your notes</label>
-  <textarea id="journalBody" placeholder="What did you learn today?"></textarea>
+  <textarea id="journalBody" placeholder="What did you learn today?" data-placeholder-en="What did you learn today?" data-placeholder-am="ዛሬ ምን ተማርክ?"></textarea>
   <button class="primary" onclick="saveJournal()" data-en="Save Entry" data-am="አስቀምጥ">Save Entry</button>
   <p id="journalFeedback"></p>
  </div>
@@ -195,7 +195,7 @@ footer{text-align:center;padding:25px;color:var(--muted);
  <div class="card">
   <h3 data-en="Weekly Reflection" data-am="የሳምንቱ ግምገማ">Weekly Reflection</h3>
   <label data-en="Which topic did you understand best?" data-am="በጣም የተረዳኸው ርዕስ የትኛው ነው?">Which topic did you understand best?</label>
-  <textarea id="reflection" placeholder="Write your reflection..."></textarea>
+  <textarea id="reflection" placeholder="Write your reflection..." data-placeholder-en="Write your reflection..." data-placeholder-am="ግምገማህን ጻፍ..."></textarea>
   <button onclick="saveReflection()" data-en="Save Reflection" data-am="ግምገማውን አስቀምጥ">Save Reflection</button>
   <p id="reflectionFeedback"></p>
  </div>
@@ -203,7 +203,7 @@ footer{text-align:center;padding:25px;color:var(--muted);
 </main>
 
 <footer>
- SIGMA TRADER V8 • EDUCATIONAL MARKET LAB<br>
+ SIGMA TRADER V9 • EDUCATIONAL MARKET LAB<br>
  Educational / Simulation Only • No financial advice • No live trading
 </footer>
 
@@ -325,6 +325,11 @@ const questions=[
 let qIndex=0,score=0,answered=false;
 
 function t(en,am){return lang==="am"?am:en}
+function updatePlaceholders(){
+ document.querySelectorAll("[data-placeholder-en]").forEach(el=>{
+  el.placeholder=el.dataset["placeholder"+(lang==="en"?"En":"Am")];
+ });
+}
 function toggleLanguage(){
  lang=lang==="en"?"am":"en";
  localStorage.setItem("sigma8_lang",lang);
@@ -333,6 +338,7 @@ function toggleLanguage(){
  document.querySelectorAll("[data-en]").forEach(el=>{
   el.textContent=el.dataset[lang];
  });
+ updatePlaceholders();
  renderLessons();
  if(!document.getElementById("lessonDetail").classList.contains("hidden"))openLesson(currentLesson,false);
  renderQuestion();
@@ -444,7 +450,7 @@ function drawChart(){
   ctx.fillRect(x-5,y(v)-5,10,10);
  });
  ctx.fillStyle="#d6ad55";ctx.font="14px Arial";
- ctx.fillText("SYNTHETIC PRACTICE DATA",20,20);
+ ctx.fillText(t("SYNTHETIC PRACTICE DATA","ሰው ሰራሽ የልምምድ መረጃ"),20,20);
 }
 function newChart(){drawChart()}
 function savePractice(){
@@ -498,7 +504,7 @@ function saveReflection(){
  document.getElementById("reflectionFeedback").textContent=t("Reflection saved on this device.","ግምገማው በዚህ መሣሪያ ላይ ተቀምጧል።");
 }
 function downloadReport(){
- const text=`SIGMA TRADER V8 - LEARNING REPORT
+ const text=`SIGMA TRADER V9 - LEARNING REPORT
 Lessons completed: ${completed.length}/10
 Best quiz score: ${best}%
 Journal entries: ${notes.length}
@@ -508,13 +514,14 @@ Reflection: ${reflection}
 Educational / Simulation Only`;
  const blob=new Blob([text],{type:"text/plain"});
  const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="SIGMA_TRADER_V8_Report.txt";a.click();
+ const a=document.createElement("a");a.href=url;a.download="SIGMA_TRADER_V9_Report.txt";a.click();
  URL.revokeObjectURL(url);
 }
 function init(){
  document.documentElement.lang=lang;
  document.getElementById("langBtn").textContent=lang==="en"?"አማርኛ":"English";
  document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ updatePlaceholders();
  renderLessons();renderQuestion();renderJournal();updateDashboard();updateReport();
 }
 init();
