@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<meta name="description" content="SIGMA TRADER educational market analysis and risk calculator">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SIGMA TRADER</title>
+<style>
+:root{--bg:#101216;--panel:#1c2026;--panel2:#252a31;--gold:#e6c16b;--muted:#a6abb4;--line:#343a43;--green:#69c99a;--red:#ed8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:720px;margin:auto;padding:18px 15px 90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 18px}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold);font-size:23px}.sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+.pill{border:1px solid #567a66;color:var(--green);border-radius:30px;padding:6px 10px;font-size:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171a20;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px max(8px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{max-width:170px;flex:1;background:transparent;border:0;color:var(--muted);padding:10px 4px;border-radius:10px;font-size:12px}
+nav button.active{background:#302a1d;color:var(--gold)}
+h1{font-size:21px;margin:10px 0 6px}h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+p,.hint{color:var(--muted);font-size:13px;line-height:1.55}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);padding:13px;border-radius:12px}.label{font-size:11px;color:var(--muted)}.value{font-size:20px;font-weight:750;margin-top:7px}
+select,input,textarea{width:100%;background:#11151a;border:1px solid var(--line);color:#fff;border-radius:10px;padding:12px;font-size:15px;margin:6px 0 12px}
+button.primary{width:100%;border:0;border-radius:11px;background:var(--gold);color:#171717;font-weight:800;padding:13px;font-size:14px}
+.signal{font-size:22px;font-weight:900;color:var(--gold)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hidden{display:none!important}.tag{font-size:11px;border-radius:30px;padding:5px 9px;background:#34302a;color:var(--gold)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{text-align:center;color:#717782;font-size:10px;padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">SIGMA TRADER</div><div class="sub">DISCIPLINE • PRECISION • ANALYSIS</div></div><span class="pill">DEMO V1</span></header>
+
+<section id="dashboard">
+<h1>ዋና ዳሽቦርድ</h1><p>የትንተና መሳሪያዎችህ በአንድ ቦታ።</p>
+<div class="card">
+<div class="row"><h2>የገበያ ምርጫ</h2><span class="tag">SIMULATION</span></div>
+<select id="asset"><option>XAUUSD — Gold</option><option>BTCUSD — Bitcoin</option><option>EURUSD</option></select>
+<div class="grid">
+<div class="metric"><div class="label">የመረጃ ሁኔታ</div><div class="value">OFFLINE</div></div>
+<div class="metric"><div class="label">Signal</div><div class="value" id="dashSignal">WAIT</div></div>
+</div>
+<p>ማስታወሻ፦ ይህ ስሪት Live የገበያ ዋጋ አያሳይም።</p>
+</div>
+<div class="card"><h2>የS-GOLD ስትራቴጂ</h2>
+<div class="row"><span>H1 Trend</span><span class="tag">EMA 20 / 50</span></div><hr>
+<div class="row"><span>M5 Pullback</span><span class="tag">CHECK</span></div><hr>
+<div class="row"><span>Fibonacci</span><span class="tag">50%–61.8%</span></div><hr>
+<div class="row"><span>Confirmation</span><span class="tag">Candle close / BOS</span></div>
+</div>
+<div class="card"><h2>የትንተና ውጤት</h2><div class="signal">WAIT</div><p>Live data እና ማረጋገጫ እስኪገናኙ ድረስ የትሬድ ምልክት አይሰጥም።</p></div>
+</section>
+
+<section id="analysis" class="hidden">
+<h1>የStrategy Checklist</h1><p>የገበያ ትንተናን በእጅ ለመመዝገብ። ይህ ራሱ የBUY/SELL ምክር አይደለም።</p>
+<div class="card">
+<h2>የጊዜ ክፈፍ</h2><label class="label" for="tf">Timeframe</label><select id="tf"><option>M5</option><option>M15</option><option>H1</option><option>H4</option></select>
+<label><input type="checkbox" class="check" style="width:auto"> H1 trend ተመርምሯል</label><hr>
+<label><input type="checkbox" class="check" style="width:auto"> M5 pullback ታይቷል</label><hr>
+<label><input type="checkbox" class="check" style="width:auto"> Fibonacci 50%–61.8% ተመርምሯል</label><hr>
+<label><input type="checkbox" class="check" style="width:auto"> Candle close / BOS ማረጋገጫ አለ</label>
+<button class="primary" id="checkBtn">Checklist አረጋግጥ</button><p id="checkResult" aria-live="polite">ሁሉንም ነጥቦች ካረጋገጥክ በኋላ ውጤቱን ተመልከት።</p>
+</div>
+</section>
+
+<section id="risk" class="hidden">
+<h1>Risk Calculator</h1><p>የልምምድ ስሌት። የLot size ለማወቅ የBroker contract size እና tick value ያስፈልጋሉ።</p>
+<div class="card">
+<label class="label" for="balance">Account balance (USD)</label><input id="balance" type="number" min="0" step="0.01" value="1000">
+<label class="label" for="risk">Risk (%)</label><input id="risk" type="number" min="0" max="100" step="0.1" value="1">
+<label class="label" for="sl">Stop-loss distance (price units)</label><input id="sl" type="number" min="0" step="0.01" value="5">
+<div class="metric"><div class="label">የተገመተ የRisk ገንዘብ</div><div class="value" id="riskAmount">$10.00</div></div>
+<p id="riskNote">ይህ የገንዘብ መጠን ብቻ ነው፤ የተመከረ የትሬድ መጠን አይደለም።</p>
+</div>
+</section>
+
+<section id="journal" class="hidden">
+<h1>Trading Journal</h1><p>ለልምምድ ማስታወሻህን በዚህ ጻፍ።</p>
+<div class="card"><label class="label" for="notes">የትንተና ማስታወሻ</label><textarea id="notes" rows="7" placeholder="ለምሳሌ፦ H1 trend... M5 pullback..."></textarea><button class="primary" id="saveNotes">በዚህ መሳሪያ ላይ አስቀምጥ</button><p id="saveStatus" aria-live="polite"></p><p class="hint">ማስታወሻው በዚህ browser ውስጥ ብቻ ይቀመጣል።</p></div>
+</section>
+<footer>ለትምህርትና ለDemo ብቻ። የትርፍ ዋስትና የለም።</footer>
+</main>
+<nav>
+<button class="active" data-tab="dashboard">⌂<br>ዋና</button>
+<button data-tab="analysis">⌁<br>Analysis</button>
+<button data-tab="risk">◈<br>Risk</button>
+<button data-tab="journal">▤<br>Journal</button>
+</nav>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));['dashboard','analysis','risk','journal'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+function calc(){const bal=Math.max(0,Number(document.getElementById('balance').value)||0);const pct=Math.min(100,Math.max(0,Number(document.getElementById('risk').value)||0));document.getElementById('riskAmount').textContent='$'+(bal*pct/100).toFixed(2);}
+['balance','risk','sl'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.getElementById('checkBtn').addEventListener('click',()=>{const n=document.querySelectorAll('.check:checked').length;document.getElementById('checkResult').textContent=n===4?'4/4 ተመርምረዋል። ነገር ግን ይህ ብቻውን የBUY/SELL ምልክት አይደለም።':'የተረጋገጡ ነጥቦች፦ '+n+'/4። ያልተረጋገጡትን አትዝለል።';});
+const notes=document.getElementById('notes');try{notes.value=localStorage.getItem('sigmaNotes')||'';}catch(e){}
+document.getElementById('saveNotes').addEventListener('click',()=>{try{localStorage.setItem('sigmaNotes',notes.value);document.getElementById('saveStatus').textContent='ተቀምጧል።';}catch(e){document.getElementById('saveStatus').textContent='Browser storage አልተፈቀደም።';}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
