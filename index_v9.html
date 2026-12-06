@@ -4,23 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#090d18">
 <meta name="description" content="SIGMA TRADER V9 - Bilingual Educational Trading Academy">
 <title>SIGMA TRADER V9</title>
 <style>
 :root{--bg:#090d18;--panel:#131d30;--panel2:#17243a;--gold:#e9b949;--blue:#087cff;--green:#16c784;--red:#ff5364;--text:#f3f6ff;--muted:#aab6cc;--line:#293b58;--white:#f3f6ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:linear-gradient(120deg,#101b31,#172b49);border-bottom:2px solid var(--gold)}
+header{padding:20px;text-align:center;background:linear-gradient(120deg,#101b31,#172b49);border-bottom:2px solid var(--blue)}
 .brand{color:var(--gold);font-size:28px;font-weight:900;letter-spacing:1px}
 .tag{color:var(--muted);font-size:13px;letter-spacing:1px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 button,select{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:3px;font-family:Arial,sans-serif}
 button:hover{filter:brightness(.92)}
-button.secondary{background:#28364d;color:white}
-button.gold,.primary{background:#a77b20;color:white;border-color:#a77b20}
+button.secondary{background:#1d3554;color:white}
+button.gold,.primary{background:var(--blue);color:white;border:1px solid var(--blue)}
 button:disabled{opacity:.45}
-nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#101827;position:sticky;top:0;z-index:5;border-bottom:1px solid #293b58}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#101827;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--blue)}
 nav button{white-space:nowrap}
 main{max-width:1050px;margin:auto;padding:14px}
 h1,h2,h3{color:var(--gold);line-height:1.3}
@@ -28,12 +28,12 @@ h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
 p{color:var(--text)}
 small,.muted,.small{font-size:13px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid #293b58;border-radius:14px;padding:16px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid #293b58;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,80,180,.08)}
 .stat{background:#0c1729;padding:14px;border-radius:10px;text-align:center;color:var(--gold);font-size:24px;font-weight:bold}
 .progress{height:10px;background:#26354b;border-radius:20px;overflow:hidden;margin:10px 0}
 .progress span{display:block;height:100%;background:var(--green);width:0}
 .lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.lesson-btn{text-align:left;min-height:90px;background:#28364d}
+.lesson-btn{text-align:left;min-height:90px;background:#1d3554;border:1px solid #34577f}
 .lesson-btn strong{display:block;color:var(--gold);margin-bottom:5px}
 .lesson-image{width:100%;max-height:300px;object-fit:contain;background:#0b1423;border:1px solid #435a79;border-radius:12px;margin:10px 0}
 .lesson-image.hidden{display:none}
@@ -43,9 +43,9 @@ input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px
 textarea{min-height:110px;resize:vertical}
 .gold{color:var(--gold)}
 .question{padding:14px 0;border-bottom:1px solid var(--line)}
-.option{display:block;width:100%;text-align:left;margin:9px 0;background:#1d2c43;padding:13px;border-radius:9px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#1d3554;padding:13px;border-radius:9px;border:1px solid #34577f}
 .feedback{color:var(--green);font-weight:bold}
-canvas{width:100%;height:260px;background:#081321;border:1px solid var(--line);border-radius:10px}
+canvas{width:100%;height:260px;background:#081321;border:1px solid #34577f;border-radius:10px}
 footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
 .hidden{display:none!important}
 @media(max-width:500px){.brand{font-size:22px}main{padding:13px 10px 45px}h1{font-size:24px}.card{padding:13px}}
