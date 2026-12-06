@@ -1,495 +1,523 @@
 
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="SIGMA TRADER V8 - Bilingual Educational Trading Academy">
 <title>SIGMA TRADER V8</title>
 <style>
 :root{
- --bg:#090d18;--panel:#131d30;--gold:#e9b949;
- --blue:#087cff;--green:#16c784;--red:#ff5364;
- --text:#f3f6ff;--muted:#aab6cc;
+ --bg:#0b0c0e;--panel:#15171b;--panel2:#1c1f24;
+ --gold:#d6ad55;--gold2:#f4d58a;--muted:#9b9da3;
+ --line:#34302a;--white:#f5f3ed;--green:#66c69a;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;line-height:1.6}
+header{padding:20px 16px;border-bottom:1px solid var(--line);
+ background:linear-gradient(120deg,#171717,#0b0c0e)}
+.brand{color:var(--gold2);font-size:25px;font-weight:900;letter-spacing:2px}
+.tag{color:var(--muted);font-size:11px;letter-spacing:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button,select{background:var(--panel2);color:var(--white);
+ border:1px solid var(--line);border-radius:9px;padding:10px 13px;
+ cursor:pointer;font-weight:600}
+button:hover{border-color:var(--gold);color:var(--gold2)}
+button.active,.primary{background:var(--gold);color:#17130a;border-color:var(--gold)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 14px;
+ border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;font-size:12px}
+main{max-width:1050px;margin:auto;padding:18px 14px 60px}
+h1,h2,h3{line-height:1.25}
+h1{font-size:26px;color:var(--gold2)}
+h2{font-size:21px;color:var(--gold2)}
+h3{font-size:16px;color:var(--gold2)}
+p{color:#d0d0d0}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:16px;margin-bottom:13px}
+.stat{font-size:25px;color:var(--gold2);font-weight:800}
+.progress{height:8px;background:#303238;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lesson-btn{text-align:left;min-height:90px}
+.lesson-btn strong{display:block;color:var(--gold2);margin-bottom:5px}
+.lesson-image{width:100%;max-height:300px;object-fit:contain;
+ background:#090909;border:1px solid var(--line);border-radius:12px;
+ margin:10px 0}
+.lesson-image.hidden{display:none}
+.lesson-text{white-space:pre-line}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+input,textarea{width:100%;background:#101216;color:white;
+ border:1px solid var(--line);border-radius:9px;padding:12px;
+ margin:7px 0;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.gold{color:var(--gold2)}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}
+.option{display:block;width:100%;text-align:left;margin:7px 0}
+.feedback{color:var(--green);font-weight:bold}
+canvas{width:100%;height:260px;background:#0c0e11;
+ border:1px solid var(--line);border-radius:10px}
+footer{text-align:center;padding:25px;color:var(--muted);
+ border-top:1px solid var(--line);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:500px){
+ .brand{font-size:20px}main{padding:13px 10px 45px}
+ h1{font-size:23px}.card{padding:13px}
 }
-header{
- padding:20px;text-align:center;
- background:linear-gradient(120deg,#101b31,#172b49);
- border-bottom:2px solid var(--gold);
-}
-header h1{margin:0;color:var(--gold);font-size:28px}
-header p{color:var(--muted);margin:8px}
-button{
- border:0;border-radius:9px;padding:11px 15px;
- background:var(--blue);color:white;font-weight:bold;
- cursor:pointer;margin:3px;
-}
-button.secondary{background:#28364d}
-button.gold{background:#a77b20}
-button:disabled{opacity:.45}
-nav{
- display:flex;gap:6px;padding:10px;overflow-x:auto;
- background:#101827;position:sticky;top:0;z-index:5;
-}
-nav button{white-space:nowrap}
-main{max-width:1050px;margin:auto;padding:14px}
-.card{
- background:var(--panel);border:1px solid #293b58;
- border-radius:14px;padding:16px;margin-bottom:14px;
-}
-h2,h3{color:var(--gold)}
-.small{font-size:13px;color:var(--muted)}
-.progress{
- height:10px;background:#26354b;border-radius:20px;
- overflow:hidden;margin:10px 0;
-}
-.progress div{height:100%;background:var(--green);width:0}
-.lesson-art{
- height:230px;width:100%;border-radius:12px;
- border:1px solid #435a79;
- background-image:url("lesson-art.png");
- background-size:500% 200%;
- background-repeat:no-repeat;
- margin:12px 0;
-}
-.lesson-title{font-size:22px;color:var(--gold)}
-.lesson-text{
- line-height:1.8;white-space:pre-line;
-}
-.lesson-actions{
- display:flex;justify-content:space-between;
- flex-wrap:wrap;gap:8px;margin-top:15px;
-}
-.tag{
- display:inline-block;padding:5px 9px;
- border-radius:20px;background:#263750;
- color:#bcd9ff;font-size:12px;
-}
-input,textarea{
- width:100%;padding:12px;margin:7px 0;
- border-radius:8px;border:1px solid #40536f;
- background:#0b1423;color:white;font-size:15px;
-}
-textarea{min-height:110px}
-.stat-grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-.stat{
- background:#0c1729;padding:14px;border-radius:10px;
- text-align:center;
-}
-.stat strong{display:block;font-size:24px;color:var(--gold)}
-.option{
- display:block;background:#1d2c43;
- padding:13px;border-radius:9px;margin:9px 0;
- cursor:pointer;
-}
-.option input{width:auto}
-#feedback{font-weight:bold;margin:12px 0}
-canvas{
- width:100%;height:240px;background:#081321;
- border-radius:10px;
-}
-.hidden{display:none}
-footer{text-align:center;color:var(--muted);padding:25px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>SIGMA TRADER V8</h1>
-<p>LEARN • PRACTICE • REVIEW</p>
-<p>Educational Market Learning Academy</p>
-<button class="gold" onclick="setLang('am')">አማርኛ</button>
-<button class="secondary" onclick="setLang('en')">English</button>
+ <div class="top">
+  <div>
+   <div class="brand">SIGMA TRADER <span class="gold">V8</span></div>
+   <div class="tag">LEARN • PRACTICE • REVIEW</div>
+  </div>
+  <button id="langBtn" onclick="toggleLanguage()">አማርኛ</button>
+ </div>
 </header>
 
 <nav>
-<button onclick="show('dashboard')" data-am="ዳሽቦርድ" data-en="Dashboard">ዳሽቦርድ</button>
-<button onclick="show('lessons')" data-am="ትምህርቶች" data-en="Lessons">ትምህርቶች</button>
-<button onclick="show('quiz')" data-am="Quiz" data-en="Quiz">Quiz</button>
-<button onclick="show('practice')" data-am="ልምምድ" data-en="Practice">ልምምድ</button>
-<button onclick="show('journal')" data-am="Journal" data-en="Journal">Journal</button>
-<button onclick="show('report')" data-am="ሪፖርት" data-en="Report">ሪፖርት</button>
+ <button class="active" onclick="showPage('dashboard',this)" data-en="Dashboard" data-am="ዳሽቦርድ">Dashboard</button>
+ <button onclick="showPage('learning',this)" data-en="Learning" data-am="ትምህርት">Learning</button>
+ <button onclick="showPage('quiz',this)" data-en="Quiz" data-am="ፈተና">Quiz</button>
+ <button onclick="showPage('practice',this)" data-en="Practice" data-am="ልምምድ">Practice</button>
+ <button onclick="showPage('journal',this)" data-en="Journal" data-am="ማስታወሻ">Journal</button>
+ <button onclick="showPage('report',this)" data-en="Report" data-am="ሪፖርት">Report</button>
 </nav>
 
 <main>
-
 <section id="dashboard">
-<div class="card">
-<h2 data-am="እንኳን ወደ SIGMA TRADER በደህና መጣህ" data-en="Welcome to SIGMA TRADER">እንኳን ደህና መጣህ</h2>
-<p data-am="ተማር። ተለማመድ። እድገትህን ገምግም።" data-en="Learn. Practice. Review your progress.">ተማር። ተለማመድ።</p>
-<span class="tag">EDUCATIONAL / SIMULATION ONLY</span>
-</div>
-
-<div class="card">
-<h3>Learning Progress</h3>
-<div class="progress"><div id="progressBar"></div></div>
-<div class="stat-grid">
-<div class="stat"><strong id="doneCount">0/10</strong>Lessons</div>
-<div class="stat"><strong id="bestScore">0%</strong>Best Quiz</div>
-<div class="stat"><strong id="noteCount">0</strong>Journal Entries</div>
-<div class="stat"><strong id="sessionCount">0</strong>Practice Sessions</div>
-</div>
-</div>
-<div class="card">
-<h3>Learning Reminder</h3>
-<p>Trading tools do not guarantee future results. Learn to observe uncertainty, understand risk, and avoid treating examples as instructions to trade.</p>
-</div>
+ <h1 data-en="Welcome to SIGMA TRADER" data-am="ወደ SIGMA TRADER እንኳን በደህና መጡ">Welcome to SIGMA TRADER</h1>
+ <p data-en="Your structured educational market-learning academy."
+ data-am="የገበያ እውቀትን በሥርዓት የሚያስተምር የትምህርት መድረክ።">
+ Your structured educational market-learning academy.</p>
+ <div class="card">
+  <span class="gold">MODE</span>
+  <h3>EDUCATIONAL / SIMULATION ONLY</h3>
+  <small data-en="No live prices, broker connection or real trade execution."
+  data-am="የቀጥታ ዋጋ፣ የBroker ግንኙነት ወይም የእውነተኛ ግብይት አፈጻጸም የለም።">
+  No live prices, broker connection or real trade execution.</small>
+ </div>
+ <div class="grid">
+  <div class="card"><small data-en="Lessons completed" data-am="የተጠናቀቁ ትምህርቶች">Lessons completed</small><div class="stat" id="dashLessons">0/10</div></div>
+  <div class="card"><small data-en="Best quiz score" data-am="ምርጥ የፈተና ውጤት">Best quiz score</small><div class="stat" id="dashQuiz">0%</div></div>
+  <div class="card"><small data-en="Journal entries" data-am="የማስታወሻ ብዛት">Journal entries</small><div class="stat" id="dashJournal">0</div></div>
+  <div class="card"><small data-en="Practice sessions" data-am="የልምምድ ጊዜያት">Practice sessions</small><div class="stat" id="dashPractice">0</div></div>
+ </div>
+ <div class="card">
+  <h3 data-en="Learning progress" data-am="የትምህርት እድገት">Learning progress</h3>
+  <div class="progress"><span id="dashProgress"></span></div>
+  <p id="progressLabel">0% completed</p>
+ </div>
+ <div class="card">
+  <h3 data-en="Your learning mission" data-am="የትምህርት ግብህ">Your learning mission</h3>
+  <p data-en="Understand concepts. Observe carefully. Practice patiently. Review what you learn."
+  data-am="ጽንሰ-ሐሳቦችን ተረዳ። በጥንቃቄ ተመልከት። በትዕግስት ተለማመድ። የተማርከውን ገምግም።">
+  Understand concepts. Observe carefully. Practice patiently. Review what you learn.</p>
+ </div>
 </section>
 
-<section id="lessons" class="hidden">
-<div class="card">
-<h2>Complete Learning Path</h2>
-<p class="small">10 illustrated lessons • Amharic + English explanations</p>
-<div id="lessonList"></div>
-</div>
-<div class="card" id="lessonView">
-<div class="small" id="lessonNumber"></div>
-<div class="lesson-title" id="lessonTitle"></div>
-<div class="lesson-art" id="lessonArt"></div>
-<h3>Explanation / ማብራሪያ</h3>
-<div class="lesson-text" id="lessonBody"></div>
-<h3>Example / ምሳሌ</h3>
-<div class="lesson-text" id="lessonExample"></div>
-<h3>Practice / ልምምድ</h3>
-<div class="lesson-text" id="lessonPractice"></div>
-<div class="lesson-actions">
-<button class="secondary" onclick="previousLesson()">Previous</button>
-<button class="gold" onclick="completeLesson()">Mark Complete ✓</button>
-<button onclick="nextLesson()">Next →</button>
-</div>
-</div>
+<section id="learning" class="hidden">
+ <h1 data-en="Complete Learning Path" data-am="ሙሉ የትምህርት መንገድ">Complete Learning Path</h1>
+ <p data-en="Choose a lesson. Read the explanation and complete its practice task."
+ data-am="ትምህርት ምረጥ። ማብራሪያውን አንብብና የልምምድ ሥራውን አጠናቅቅ።">
+ Choose a lesson. Read the explanation and complete its practice task.</p>
+ <div id="lessonList" class="lesson-list"></div>
+ <div id="lessonDetail" class="card hidden"></div>
 </section>
 
 <section id="quiz" class="hidden">
-<div class="card">
-<h2>Knowledge Quiz</h2>
-<p id="quizCounter"></p>
-<h3 id="question"></h3>
-<div id="answers"></div>
-<div id="feedback"></div>
-<button onclick="checkAnswer()">Check Answer</button>
-<button class="secondary" onclick="nextQuestion()">Next Question</button>
-<button class="gold" onclick="restartQuiz()">Restart Quiz</button>
-<p id="quizResult"></p>
-</div>
+ <h1 data-en="Knowledge Quiz" data-am="የእውቀት ፈተና">Knowledge Quiz</h1>
+ <p data-en="Test your understanding of the learning modules."
+ data-am="በትምህርቶቹ ያገኘኸውን ግንዛቤ ፈትሽ።">
+ Test your understanding of the learning modules.</p>
+ <div class="card">
+  <div id="quizArea"></div>
+  <div class="actions">
+   <button class="primary" onclick="nextQuestion()" id="nextBtn">Check / Next</button>
+   <button onclick="restartQuiz()" data-en="Restart Quiz" data-am="ፈተናውን እንደገና ጀምር">Restart Quiz</button>
+  </div>
+  <p id="quizFeedback"></p>
+  <p id="quizScore" class="gold"></p>
+  <small id="bestScore"></small>
+ </div>
 </section>
 
 <section id="practice" class="hidden">
-<div class="card">
-<h2>Practice Lab</h2>
-<p>Illustrative synthetic chart only. This is not live market data.</p>
-<canvas id="chart" width="800" height="300"></canvas>
-<p>Observe the example chart. Describe what you notice about its direction and price movement.</p>
-<textarea id="practiceNote" placeholder="Write your observation..."></textarea>
-<button onclick="savePractice()">Save Practice Session</button>
-<p id="practiceFeedback"></p>
-</div>
+ <h1 data-en="Practice Lab" data-am="የልምምድ ላብ">Practice Lab</h1>
+ <p data-en="This is a generated educational illustration, not live market data."
+ data-am="ይህ ለትምህርት የተፈጠረ ምስል ነው፤ የቀጥታ ገበያ መረጃ አይደለም።">
+ This is a generated educational illustration, not live market data.</p>
+ <div class="card">
+  <h3 data-en="Synthetic Practice Chart" data-am="ሰው ሰራሽ የልምምድ ቻርት">Synthetic Practice Chart</h3>
+  <canvas id="practiceChart" width="900" height="300"></canvas>
+  <div class="actions"><button class="primary" onclick="newChart()" data-en="Generate New Chart" data-am="አዲስ ቻርት ፍጠር">Generate New Chart</button></div>
+ </div>
+ <div class="card">
+  <h3 data-en="Observation Exercise" data-am="የትንተና ልምምድ">Observation Exercise</h3>
+  <p data-en="Describe what you observe: direction, higher highs, lower lows, or sideways movement."
+  data-am="የተመለከትከውን ግለጽ፦ አቅጣጫ፣ ከፍ ያሉ ጫፎች፣ ዝቅ ያሉ ጫፎች ወይም ወደ ጎን የሚንቀሳቀስ ገበያ።">
+  Describe what you observe: direction, higher highs, lower lows, or sideways movement.</p>
+  <textarea id="observation" placeholder="Write your observation..."></textarea>
+  <button class="primary" onclick="savePractice()" data-en="Save Practice Session" data-am="የልምምድ ጊዜውን አስቀምጥ">Save Practice Session</button>
+  <p id="practiceFeedback"></p>
+ </div>
 </section>
 
 <section id="journal" class="hidden">
-<div class="card">
-<h2>Learning Journal</h2>
-<input id="journalTitle" placeholder="Topic / ርዕስ">
-<textarea id="journalText" placeholder="What did you learn today? / ዛሬ ምን ተማርክ?"></textarea>
-<button onclick="saveJournal()">Save Journal Entry</button>
-<div id="journalList"></div>
-</div>
+ <h1 data-en="Learning Journal" data-am="የትምህርት ማስታወሻ">Learning Journal</h1>
+ <div class="card">
+  <label data-en="Entry title" data-am="የማስታወሻ ርዕስ">Entry title</label>
+  <input id="journalTitle" placeholder="Example: Understanding Market Structure">
+  <label data-en="Your notes" data-am="ማስታወሻህ">Your notes</label>
+  <textarea id="journalBody" placeholder="What did you learn today?"></textarea>
+  <button class="primary" onclick="saveJournal()" data-en="Save Entry" data-am="አስቀምጥ">Save Entry</button>
+  <p id="journalFeedback"></p>
+ </div>
+ <h2 data-en="Journal History" data-am="የማስታወሻ ታሪክ">Journal History</h2>
+ <div id="journalHistory"></div>
 </section>
 
 <section id="report" class="hidden">
-<div class="card">
-<h2>Performance Review</h2>
-<div id="reportContent"></div>
-<button onclick="downloadReport()">Download Report</button>
-</div>
+ <h1 data-en="Performance Review" data-am="የእድገት ግምገማ">Performance Review</h1>
+ <div class="card">
+  <h3 data-en="Learning Summary" data-am="የትምህርት ማጠቃለያ">Learning Summary</h3>
+  <p id="reportSummary"></p>
+  <div class="progress"><span id="reportProgress"></span></div>
+  <p id="reportPercent"></p>
+  <button class="primary" onclick="downloadReport()" data-en="Download Report" data-am="ሪፖርቱን አውርድ">Download Report</button>
+ </div>
+ <div class="card">
+  <h3 data-en="Weekly Reflection" data-am="የሳምንቱ ግምገማ">Weekly Reflection</h3>
+  <label data-en="Which topic did you understand best?" data-am="በጣም የተረዳኸው ርዕስ የትኛው ነው?">Which topic did you understand best?</label>
+  <textarea id="reflection" placeholder="Write your reflection..."></textarea>
+  <button onclick="saveReflection()" data-en="Save Reflection" data-am="ግምገማውን አስቀምጥ">Save Reflection</button>
+  <p id="reflectionFeedback"></p>
+ </div>
 </section>
-
 </main>
 
 <footer>
-SIGMA TRADER V8 • LEARN • PRACTICE • REVIEW
-<p>Educational use only. No live signals or trade execution.</p>
+ SIGMA TRADER V8 • EDUCATIONAL MARKET LAB<br>
+ Educational / Simulation Only • No financial advice • No live trading
 </footer>
 
 <script>
 const lessons=[
 {
-title:"Trading Fundamentals",
-pos:"0% 0%",
-am:"የገበያ መሠረታዊ እውቀት",
-en:"Trading is the study of how prices move in financial markets. A chart shows historical price information, not a promise about future movement.\n\nገበያን መማር የዋጋ እንቅስቃሴን ማጥናት ነው። Chart ያለፈውን የዋጋ መረጃ ያሳያል፤ ወደፊት ምን እንደሚሆን አያረጋግጥም።",
-example:"A candlestick summarizes price activity during a selected time period.\n\nአንድ Candle በተወሰነ ጊዜ ውስጥ የተፈጠረውን የዋጋ እንቅስቃሴ ያጠቃልላል።",
-practice:"Identify the difference between historical information and a prediction.\n\nያለፈ መረጃን ከግምት መለየት ለምምድ አድርግ።"
+en:"Trading Fundamentals",am:"የTrading መሠረታዊ እውቀት",
+bodyEn:"Trading is the study of how buyers and sellers exchange assets in a market. Prices can rise, fall, or move sideways. No method can predict every movement. Learning begins with understanding uncertainty, patience, and careful observation.",
+bodyAm:"Trading ማለት ገዢዎችና ሻጮች በገበያ ውስጥ ንብረቶችን እንዴት እንደሚለዋወጡ ማጥናት ነው። ዋጋ ሊጨምር፣ ሊቀንስ ወይም ወደ ጎን ሊንቀሳቀስ ይችላል። ማንኛውም ዘዴ ሁሉንም የዋጋ እንቅስቃሴ በትክክል መተንበይ አይችልም። ትምህርት የሚጀምረው ያለውን እርግጠኝነት አለመኖር በመረዳት፣ በትዕግስትና በጥንቃቄ በመመልከት ነው።",
+exampleEn:"Example: A chart shows rising prices for several periods, then begins moving sideways. The market does not move in one direction forever.",
+exampleAm:"ምሳሌ፦ ቻርት ለተወሰነ ጊዜ ዋጋ ሲጨምር ያሳያል፤ ከዚያ ወደ ጎን መንቀሳቀስ ይጀምራል። ገበያ ሁልጊዜ በአንድ አቅጣጫ አይንቀሳቀስም።",
+taskEn:"Practice: Identify three different types of price movement on a sample chart.",
+taskAm:"ልምምድ፦ በናሙና ቻርት ላይ ሶስት የተለያዩ የዋጋ እንቅስቃሴ አይነቶችን ለይ።"
 },
 {
-title:"Candlestick Anatomy",
-pos:"25% 0%",
-am:"የCandlestick አወቃቀር",
-en:"A candlestick has an open, high, low, and close. The body shows the distance between open and close. The wicks show the high and low.\n\nCandlestick አራት ዋና መረጃዎች አሉት፦ Open, High, Low, Close። Body የመክፈቻና የመዝጊያ ልዩነትን ያሳያል። Wicks ከፍተኛና ዝቅተኛ ዋጋን ያሳያሉ።",
-example:"A candle with a higher close than open is commonly called bullish.\n\nመዝጊያው ከመክፈቻው ከፍ ያለ ከሆነ Bullish Candle ይባላል።",
-practice:"Point out the body and both wicks in the illustration.\n\nበምስሉ ላይ Body እና Wicks ለይ።"
+en:"Candlestick Anatomy",am:"የCandlestick አወቃቀር",
+bodyEn:"A candlestick summarizes price activity over a selected period. Its body represents the opening and closing prices. Its upper and lower wicks show the highest and lowest prices reached during that period. A candle is not complete until its period closes.",
+bodyAm:"Candlestick በተመረጠ የጊዜ ክፍል ውስጥ የተፈጠረውን የዋጋ እንቅስቃሴ ያጠቃልላል። Body የመክፈቻና የመዝጊያ ዋጋን ያሳያል። የላይኛውና የታችኛው Wick በዚያ ጊዜ የተደረሰባቸውን ከፍተኛና ዝቅተኛ ዋጋዎች ያሳያሉ። የጊዜ ክፍሉ እስኪዘጋ ድረስ ሻማው የተጠናቀቀ አይደለም።",
+exampleEn:"Example: If a candle opens at 100 and closes at 105, its body represents an upward move of 5 units.",
+exampleAm:"ምሳሌ፦ ሻማ በ100 ከፍቶ በ105 ከተዘጋ፣ Body የ5 ክፍል ወደ ላይ እንቅስቃሴን ያሳያል።",
+taskEn:"Practice: Point out the open, close, high, low, body, and wicks on a sample candle.",
+taskAm:"ልምምድ፦ በናሙና ሻማ ላይ Open፣ Close፣ High፣ Low፣ Body እና Wicks ለይ።"
 },
 {
-title:"Market Structure",
-pos:"50% 0%",
-am:"የገበያ አወቃቀር",
-en:"Market structure describes sequences of highs and lows. Higher highs and higher lows can describe an upward structure. Lower highs and lower lows can describe a downward structure.\n\nMarket Structure የዋጋ High እና Low ቅደም ተከተልን ያጠናል። Higher Highs እና Higher Lows ወደ ላይ የሚሄድ አወቃቀርን ሊያመለክቱ ይችላሉ።",
-example:"Compare two consecutive swing highs and two swing lows.\n\nሁለት ተከታታይ Swing Highs እና Swing Lows አወዳድር።",
-practice:"Identify whether the illustrated sequence rises or falls.\n\nበምስሉ ያለው ቅደም ተከተል ወደ ላይ ወይም ወደ ታች እንደሚሄድ ለይ።"
+en:"Market Structure",am:"የገበያ መዋቅር",
+bodyEn:"Market structure describes the sequence of price highs and lows. Higher highs and higher lows can describe an upward structure. Lower highs and lower lows can describe a downward structure. Similar highs and lows may indicate a range. Structure is a way to organize observations, not a guarantee.",
+bodyAm:"የገበያ መዋቅር የዋጋ ከፍተኛና ዝቅተኛ ነጥቦች ቅደም ተከተልን ይገልጻል። Higher Highs እና Higher Lows ወደ ላይ ያለ መዋቅርን ሊያመለክቱ ይችላሉ። Lower Highs እና Lower Lows ወደ ታች ያለ መዋቅርን ሊያመለክቱ ይችላሉ። ተመሳሳይ ከፍተኛና ዝቅተኛ ነጥቦች የRange ሁኔታን ሊያሳዩ ይችላሉ።",
+exampleEn:"Example: A sequence of peaks at 10, 12, and 14, with lows at 8, 9, and 11, forms higher highs and higher lows.",
+exampleAm:"ምሳሌ፦ ከፍተኛ ነጥቦች 10፣ 12፣ 14 እና ዝቅተኛ ነጥቦች 8፣ 9፣ 11 ከሆኑ Higher Highs እና Higher Lows ይታያሉ።",
+taskEn:"Practice: Label two swing highs and two swing lows on a sample chart.",
+taskAm:"ልምምድ፦ በናሙና ቻርት ላይ ሁለት Swing Highs እና ሁለት Swing Lows ምልክት አድርግ።"
 },
 {
-title:"Trend Analysis",
-pos:"75% 0%",
-am:"የTrend ትንተና",
-en:"A trend is the general direction of price over a period. Moving averages can help visualize direction, but they are delayed indicators and can give unclear information in sideways markets.\n\nTrend ማለት በተወሰነ ጊዜ የዋጋ አጠቃላይ አቅጣጫ ነው። Moving Average አቅጣጫን ለማየት ይረዳል፤ ግን የዘገየ መረጃ ሊሰጥ ይችላል።",
-example:"A rising average can visually describe a rising historical price sequence.\n\nወደ ላይ የሚያድግ Average የቀድሞ የዋጋ አቅጣጫን ሊያሳይ ይችላል።",
-practice:"Compare the moving average line with the candle sequence.\n\nMoving Average ከCandles ጋር አወዳድር።"
+en:"Trend Analysis",am:"የTrend ትንተና",
+bodyEn:"A trend is a general direction of price movement over time. An upward trend often contains higher highs and higher lows. A downward trend often contains lower highs and lower lows. A sideways market has no clear sustained direction. Trends can pause or change.",
+bodyAm:"Trend ማለት የዋጋ እንቅስቃሴ በጊዜ ሂደት የሚያሳየው አጠቃላይ አቅጣጫ ነው። Uptrend ብዙ ጊዜ Higher Highs እና Higher Lows ይኖሩታል። Downtrend ደግሞ Lower Highs እና Lower Lows ሊኖሩት ይችላሉ። Sideways Market ግልጽ የሆነ ዘላቂ አቅጣጫ የለውም።",
+exampleEn:"Example: Price rises, pauses, then rises again. The pause alone does not prove the trend has reversed.",
+exampleAm:"ምሳሌ፦ ዋጋ ይጨምራል፣ ለጊዜው ይቆማል፣ ከዚያም እንደገና ይጨምራል። ይህ ቆምታ ብቻውን Trend ተቀይሯል ማለት አይደለም።",
+taskEn:"Practice: Classify three sample chart sections as upward, downward, or sideways.",
+taskAm:"ልምምድ፦ ሶስት የቻርት ክፍሎችን Upward፣ Downward ወይም Sideways ብለህ መድብ።"
 },
 {
-title:"Support and Resistance",
-pos:"100% 0%",
-am:"Support እና Resistance",
-en:"Support is an area where price has previously found buying interest. Resistance is an area where price has previously faced selling pressure. They are zones, not guaranteed turning points.\n\nSupport ዋጋ ቀደም ሲል ድጋፍ ያገኘበት አካባቢ ነው። Resistance የመሸጥ ግፊት የታየበት አካባቢ ነው። ዋጋ በእነዚህ ቦታዎች መመለሱ የተረጋገጠ አይደለም።",
-example:"A chart may show repeated reactions near a similar price zone.\n\nChart በተመሳሳይ የዋጋ አካባቢ ተደጋጋሚ ምላሽ ሊያሳይ ይችላል።",
-practice:"Locate the two highlighted zones in the illustration.\n\nበምስሉ ላይ ያሉትን ሁለት ዞኖች ለይ።"
+en:"Support & Resistance",am:"Support እና Resistance",
+bodyEn:"Support is an area where falling prices have previously paused or found buying interest. Resistance is an area where rising prices have previously paused or found selling interest. These are zones, not exact lines. Price can break through either zone.",
+bodyAm:"Support ማለት ዋጋ ሲወርድ ቀደም ሲል የቆመበት ወይም የግዢ ፍላጎት የታየበት አካባቢ ነው። Resistance ደግሞ ዋጋ ሲጨምር ቀደም ሲል የቆመበት ወይም የሽያጭ ፍላጎት የታየበት አካባቢ ነው። እነዚህ ዞኖች ናቸው፤ ትክክለኛ መስመሮች አይደሉም።",
+exampleEn:"Example: Price reacts near a similar area more than once. That area may be marked as a zone for observation.",
+exampleAm:"ምሳሌ፦ ዋጋ ከአንድ ተመሳሳይ አካባቢ አጠገብ ከአንድ ጊዜ በላይ ምላሽ ይሰጣል። ያ አካባቢ ለምልከታ እንደ Zone ሊመዘገብ ይችላል።",
+taskEn:"Practice: Mark one possible support zone and one possible resistance zone on a sample chart.",
+taskAm:"ልምምድ፦ በናሙና ቻርት ላይ አንድ Support Zone እና አንድ Resistance Zone ምልክት አድርግ።"
 },
 {
-title:"Indicators: EMA, RSI and ATR",
-pos:"0% 100%",
-am:"EMA፣ RSI እና ATR",
-en:"EMA gives more weight to recent prices. RSI measures recent momentum on a bounded scale. ATR estimates recent price range or volatility. Indicators describe data; they do not guarantee outcomes.\n\nEMA ለቅርብ ዋጋዎች የበለጠ ክብደት ይሰጣል። RSI የMomentum መለኪያ ነው። ATR የቅርብ የዋጋ እንቅስቃሴ ስፋትን ይገምታል።",
-example:"An RSI reading is a measurement, not an automatic buy or sell instruction.\n\nRSI መለኪያ ነው፤ የግዢ ወይም የሽያጭ ትእዛዝ አይደለም።",
-practice:"Match EMA, RSI and ATR with their definitions.\n\nEMA፣ RSI እና ATR ከትርጉማቸው ጋር አዛምድ።"
+en:"EMA, RSI & ATR",am:"EMA፣ RSI እና ATR",
+bodyEn:"EMA is a moving average that gives more weight to recent prices. RSI is a momentum indicator commonly displayed on a 0–100 scale. ATR estimates recent price range or volatility. Indicators summarize past data; none can guarantee what happens next.",
+bodyAm:"EMA ለቅርብ ጊዜ ዋጋዎች የበለጠ ክብደት የሚሰጥ Moving Average ነው። RSI የMomentum መለኪያ ሲሆን ብዙ ጊዜ ከ0 እስከ 100 ይታያል። ATR የቅርብ ጊዜ የዋጋ ክልልን ወይም Volatility ይገምታል። ኢንዲኬተሮች ያለፈ መረጃን ያጠቃልላሉ፤ የወደፊቱን ነገር ዋስትና አይሰጡም።",
+exampleEn:"Example: EMA can help visualize average direction, RSI can summarize momentum, and ATR can describe how widely price has moved.",
+exampleAm:"ምሳሌ፦ EMA አጠቃላይ አቅጣጫን ለማየት፣ RSI Momentum ለማጠቃለል፣ ATR ደግሞ ዋጋ ምን ያህል እንደተንቀሳቀሰ ለመግለጽ ይረዳሉ።",
+taskEn:"Practice: Explain in your own words what each of the three indicators measures.",
+taskAm:"ልምምድ፦ እያንዳንዱ ከሶስቱ ኢንዲኬተሮች ምን እንደሚለካ በራስህ ቃል ግለጽ።"
 },
 {
-title:"Fibonacci Retracement",
-pos:"25% 100%",
-am:"Fibonacci Retracement",
-en:"Fibonacci retracement uses mathematical ratios to mark possible reference levels within a price move. Common levels include 38.2%, 50%, and 61.8%. These levels are areas for study, not guarantees.\n\nFibonacci Retracement በዋጋ እንቅስቃሴ ውስጥ ሊጠኑ የሚችሉ የመመለሻ ደረጃዎችን ለማሳየት ይጠቅማል። 38.2%፣ 50% እና 61.8% የተለመዱ ደረጃዎች ናቸው።",
-example:"A retracement line can help describe how far price has moved back within a previous move.\n\nRetracement Line ዋጋ ከቀድሞ እንቅስቃሴ ምን ያህል እንደተመለሰ ለማጥናት ይረዳል።",
-practice:"Find the 50% and 61.8% reference lines in the picture.\n\nበምስሉ ላይ 50% እና 61.8% ደረጃዎችን ለይ።"
+en:"Fibonacci Retracement",am:"Fibonacci Retracement",
+bodyEn:"Fibonacci retracement levels are reference measurements drawn between two selected price points. Common levels include 0.0%, 23.6%, 38.2%, 50.0%, 61.8%, 78.6%, and 100.0%. Traders and analysts may study these areas, but price is not required to react at any level.",
+bodyAm:"Fibonacci Retracement በሁለት የተመረጡ የዋጋ ነጥቦች መካከል የሚሳሉ የመለኪያ ደረጃዎች ናቸው። የተለመዱት 0.0%፣ 23.6%፣ 38.2%፣ 50.0%፣ 61.8%፣ 78.6% እና 100.0% ናቸው። እነዚህ የጥናት አካባቢዎች ናቸው፤ ዋጋ በእያንዳንዱ ደረጃ ላይ ምላሽ መስጠት አይጠበቅበትም።",
+exampleEn:"Example: An analyst measures a previous price swing and observes where a later pullback sits relative to the listed levels.",
+exampleAm:"ምሳሌ፦ ተንታኝ የቀድሞ የዋጋ እንቅስቃሴን ይለካል፤ ከዚያ የተከታይ Pullback ከተዘረዘሩት ደረጃዎች ጋር ያለውን ቦታ ይመለከታል።",
+taskEn:"Practice: Find and label all seven common Fibonacci levels on a learning diagram.",
+taskAm:"ልምምድ፦ በትምህርት ሥዕል ላይ ሰባቱን የተለመዱ Fibonacci ደረጃዎች ፈልግና ምልክት አድርግ።"
 },
 {
-title:"BOS and CHoCH",
-pos:"50% 100%",
-am:"BOS እና CHoCH",
-en:"Break of Structure (BOS) describes price moving beyond a prior structural level. Change of Character (CHoCH) describes a possible early shift in market behavior. Neither label proves that a new trend has begun.\n\nBOS ዋጋ ከቀድሞ የStructure ደረጃ በላይ ወይም በታች መንቀሳቀሱን ያመለክታል። CHoCH የገበያ ባህሪ ሊቀየር እንደሚችል ያሳያል።",
-example:"A structural break should be studied in its broader context.\n\nየStructure መሰበር ከሰፊው የገበያ ሁኔታ ጋር መጠናት አለበት።",
-practice:"Describe the difference between a structural break and a possible early shift.\n\nBOS እና CHoCH ያላቸውን ልዩነት ግለጽ።"
+en:"BOS & CHoCH",am:"BOS እና CHoCH",
+bodyEn:"Break of Structure (BOS) describes price moving beyond a previous structural high or low. Change of Character (CHoCH) is a term used by some analysts for a possible early shift in market behavior. Definitions can vary, so always identify the exact swing point being discussed.",
+bodyAm:"Break of Structure (BOS) ማለት ዋጋ ከቀድሞ የመዋቅር High ወይም Low በላይ ወይም በታች መንቀሳቀሱን ይገልጻል። Change of Character (CHoCH) አንዳንድ ተንታኞች ሊኖር የሚችል የገበያ ባህሪ ለውጥን ለመግለጽ የሚጠቀሙበት ቃል ነው። ትርጓሜዎች ሊለያዩ ይችላሉ።",
+exampleEn:"Example: Price moves above a previously identified swing high. An analyst may describe that event as a bullish BOS under their chosen definition.",
+exampleAm:"ምሳሌ፦ ዋጋ ቀደም ሲል ከተለየ Swing High በላይ ይንቀሳቀሳል። ተንታኝ በራሱ ትርጓሜ ይህን Bullish BOS ብሎ ሊጠራው ይችላል።",
+taskEn:"Practice: Locate a previous swing high and swing low, then describe a hypothetical break.",
+taskAm:"ልምምድ፦ ቀድሞ የነበረ Swing High እና Swing Low ፈልግ፤ ከዚያ ሊኖር የሚችል Break ግለጽ።"
 },
 {
-title:"Liquidity Sweeps",
-pos:"75% 100%",
-am:"Liquidity Sweep",
-en:"A liquidity sweep is a price movement beyond a visible high or low followed by a return. Such movements can be misleading and need context. A single sweep does not establish future direction.\n\nLiquidity Sweep ዋጋ ከሚታይ High ወይም Low በላይ ወይም በታች ከሄደ በኋላ ወደ አካባቢው መመለሱን ይገልጻል። አንድ Sweep የወደፊት አቅጣጫን አያረጋግጥም።",
-example:"A wick beyond a prior high may be studied as a possible sweep.\n\nከቀድሞ High በላይ የወጣ Wick እንደ Sweep ሊጠና ይችላል።",
-practice:"Find the wick that extends beyond the previous high.\n\nከቀድሞ High በላይ የወጣውን Wick ለይ።"
+en:"Liquidity & Fair Value Gap",am:"Liquidity እና Fair Value Gap",
+bodyEn:"Liquidity describes how easily an asset can be bought or sold. In chart analysis, the term is also used when discussing areas around visible highs and lows where orders may be clustered. A Fair Value Gap (FVG) is a chart pattern some analysts identify across a sequence of three candles. These concepts are interpretive, not proof of future price movement.",
+bodyAm:"Liquidity ማለት አንድ ንብረት በምን ያህል ቀላልነት መግዛት ወይም መሸጥ እንደሚቻል ይገልጻል። በChart Analysis ውስጥ ይህ ቃል በሚታዩ Highs እና Lows አካባቢ ትዕዛዞች ሊከማቹ ስለሚችሉባቸው አካባቢዎችም ይጠቀማል። Fair Value Gap (FVG) አንዳንድ ተንታኞች በሶስት ተከታታይ ሻማዎች መካከል የሚለዩት የChart ቅርጽ ነው።",
+exampleEn:"Example: An analyst notices a visible previous high and studies how price behaves around that area. The observation alone does not establish intent or predict the next move.",
+exampleAm:"ምሳሌ፦ ተንታኝ የቀድሞ ግልጽ High ይመለከታልና ዋጋ በዚያ አካባቢ እንዴት እንደሚንቀሳቀስ ያጠናል። ይህ ምልከታ ብቻ የገበያ ፍላጎትን አያረጋግጥም።",
+taskEn:"Practice: Find a three-candle sequence and describe the visible gap, if one exists.",
+taskAm:"ልምምድ፦ ሶስት ተከታታይ ሻማዎችን ፈልግ፤ የሚታይ Gap ካለ ግለጽ።"
 },
 {
-title:"FVG and Multi-Timeframe",
-pos:"100% 100%",
-am:"FVG እና Multi-Timeframe Analysis",
-en:"A Fair Value Gap (FVG) is a three-candle price imbalance concept. Multi-timeframe analysis compares different chart periods to understand broader and shorter-term context. These are study concepts, not reliable predictions.\n\nFVG በሶስት Candles መካከል የሚታይ የዋጋ አለመመጣጠን ጽንሰ-ሐሳብ ነው። Multi-Timeframe የተለያዩ Timeframes በማነጻጸር አጠቃላይና አጭር ጊዜ ሁኔታን ለማጥናት ይረዳል።",
-example:"A learner may compare a higher timeframe chart with a lower timeframe chart.\n\nተማሪ ከፍተኛ Timeframe ከዝቅተኛ Timeframe ጋር ሊያነጻጽር ይችላል።",
-practice:"Explain one difference between a higher and lower timeframe.\n\nበከፍተኛና ዝቅተኛ Timeframe መካከል አንድ ልዩነት ግለጽ።"
+en:"Multi-Timeframe Analysis",am:"Multi-Timeframe ትንተና",
+bodyEn:"Multi-timeframe analysis means observing the same market on more than one chart period. A higher timeframe can provide broader context, while a lower timeframe shows more detail. The charts may show different short-term patterns. Using more timeframes does not guarantee a correct interpretation.",
+bodyAm:"Multi-Timeframe Analysis ማለት አንድን ገበያ በአንድ በላይ የChart ጊዜ ክፍሎች ማጥናት ነው። Higher Timeframe ሰፊ አውድ ሊሰጥ ይችላል፤ Lower Timeframe ደግሞ ተጨማሪ ዝርዝር ያሳያል። የተለያዩ ጊዜ ክፍሎች የተለያዩ የአጭር ጊዜ ቅርጾችን ሊያሳዩ ይችላሉ።",
+exampleEn:"Example: A learner observes a broad trend on a one-hour chart and compares it with shorter movements on a five-minute chart.",
+exampleAm:"ምሳሌ፦ ተማሪ በአንድ ሰዓት Chart ላይ ሰፊ Trend ይመለከታል፤ ከዚያ በአምስት ደቂቃ Chart ላይ ካሉ አጭር እንቅስቃሴዎች ጋር ያነጻጽራል።",
+taskEn:"Practice: Compare the same sample chart on two different timeframes and write down what changes.",
+taskAm:"ልምምድ፦ አንድን ናሙና Chart በሁለት የተለያዩ Timeframes አነጻጽርና የተለየውን ጻፍ።"
 }
 ];
 
-let lang="am",currentLesson=0;
-let completed=JSON.parse(localStorage.getItem("v8_lessons")||"[]");
-let notes=JSON.parse(localStorage.getItem("v8_notes")||"[]");
-let sessions=Number(localStorage.getItem("v8_sessions")||0);
-let best=Number(localStorage.getItem("v8_best")||0);
+let lang=localStorage.getItem("sigma8_lang")||"en";
+let currentLesson=0;
+let completed=JSON.parse(localStorage.getItem("sigma8_lessons")||"[]");
+let notes=JSON.parse(localStorage.getItem("sigma8_notes")||"[]");
+let sessions=Number(localStorage.getItem("sigma8_sessions")||0);
+let best=Number(localStorage.getItem("sigma8_best")||0);
+let reflection=localStorage.getItem("sigma8_reflection")||"";
 
-function setLang(l){
- lang=l;
- document.querySelectorAll("[data-am]").forEach(el=>{
- el.textContent=el.dataset[l];
+const questions=[
+{en:"What does a candlestick show?",am:"Candlestick ምን ያሳያል?",opts:["Open, high, low and close","Only volume","Only future price"],optsAm:["Open፣ High፣ Low እና Close","Volume ብቻ","የወደፊት ዋጋ ብቻ"],a:0,why:"A candle summarizes price activity during its period.",whyAm:"ሻማ በጊዜ ክፍሉ ውስጥ የነበረውን የዋጋ እንቅስቃሴ ያጠቃልላል።"},
+{en:"What can higher highs and higher lows describe?",am:"Higher Highs እና Higher Lows ምንን ሊገልጹ ይችላሉ?",opts:["A downward structure","An upward structure","A guaranteed reversal"],optsAm:["ወደ ታች መዋቅር","ወደ ላይ መዋቅር","የተረጋገጠ Reversal"],a:1,why:"Higher highs and higher lows can describe an upward structure.",whyAm:"Higher Highs እና Higher Lows ወደ ላይ ያለ መዋቅርን ሊያመለክቱ ይችላሉ።"},
+{en:"What does EMA do?",am:"EMA ምን ያደርጋል?",opts:["Averages prices with more weight on recent data","Predicts exact future prices","Measures trading account balance"],optsAm:["ቅርብ ጊዜ ዋጋዎችን በበለጠ ክብደት ያስቀምጣል","ትክክለኛ የወደፊት ዋጋ ይተነብያል","የTrading Account Balance ይለካል"],a:0,why:"EMA is a moving average that gives greater weight to recent prices.",whyAm:"EMA ለቅርብ ጊዜ ዋጋዎች የበለጠ ክብደት የሚሰጥ Moving Average ነው።"},
+{en:"What does RSI commonly measure?",am:"RSI በተለምዶ ምን ይለካል?",opts:["Market opening time","Momentum","Account age"],optsAm:["የገበያ መክፈቻ ሰዓት","Momentum","የAccount ዕድሜ"],a:1,why:"RSI is a momentum indicator.",whyAm:"RSI የMomentum መለኪያ ነው።"},
+{en:"Support and resistance are best described as:",am:"Support እና Resistance በተሻለ ሁኔታ እንዴት ይገለጻሉ?",opts:["Guaranteed turning points","Reference zones","Exact predictions"],optsAm:["የተረጋገጡ የመመለሻ ነጥቦች","የማጣቀሻ ዞኖች","ትክክለኛ ትንበያዎች"],a:1,why:"They are zones for observation, not guaranteed turning points.",whyAm:"ለምልከታ የሚረዱ ዞኖች ናቸው፤ የተረጋገጡ የመመለሻ ነጥቦች አይደሉም።"},
+{en:"Which list contains common Fibonacci levels?",am:"የትኛው ዝርዝር የተለመዱ Fibonacci ደረጃዎችን ይዟል?",opts:["23.6%, 38.2%, 50%, 61.8%","5%, 10%, 15%","100%, 200%, 500%"],optsAm:["23.6%፣ 38.2%፣ 50%፣ 61.8%","5%፣ 10%፣ 15%","100%፣ 200%፣ 500%"],a:0,why:"These are commonly studied Fibonacci reference levels.",whyAm:"እነዚህ በተለምዶ የሚጠኑ Fibonacci ደረጃዎች ናቸው።"},
+{en:"What does BOS refer to?",am:"BOS ምንን ይወክላል?",opts:["Break of Structure","Balance of Savings","Beginning of Session"],optsAm:["Break of Structure","Balance of Savings","Beginning of Session"],a:0,why:"BOS describes price moving beyond a previous structural point.",whyAm:"BOS ዋጋ ከቀድሞ የመዋቅር ነጥብ በላይ ወይም በታች መንቀሳቀሱን ይገልጻል።"},
+{en:"A liquidity observation around a visible high:",am:"በሚታይ High አካባቢ የLiquidity ምልከታ:",opts:["Proves the next price move","Can be studied but does not guarantee direction","Means price cannot rise"],optsAm:["የሚቀጥለውን የዋጋ እንቅስቃሴ ያረጋግጣል","ሊጠና ይችላል ነገር ግን አቅጣጫ ዋስትና አይሰጥም","ዋጋ መጨመር አይችልም ማለት ነው"],a:1,why:"Liquidity concepts are interpretive and do not predict with certainty.",whyAm:"የLiquidity ጽንሰ-ሐሳቦች ትርጓሜ የሚፈልጉ ናቸው፤ በእርግጠኝነት አይተነብዩም።"},
+{en:"What is an FVG?",am:"FVG ምንድን ነው?",opts:["A three-candle chart pattern studied by some analysts","A broker account","A guaranteed price target"],optsAm:["አንዳንድ ተንታኞች የሚያጠኑት የሶስት ሻማ Chart Pattern","የBroker Account","የተረጋገጠ የዋጋ Target"],a:0,why:"FVG is a chart pattern identified by some analysts across three candles.",whyAm:"FVG አንዳንድ ተንታኞች በሶስት ሻማዎች መካከል የሚለዩት Chart Pattern ነው።"},
+{en:"Do indicators guarantee market results?",am:"Indicators የገበያ ውጤትን ዋስትና ይሰጣሉ?",opts:["Yes, always","Only on short charts","No, they summarize data and have limitations"],optsAm:["አዎ፣ ሁልጊዜ","በአጭር Charts ብቻ","አይ፤ መረጃን ያጠቃልላሉ እና ውስንነት አላቸው"],a:2,why:"No indicator guarantees future market outcomes.",whyAm:"ማንኛውም Indicator የወደፊት የገበያ ውጤትን ዋስትና አይሰጥም።"}
+];
+
+let qIndex=0,score=0,answered=false;
+
+function t(en,am){return lang==="am"?am:en}
+function toggleLanguage(){
+ lang=lang==="en"?"am":"en";
+ localStorage.setItem("sigma8_lang",lang);
+ document.documentElement.lang=lang;
+ document.getElementById("langBtn").textContent=lang==="en"?"አማርኛ":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.dataset[lang];
  });
- renderLesson();
+ renderLessons();
+ if(!document.getElementById("lessonDetail").classList.contains("hidden"))openLesson(currentLesson,false);
+ renderQuestion();
+ renderJournal();
+ updateDashboard();
+ updateReport();
 }
-function show(id){
+function showPage(id,btn){
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
- if(id==="dashboard")updateDashboard();
- if(id==="lessons")renderLesson();
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="practice")drawChart();
  if(id==="journal")renderJournal();
  if(id==="report")updateReport();
 }
-function renderLesson(){
- let list=document.getElementById("lessonList");
- list.innerHTML="";
- lessons.forEach((x,i)=>{
- let b=document.createElement("button");
- b.className="secondary";
- b.textContent=(i+1)+". "+x.title+(completed.includes(i)?" ✓":"");
- b.onclick=()=>{currentLesson=i;renderLesson()};
- list.appendChild(b);
- });
- let l=lessons[currentLesson];
- document.getElementById("lessonNumber").textContent=
- "LESSON "+(currentLesson+1)+" / 10";
- document.getElementById("lessonTitle").textContent=
- lang==="am"?l.am:l.title;
- document.getElementById("lessonArt").style.backgroundPosition=l.pos;
- document.getElementById("lessonBody").textContent=
- lang==="am"?l.en:l.en;
- document.getElementById("lessonExample").textContent=l.example;
- document.getElementById("lessonPractice").textContent=l.practice;
+function renderLessons(){
+ const list=document.getElementById("lessonList");
+ list.innerHTML=lessons.map((l,i)=>`
+ <button class="lesson-btn" onclick="openLesson(${i})">
+ <strong>${String(i+1).padStart(2,"0")} • ${l[lang]}</strong>
+ <small>${completed.includes(i)?"✓ "+t("Completed","ተጠናቋል"):t("Open lesson","ትምህርቱን ክፈት")}</small>
+ </button>`).join("");
 }
-function completeLesson(){
- if(!completed.includes(currentLesson))completed.push(currentLesson);
- localStorage.setItem("v8_lessons",JSON.stringify(completed));
- renderLesson();updateDashboard();
+function openLesson(i,scroll=true){
+ currentLesson=i;
+ const l=lessons[i],box=document.getElementById("lessonDetail");
+ box.classList.remove("hidden");
+ const n=String(i+1).padStart(2,"0");
+ box.innerHTML=`
+ <h2>${n}. ${l[lang]}</h2>
+ <img class="lesson-image" src="lesson-${n}.png" alt="${l.en} illustration"
+ onerror="this.classList.add('hidden')">
+ <p class="lesson-text">${l[lang==="en"?"bodyEn":"bodyAm"]}</p>
+ <h3>${t("Example","ምሳሌ")}</h3>
+ <p>${l[lang==="en"?"exampleEn":"exampleAm"]}</p>
+ <h3>${t("Practice task","የልምምድ ሥራ")}</h3>
+ <p>${l[lang==="en"?"taskEn":"taskAm"]}</p>
+ <div class="actions">
+ <button class="primary" onclick="completeLesson(${i})">${completed.includes(i)?t("Completed ✓","ተጠናቋል ✓"):t("Mark as completed","እንደተጠናቀቀ ምልክት አድርግ")}</button>
+ <button onclick="openLesson(${Math.max(0,i-1)})">${t("Previous","ቀዳሚ")}</button>
+ <button onclick="openLesson(${Math.min(9,i+1)})">${t("Next","ቀጣይ")}</button>
+ </div>`;
+ if(scroll)box.scrollIntoView({behavior:"smooth",block:"start"});
 }
-function nextLesson(){
- currentLesson=Math.min(9,currentLesson+1);renderLesson();
+function completeLesson(i){
+ if(!completed.includes(i)){completed.push(i);localStorage.setItem("sigma8_lessons",JSON.stringify(completed))}
+ renderLessons();openLesson(i,false);updateDashboard();updateReport();
 }
-function previousLesson(){
- currentLesson=Math.max(0,currentLesson-1);renderLesson();
-}
-function updateDashboard(){
- document.getElementById("doneCount").textContent=completed.length+"/10";
- document.getElementById("bestScore").textContent=best+"%";
- document.getElementById("noteCount").textContent=notes.length;
- document.getElementById("sessionCount").textContent=sessions;
- document.getElementById("progressBar").style.width=(completed.length*10)+"%";
-}
-
-/* QUIZ */
-const questions=[
-["What does a candlestick show?",["Open, high, low and close","Only volume","Only future price"],0],
-["What can higher highs and higher lows describe?",["Downward structure","Upward structure","No information"],1],
-["What is EMA?",["A moving average giving more weight to recent prices","A volume indicator","A broker"],0],
-["What does RSI measure?",["Account balance","Recent momentum","Spread"],1],
-["What are support and resistance?",["Guaranteed turning points","Reference zones","Trade instructions"],1],
-["Which are common Fibonacci levels?",["38.2%, 50%, 61.8%","5%, 10%, 15%","90%, 95%, 100%"],0],
-["What does BOS mean?",["Break of Structure","Balance of Spread","Beginning of Session"],0],
-["What is a liquidity sweep?",["A chart color","Movement beyond a visible high or low followed by a return","A moving average"],1],
-["What is an FVG?",["A three-candle imbalance concept","A broker account","A time zone"],0],
-["Does any indicator guarantee results?",["Yes","No","Only sometimes"],1]
-];
-let qi=0,score=0,answered=false;
-function renderQuiz(){
- let q=questions[qi];
- document.getElementById("quizCounter").textContent="Question "+(qi+1)+" / 10";
- document.getElementById("question").textContent=q[0];
- document.getElementById("feedback").textContent="";
- document.getElementById("quizResult").textContent="";
- document.getElementById("answers").innerHTML=q[1].map((a,i)=>
- `<label class="option"><input type="radio" name="answer" value="${i}"> ${a}</label>`
- ).join("");
+function renderQuestion(){
+ const q=questions[qIndex];
+ if(!q){finishQuiz();return}
  answered=false;
+ document.getElementById("quizArea").innerHTML=`
+ <small>${t("Question","ጥያቄ")} ${qIndex+1} / ${questions.length}</small>
+ <h3>${q[lang]}</h3>
+ ${q[lang==="en"?"opts":"optsAm"].map((o,i)=>`<button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}`;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("quizScore").textContent="";
+ document.getElementById("nextBtn").textContent=t("Check Answer","መልሱን አረጋግጥ");
+ document.getElementById("nextBtn").disabled=true;
+ document.getElementById("bestScore").textContent=t("Best score: ","ምርጥ ውጤት፦ ")+best+"%";
 }
-function checkAnswer(){
+function answerQuestion(i){
  if(answered)return;
- let selected=document.querySelector('input[name="answer"]:checked');
- if(!selected){document.getElementById("feedback").textContent="Choose an answer first.";return}
  answered=true;
- if(Number(selected.value)===questions[qi][2]){
- score++;
- document.getElementById("feedback").textContent="Correct!";
- }else{
- document.getElementById("feedback").textContent="Not quite. Review the lesson and try again.";
- }
+ const q=questions[qIndex];
+ if(i===q.a)score++;
+ document.querySelectorAll("#quizArea .option").forEach((b,n)=>{
+  b.disabled=true;
+  if(n===q.a)b.style.borderColor="#66c69a";
+ });
+ document.getElementById("quizFeedback").textContent=
+ (i===q.a?t("Correct! ","ትክክል! "):t("Not quite. ","ትክክል አይደለም። "))+q[lang==="en"?"why":"whyAm"];
+ document.getElementById("nextBtn").disabled=false;
+ document.getElementById("nextBtn").textContent=
+ qIndex===questions.length-1?t("Finish Quiz","ፈተናውን ጨርስ"):t("Next Question","ቀጣይ ጥያቄ");
 }
 function nextQuestion(){
  if(!answered)return;
- if(qi<9){qi++;renderQuiz();return}
- let result=score*10;
- best=Math.max(best,result);
- localStorage.setItem("v8_best",best);
- document.getElementById("quizResult").textContent=
- "Quiz complete: "+result+"% | Best: "+best+"%";
+ qIndex++;
+ if(qIndex<questions.length)renderQuestion();else finishQuiz();
+}
+function finishQuiz(){
+ const result=Math.round(score/questions.length*100);
+ if(result>best){best=result;localStorage.setItem("sigma8_best",best)}
+ document.getElementById("quizArea").innerHTML=`<h2>${t("Quiz completed!","ፈተናው ተጠናቋል!")}</h2><div class="stat">${score}/${questions.length}</div>`;
+ document.getElementById("quizFeedback").textContent=t("Your score: ","ውጤትህ፦ ")+result+"%";
+ document.getElementById("quizScore").textContent=t("Best score: ","ምርጥ ውጤት፦ ")+best+"%";
+ document.getElementById("nextBtn").disabled=true;
  updateDashboard();
 }
-function restartQuiz(){
- qi=0;score=0;renderQuiz();
-}
-
-/* PRACTICE CHART */
+function restartQuiz(){qIndex=0;score=0;renderQuestion()}
 function drawChart(){
- let c=document.getElementById("chart");
- let ctx=c.getContext("2d");
+ const c=document.getElementById("practiceChart"),ctx=c.getContext("2d");
  ctx.clearRect(0,0,c.width,c.height);
- ctx.strokeStyle="#203b58";
- for(let y=30;y<300;y+=45){
- ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke();
- }
- let prices=[220,205,230,180,195,155,170,125,145,110,135,90,115,75,95,55,80,45,70,30];
- prices.forEach((p,i)=>{
- let x=25+i*40;
- ctx.strokeStyle="#16c784";
- ctx.fillStyle="#16c784";
- ctx.fillRect(x,p,13,30);
- ctx.beginPath();ctx.moveTo(x+6,p-12);ctx.lineTo(x+6,p+40);ctx.stroke();
+ ctx.strokeStyle="#34302a";ctx.lineWidth=1;
+ for(let y=35;y<300;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}
+ let price=150,values=[];
+ for(let i=0;i<42;i++){price+=(Math.random()-.47)*17;values.push(price)}
+ const min=Math.min(...values)-15,max=Math.max(...values)+15;
+ const y=v=>270-(v-min)/(max-min)*230;
+ values.forEach((v,i)=>{
+  const x=25+i*20;
+  const up=i===0||v>=values[i-1];
+  ctx.strokeStyle=up?"#66c69a":"#d36b61";
+  ctx.fillStyle=ctx.strokeStyle;
+  ctx.beginPath();ctx.moveTo(x,y(v)-10);ctx.lineTo(x,y(v)+10);ctx.stroke();
+  ctx.fillRect(x-5,y(v)-5,10,10);
  });
+ ctx.fillStyle="#d6ad55";ctx.font="14px Arial";
+ ctx.fillText("SYNTHETIC PRACTICE DATA",20,20);
 }
+function newChart(){drawChart()}
 function savePractice(){
- let v=document.getElementById("practiceNote").value.trim();
- if(!v){document.getElementById("practiceFeedback").textContent="Write an observation first.";return}
- sessions++;
- localStorage.setItem("v8_sessions",sessions);
- document.getElementById("practiceNote").value="";
- document.getElementById("practiceFeedback").textContent="Practice observation saved.";
- updateDashboard();
+ const text=document.getElementById("observation").value.trim();
+ if(!text){document.getElementById("practiceFeedback").textContent=t("Write an observation first.","መጀመሪያ ምልከታህን ጻፍ።");return}
+ sessions++;localStorage.setItem("sigma8_sessions",sessions);
+ document.getElementById("observation").value="";
+ document.getElementById("practiceFeedback").textContent=t("Practice session saved.","የልምምድ ጊዜው ተቀምጧል።");
+ updateDashboard();updateReport();
 }
-
-/* JOURNAL */
 function saveJournal(){
- let title=document.getElementById("journalTitle").value.trim();
- let body=document.getElementById("journalText").value.trim();
- if(!title||!body)return;
- notes.unshift({title,body,date:new Date().toLocaleDateString()});
- localStorage.setItem("v8_notes",JSON.stringify(notes));
+ const title=document.getElementById("journalTitle").value.trim();
+ const body=document.getElementById("journalBody").value.trim();
+ if(!title||!body){document.getElementById("journalFeedback").textContent=t("Please enter a title and notes.","እባክህ ርዕስና ማስታወሻ አስገባ።");return}
+ notes.unshift({title,body,date:new Date().toLocaleString()});
+ localStorage.setItem("sigma8_notes",JSON.stringify(notes));
  document.getElementById("journalTitle").value="";
- document.getElementById("journalText").value="";
- renderJournal();updateDashboard();
+ document.getElementById("journalBody").value="";
+ document.getElementById("journalFeedback").textContent=t("Journal entry saved.","ማስታወሻው ተቀምጧል።");
+ renderJournal();updateDashboard();updateReport();
 }
 function renderJournal(){
- document.getElementById("journalList").innerHTML=notes.map(n=>
- `<div class="card"><b>${escapeHTML(n.title)}</b><p>${escapeHTML(n.body)}</p><small>${n.date}</small></div>`
- ).join("");
+ const box=document.getElementById("journalHistory");
+ if(!notes.length){box.innerHTML=`<p>${t("No journal entries yet.","እስካሁን ማስታወሻ የለም።")}</p>`;return}
+ box.innerHTML=notes.map(n=>`<div class="card"><small>${n.date}</small><h3>${escapeHTML(n.title)}</h3><p class="lesson-text">${escapeHTML(n.body)}</p></div>`).join("");
 }
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateDashboard(){
+ const pct=Math.round(completed.length/lessons.length*100);
+ document.getElementById("dashLessons").textContent=completed.length+"/10";
+ document.getElementById("dashQuiz").textContent=best+"%";
+ document.getElementById("dashJournal").textContent=notes.length;
+ document.getElementById("dashPractice").textContent=sessions;
+ document.getElementById("dashProgress").style.width=pct+"%";
+ document.getElementById("progressLabel").textContent=pct+"% "+t("completed","ተጠናቋል");
 }
-
-/* REPORT */
 function updateReport(){
- document.getElementById("reportContent").textContent=
- "Lessons: "+completed.length+"/10\n"+
- "Best Quiz: "+best+"%\n"+
- "Journal entries: "+notes.length+"\n"+
- "Practice sessions: "+sessions+"\n"+
- "Overall learning progress: "+(completed.length*10)+"%\n\n"+
- "Educational / Simulation Only";
+ const pct=Math.round(completed.length/lessons.length*100);
+ document.getElementById("reportSummary").textContent=
+ t("Lessons: ","ትምህርቶች፦ ")+completed.length+"/10 | "+
+ t("Best quiz: ","ምርጥ ፈተና፦ ")+best+"% | "+
+ t("Journal entries: ","ማስታወሻዎች፦ ")+notes.length+" | "+
+ t("Practice sessions: ","ልምምዶች፦ ")+sessions;
+ document.getElementById("reportProgress").style.width=pct+"%";
+ document.getElementById("reportPercent").textContent=pct+"% "+t("learning completion","የትምህርት ማጠናቀቅ");
+ document.getElementById("reflection").value=reflection;
+}
+function saveReflection(){
+ reflection=document.getElementById("reflection").value;
+ localStorage.setItem("sigma8_reflection",reflection);
+ document.getElementById("reflectionFeedback").textContent=t("Reflection saved on this device.","ግምገማው በዚህ መሣሪያ ላይ ተቀምጧል።");
 }
 function downloadReport(){
- updateReport();
- const blob=new Blob([document.getElementById("reportContent").textContent],
- {type:"text/plain;charset=utf-8"});
+ const text=`SIGMA TRADER V8 - LEARNING REPORT
+Lessons completed: ${completed.length}/10
+Best quiz score: ${best}%
+Journal entries: ${notes.length}
+Practice sessions: ${sessions}
+Learning completion: ${Math.round(completed.length/10*100)}%
+Reflection: ${reflection}
+Educational / Simulation Only`;
+ const blob=new Blob([text],{type:"text/plain"});
  const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="SIGMA_TRADER_V8_Report.txt";
- a.click();URL.revokeObjectURL(url);
+ const a=document.createElement("a");a.href=url;a.download="SIGMA_TRADER_V8_Report.txt";a.click();
+ URL.revokeObjectURL(url);
 }
-
-renderLesson();
-renderQuiz();
-drawChart();
-updateDashboard();
-updateReport();
+function init(){
+ document.documentElement.lang=lang;
+ document.getElementById("langBtn").textContent=lang==="en"?"አማርኛ":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ renderLessons();renderQuestion();renderJournal();updateDashboard();updateReport();
+}
+init();
 </script>
 </body>
 </html>
