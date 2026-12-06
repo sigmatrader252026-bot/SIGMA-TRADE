@@ -1,0 +1,271 @@
+
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<meta name="description" content="SIGMA TRADER V4 Educational Market Lab">
+<title>SIGMA TRADER V4</title>
+<style>
+:root{--bg:#101216;--panel:#1a1e26;--gold:#d8ad45;--muted:#9ba3b2;--line:#303641;--green:#55c99a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f4f4;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#171a20;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:23px}
+.sub{color:var(--muted);font-size:12px;margin-top:6px}
+main{padding:15px;max-width:700px;margin:auto;padding-bottom:90px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
+h2{font-size:17px;color:var(--gold);margin:0 0 12px}
+h3{font-size:15px;margin:12px 0 7px}
+p{color:#c6cbd3;line-height:1.6;font-size:14px}
+small,.muted{color:var(--muted)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:#11151b;border-radius:10px;padding:13px}
+.stat b{display:block;color:var(--gold);font-size:19px;margin-top:7px}
+button{background:#252b34;border:1px solid #414956;color:white;border-radius:10px;padding:11px 13px;font-weight:700;cursor:pointer}
+button.active,.primary{background:var(--gold);color:#171717;border-color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171a20;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{font-size:11px;padding:9px 8px;flex:1;border:0;background:transparent}
+nav button.active{background:#302817;color:var(--gold)}
+.page{display:none}.page.active{display:block}
+input,textarea,select{width:100%;background:#10141a;border:1px solid #424a56;border-radius:9px;color:white;padding:12px;margin:7px 0;font-size:15px}
+textarea{min-height:90px}
+.progress{height:9px;background:#303641;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:var(--gold)}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{display:flex;gap:10px;align-items:flex-start;color:#e3e5e8;font-size:14px;line-height:1.5}
+.lesson input{width:auto;margin:3px 0}
+.result{color:var(--green);font-weight:bold;margin-top:10px}
+.tag{display:inline-block;border:1px solid #66552e;color:var(--gold);border-radius:20px;padding:5px 9px;font-size:11px}
+.entry{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">SIGMA TRADER <span style="font-size:12px">V4</span></div>
+ <div class="sub">DISCIPLINE • EDUCATION • CONSISTENCY</div>
+</header>
+
+<main>
+<section id="dashboard" class="page active">
+ <div class="card">
+  <span class="tag">EDUCATIONAL MODE</span>
+  <h2 style="margin-top:14px">Welcome to SIGMA TRADER</h2>
+  <p>ወደ የትሬዲንግ ትምህርት ላብራቶሪህ እንኳን በደህና መጣህ። ተማር፣ ተለማመድ፣ ውሳኔህን መዝግብ።</p>
+  <div class="stat">
+   <div><small>Learning progress</small><b id="progressText">0%</b></div>
+   <div><small>Journal entries</small><b id="journalCount">0</b></div>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p class="muted">Offline educational market lab • No live signals</p>
+ </div>
+ <div class="card">
+  <h2>Today's Study Path</h2>
+  <p>01 — Understand the H1 trend concept</p>
+  <p>02 — Study M5 pullback examples</p>
+  <p>03 — Learn Fibonacci retracement</p>
+  <p>04 — Practice patience and confirmation</p>
+  <button class="primary" onclick="showPage('learning')">Start Learning →</button>
+ </div>
+ <div class="card">
+  <h2>Core Principle</h2>
+  <p>“Discipline before decisions. Learning before action.”</p>
+ </div>
+</section>
+
+<section id="analysis" class="page">
+ <div class="card">
+  <h2>Strategy Learning Checklist</h2>
+  <p>ይህ የስትራቴጂ ጥናት ዝርዝር ነው፤ የግዢ ወይም የሽያጭ ምልክት አይደለም።</p>
+  <div class="lesson"><label><input type="checkbox" class="study"> H1 — EMA20 / EMA50 የአቅጣጫ ጽንሰ-ሐሳብን መረዳት</label></div>
+  <div class="lesson"><label><input type="checkbox" class="study"> M5 — Pullback ምን እንደሆነ ማጥናት</label></div>
+  <div class="lesson"><label><input type="checkbox" class="study"> Fibonacci — 50% እና 61.8% ዞኖችን መለየት</label></div>
+  <div class="lesson"><label><input type="checkbox" class="study"> Candle Close — የሻማ መዝጊያን መጠበቅ</label></div>
+  <div class="lesson"><label><input type="checkbox" class="study"> Risk — የአደጋ አስተዳደርን ማጥናት</label></div>
+  <p id="checkProgress" class="result">0 / 5 completed</p>
+ </div>
+ <div class="card">
+  <h2>Market Observation</h2>
+  <p>ለልምምድ ብቻ የሚከተሉትን ጥያቄዎች መልስ፦</p>
+  <p>• የምታየው አጠቃላይ አቅጣጫ ምንድን ነው?</p>
+  <p>• ዋጋው ከቀድሞው እንቅስቃሴ በኋላ እያረፈ ነው?</p>
+  <p>• የሻማ መዝጊያ ምን ያሳያል?</p>
+ </div>
+</section>
+
+<section id="risk" class="page">
+ <div class="card">
+  <h2>Educational Risk Calculator</h2>
+  <p>ይህ ቀላል የመቶኛ ሂሳብ ልምምድ ብቻ ነው። የትሬድ መጠን ወይም የገበያ ምክር አያቀርብም።</p>
+  <label>Practice amount</label>
+  <input id="amount" type="number" min="0" placeholder="Example: 100">
+  <label>Practice percentage</label>
+  <input id="percent" type="number" min="0" max="100" placeholder="Example: 1">
+  <button class="primary" onclick="calculate()">Calculate example</button>
+  <div id="riskResult" class="result"></div>
+  <p class="muted">Formula: Amount × Percentage ÷ 100</p>
+ </div>
+ <div class="card">
+  <h2>Risk Management Concepts</h2>
+  <p>• ከመጠን በላይ አደጋ መውሰድን መረዳት።</p>
+  <p>• የኪሳራ እድል ሁልጊዜ እንዳለ ማስታወስ።</p>
+  <p>• ለልምምድ የወረቀት ማስታወሻ መጠቀም።</p>
+ </div>
+</section>
+
+<section id="journal" class="page">
+ <div class="card">
+  <h2>Learning Journal</h2>
+  <p>ዛሬ ምን ተማርክ? ምን ጥያቄ ቀረህ?</p>
+  <input id="journalTitle" placeholder="Topic / ርዕስ">
+  <textarea id="journalNote" placeholder="Write your learning notes here..."></textarea>
+  <button class="primary" onclick="saveNote()">Save learning note</button>
+  <div id="saveStatus" class="result"></div>
+ </div>
+ <div class="card">
+  <h2>Journal History</h2>
+  <div id="journalList"><p class="muted">No notes saved yet.</p></div>
+  <button onclick="clearNotes()">Delete all notes</button>
+ </div>
+</section>
+
+<section id="learning" class="page">
+ <div class="card">
+  <h2>Learning Center</h2>
+  <div class="lesson">
+   <h3>1. What is EMA?</h3>
+   <p>EMA means Exponential Moving Average. It is a technical indicator that gives more weight to recent price data. It can help students study possible trends.</p>
+  </div>
+  <div class="lesson">
+   <h3>2. What is Fibonacci Retracement?</h3>
+   <p>Fibonacci retracement is a chart study tool. Traders often study levels such as 38.2%, 50%, and 61.8% to understand possible areas of price reaction. These levels do not guarantee a reversal.</p>
+  </div>
+  <div class="lesson">
+   <h3>3. What is a Pullback?</h3>
+   <p>A pullback is a temporary move against a previous price movement. It does not automatically mean the trend has changed.</p>
+  </div>
+  <div class="lesson">
+   <h3>4. What is Risk Management?</h3>
+   <p>Risk management means understanding uncertainty and limiting potential losses. No strategy can guarantee a profit.</p>
+  </div>
+  <div class="lesson">
+   <h3>5. What is a Trading Journal?</h3>
+   <p>A journal records observations, learning, decisions, and mistakes. It helps students review their process instead of relying on memory.</p>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Knowledge Quiz</h2>
+  <p>Which statement about Fibonacci levels is correct?</p>
+  <select id="quizAnswer">
+   <option value="">Choose your answer</option>
+   <option value="a">They guarantee a price reversal</option>
+   <option value="b">They are study levels, not guarantees</option>
+   <option value="c">They predict every future candle</option>
+  </select>
+  <button class="primary" onclick="checkQuiz()">Check answer</button>
+  <p id="quizResult" class="result"></p>
+ </div>
+</section>
+
+<footer>SIGMA TRADER V4 • EDUCATION ONLY • Practice responsibly</footer>
+</main>
+
+<nav>
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">⌂<br>Home</button>
+ <button data-page="analysis" onclick="showPage('analysis',this)">◈<br>Study</button>
+ <button data-page="risk" onclick="showPage('risk',this)">％<br>Math</button>
+ <button data-page="journal" onclick="showPage('journal',this)">▤<br>Journal</button>
+ <button data-page="learning" onclick="showPage('learning',this)">◇<br>Learn</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ const target=btn||document.querySelector('nav button[data-page="'+id+'"]');
+ if(target)target.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function getNotes(){
+ try{return JSON.parse(localStorage.getItem('sigmaV4Notes')||'[]')}
+ catch(e){return []}
+}
+function saveNote(){
+ const title=$('journalTitle').value.trim();
+ const note=$('journalNote').value.trim();
+ if(!title||!note){$('saveStatus').textContent='Please enter a topic and a note.';return}
+ const notes=getNotes();
+ notes.unshift({title,note,date:new Date().toLocaleString()});
+ localStorage.setItem('sigmaV4Notes',JSON.stringify(notes));
+ $('journalTitle').value='';
+ $('journalNote').value='';
+ $('saveStatus').textContent='Learning note saved on this device.';
+ renderNotes();
+}
+function renderNotes(){
+ const notes=getNotes();
+ $('journalCount').textContent=notes.length;
+ const list=$('journalList');
+ if(!notes.length){list.innerHTML='<p class="muted">No notes saved yet.</p>';return}
+ list.innerHTML='';
+ notes.forEach((n,i)=>{
+  const item=document.createElement('div');
+  item.className='entry';
+  const heading=document.createElement('b');
+  heading.textContent=n.title;
+  const date=document.createElement('small');
+  date.textContent=n.date;
+  date.style.display='block';
+  const body=document.createElement('p');
+  body.textContent=n.note;
+  const del=document.createElement('button');
+  del.textContent='Delete';
+  del.onclick=()=>deleteNote(i);
+  item.append(heading,date,body,del);
+  list.appendChild(item);
+ });
+}
+function deleteNote(i){
+ const notes=getNotes();
+ notes.splice(i,1);
+ localStorage.setItem('sigmaV4Notes',JSON.stringify(notes));
+ renderNotes();
+}
+function clearNotes(){
+ if(!confirm('Delete all saved learning notes on this device?'))return;
+ localStorage.removeItem('sigmaV4Notes');
+ renderNotes();
+}
+function calculate(){
+ const amount=Number($('amount').value);
+ const percent=Number($('percent').value);
+ if(!Number.isFinite(amount)||!Number.isFinite(percent)||amount<=0||percent<0||percent>100){
+  $('riskResult').textContent='Enter a positive amount and a percentage from 0 to 100.';
+  return;
+ }
+ $('riskResult').textContent='Practice calculation: '+(amount*percent/100).toFixed(2);
+}
+function checkQuiz(){
+ const answer=$('quizAnswer').value;
+ $('quizResult').textContent=answer==='b'?'Correct! Fibonacci levels are study tools, not guarantees.':answer?'Not quite. Review the Fibonacci lesson.':'Choose an answer first.';
+}
+function updateProgress(){
+ const checks=[...document.querySelectorAll('.study')];
+ const done=checks.filter(c=>c.checked).length;
+ const pct=Math.round(done/checks.length*100);
+ $('progressText').textContent=pct+'%';
+ $('progressBar').style.width=pct+'%';
+ $('checkProgress').textContent=done+' / '+checks.length+' completed';
+}
+document.querySelectorAll('.study').forEach(c=>c.addEventListener('change',updateProgress));
+renderNotes();
+updateProgress();
+</script>
+</body>
+</html>
