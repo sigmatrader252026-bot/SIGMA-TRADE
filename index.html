@@ -487,6 +487,14 @@ body.light-mode .setting-value{color:#24496e}
 .strategy-check{width:auto!important;margin:0!important;accent-color:#59a7cf}
 @media(max-width:760px){.strategy-grid{grid-template-columns:1fr}}
 
+
+/* Bilingual interface */
+.app-header{gap:12px;flex-wrap:wrap}
+.language-switch-label{display:flex;align-items:center;gap:8px;color:#c6a45a;font:700 10px ui-monospace,monospace;letter-spacing:.5px}
+.language-switch-label select{min-width:112px;margin:0;padding:8px 28px 8px 10px;color:#e4edf5;background:#101923;border:1px solid #526477;border-radius:8px;font:600 12px system-ui}
+[lang="am"]{line-height:1.65}
+@media(max-width:480px){.app-header{align-items:flex-start}.language-switch-label{font-size:9px}.language-switch-label select{min-width:94px}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./sigma-icon.svg">
@@ -495,8 +503,11 @@ body.light-mode .setting-value{color:#24496e}
 </head>
 <body>
 <header class="app-header">
-<h1>SIGMA TRADER</h1>
-<p>LEARNING ACCOUNT</p>
+<div><h1>SIGMA TRADER</h1><p>LEARNING ACCOUNT</p></div>
+<label class="language-switch-label" for="languageSelect">LANGUAGE / ቋንቋ
+<select id="languageSelect" aria-label="Choose language">
+<option value="en">English</option><option value="am">አማርኛ</option>
+</select></label>
 </header>
 <main>
 <div class="notice">
@@ -632,10 +643,6 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <h3>Core Learning Concepts / መሠረታዊ ጽንሰ-ሐሳቦች</h3>
 <p class="muted">EMA የቀድሞ የዋጋ መረጃን የሚያጠቃልል አማካይ ነው። Fibonacci Retracement የመመለሻ መጠኖችን ያጠናል። Risk Management አደጋን መለየትና መለካት ላይ ያተኩራል። Trading Journal ምልከታንና ትምህርትን ይመዘግባል።</p>
 </div>
-</section>
-
-
-
 <div class="card strategy-hub">
 <h2>Strategy Learning Center / የስትራቴጂ ትምህርት ማዕከል</h2>
 <p class="muted">Bilingual lessons · English + አማርኛ · Educational study only. No live signals or trade execution.</p>
@@ -682,6 +689,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="primary" type="submit">Check answers / መልሶችን አረጋግጥ</button></form>
 <p class="muted" id="strategyQuizResult" role="status">Answer all 4 questions / 4ቱንም ጥያቄዎች መልስ።</p></div>
 <div class="card"><h2>Research Note / አስፈላጊ ማስታወሻ</h2><p class="muted">ICT and SMC terminology varies by educator. Chart patterns cannot prove who placed orders. Treat each model as a hypothesis to study, not as a guaranteed edge or instruction to trade. / ICT እና SMC ቃላት እንደ አስተማሪው ሊለያዩ ይችላሉ። የቻርት ቅርጾች ትዕዛዙን ማን እንዳስገባ አያረጋግጡም።</p></div>
+</section>
 
 <section id="practice" class="page">
 <div class="card">
@@ -1503,6 +1511,179 @@ window.addEventListener('resize',()=>{
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('PWA registration unavailable',error)));
 }
+
+/* English / Amharic interface language switch. Original strings are retained in memory. */
+(function initSigmaLanguage(){
+ const dictionary={
+ "LEARNING ACCOUNT":"የትምህርት መለያ",
+ "DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተገናኘም። የእውነተኛ የገበያ ዋጋ፣ የግብይት ምልክት ወይም ትዕዛዝ አያቀርብም।":"የልምምድ / የትምህርት ሁኔታ። ይህ አፕ ከቀጥታ ገበያ ጋር አልተገናኘም። የእውነተኛ የገበያ ዋጋ፣ የግብይት ምልክት ወይም ትዕዛዝ አያቀርብም።",
+ "SECURE LEARNING ACCESS":"ደህንነቱ የተጠበቀ የትምህርት መግቢያ",
+ "Welcome Back!":"እንኳን ደህና መጡ!",
+ "Sign in securely to open your SIGMA TRADER learning account and sync your progress.":"ወደ SIGMA TRADER የትምህርት መለያዎ በደህና ይግቡ፤ የትምህርት እድገትዎንም ያመሳስሉ።",
+ "Email":"ኢሜይል",
+ "Account password":"የመለያ ይለፍ ቃል",
+ "Show password":"ይለፍ ቃሉን አሳይ",
+ "Hide password":"ይለፍ ቃሉን ደብቅ",
+ "Sign in":"ግባ",
+ "Create account":"መለያ ፍጠር",
+ "Forgot Password?":"ይለፍ ቃል ረስተዋል?",
+ "Set a new password for your account.":"ለመለያዎ አዲስ ይለፍ ቃል ያዘጋጁ።",
+ "New password":"አዲስ ይለፍ ቃል",
+ "Update password":"ይለፍ ቃሉን አዘምን",
+ "Sync this device's notes":"የዚህን መሣሪያ ማስታወሻዎች አመሳስል",
+ "Sign out":"ውጣ",
+ "Checking connection...":"ግንኙነቱን በመፈተሽ ላይ...",
+ "Dashboard":"ዋና ገጽ",
+ "Analysis":"ትንተና",
+ "Risk":"አደጋ ጥናት",
+ "Journal":"ማስታወሻ",
+ "Learning":"ትምህርት",
+ "Practice":"ልምምድ",
+ "Quiz":"ፈተና",
+ "Report":"ሪፖርት",
+ "Settings":"ቅንብሮች",
+ "Welcome,":"እንኳን ደህና መጡ፣",
+ "Your learning space is ready.":"የትምህርት ቦታዎ ዝግጁ ነው።",
+ "ACCOUNT":"መለያ",
+ "Learning":"ትምህርት",
+ "SYNC":"ማመሳሰል",
+ "Connected":"ተገናኝቷል",
+ "MODE":"ሁኔታ",
+ "EDUCATION":"ትምህርት",
+ "Services":"አገልግሎቶች",
+ "SELECT TO OPEN":"ለመክፈት ይምረጡ",
+ "Market Analysis":"የገበያ ትንተና",
+ "Study market structure":"የገበያ መዋቅርን ያጥኑ",
+ "Risk Lab":"የአደጋ ጥናት ማዕከል",
+ "Learn risk concepts":"የአደጋ ጽንሰ-ሐሳቦችን ይማሩ",
+ "My Journal":"የእኔ ማስታወሻ",
+ "Your saved notes":"ያስቀመጧቸው ማስታወሻዎች",
+ "Learning Center":"የትምህርት ማዕከል",
+ "Continue lessons":"ትምህርቶችን ይቀጥሉ",
+ "Study scenarios":"ምሳሌዎችን ያጥኑ",
+ "Knowledge Quiz":"የእውቀት ፈተና",
+ "Review knowledge":"የተማሩትን ይድገሙ",
+ "Performance Review":"የትምህርት እድገት ግምገማ",
+ "Learning progress summary":"የትምህርት እድገት ማጠቃለያ",
+ "Account preferences":"የመለያ ምርጫዎች",
+ "Strategy Learning Checklist":"የስትራቴጂ ትምህርት ዝርዝር",
+ "Important Lesson":"አስፈላጊ ትምህርት",
+ "Risk Mathematics Lab":"የአደጋ ሂሳብ ልምምድ ማዕከል",
+ "Practice amount (example units)":"የልምምድ መጠን (የምሳሌ ክፍሎች)",
+ "Example percentage":"የምሳሌ መቶኛ",
+ "Calculate example":"ምሳሌውን አስላ",
+ "Mathematical result":"የሂሳብ ውጤት",
+ "Learning Journal":"የትምህርት ማስታወሻ",
+ "What did you learn today?":"ዛሬ ምን ተማሩ?",
+ "Save note":"ማስታወሻውን አስቀምጥ",
+ "Learning Progress":"የትምህርት እድገት",
+ "0 concepts reviewed":"0 ጽንሰ-ሐሳቦች ተጠንተዋል",
+ "Strategy Learning Center / የስትራቴጂ ትምህርት ማዕከል":"የስትራቴጂ ትምህርት ማዕከል",
+ "Bilingual lessons · English + አማርኛ · Educational study only. No live signals or trade execution.":"በሁለት ቋንቋ የተዘጋጁ ትምህርቶች · ትምህርት ብቻ። የቀጥታ ምልክት ወይም የግብይት ትዕዛዝ የለም።",
+ "Reviewed / አጥንቻለሁ":"አጥንቻለሁ",
+ "Strategy Knowledge Check / የእውቀት ሙከራ":"የስትራቴጂ እውቀት ሙከራ",
+ "Research Note / አስፈላጊ ማስታወሻ":"የጥናት ማስታወሻ",
+ "Market Study Practice":"የገበያ ጥናት ልምምድ",
+ "Study scenario":"የምሳሌ ጥናት",
+ "Save practice session":"የልምምድ ክፍሉን አስቀምጥ",
+ "Trading Concepts Quiz":"የግብይት ጽንሰ-ሐሳቦች ፈተና",
+ "Submit quiz":"ፈተናውን አስገባ",
+ "Complete all questions to see your score.":"ውጤትዎን ለማየት ሁሉንም ጥያቄዎች ይመልሱ።",
+ "Refresh summary":"ማጠቃለያውን አድስ",
+ "Download summary":"ማጠቃለያውን አውርድ",
+ "Weekly Reflection":"ሳምንታዊ ግምገማ",
+ "Which topic did you understand best?":"የትኛውን ርዕስ በተሻለ ተረዱ?",
+ "Which topic needs more study?":"የትኛው ርዕስ ተጨማሪ ጥናት ይፈልጋል?",
+ "Save reflection on this device":"ግምገማውን በዚህ መሣሪያ አስቀምጥ",
+ "PERSONAL ACCOUNT":"የግል መለያ",
+ "Manage your SIGMA TRADER learning profile and app preferences.":"የSIGMA TRADER የትምህርት መገለጫዎንና የአፕ ምርጫዎችን ያስተዳድሩ።",
+ "Account Information":"የመለያ መረጃ",
+ "Account status":"የመለያ ሁኔታ",
+ "Cloud synchronization":"የCloud ማመሳሰል",
+ "Available when signed in":"ከገቡ በኋላ ይገኛል",
+ "Learning Files · Private Cloud Storage":"የትምህርት ፋይሎች · የግል Cloud ማከማቻ",
+ "Choose a learning file":"የትምህርት ፋይል ይምረጡ",
+ "Upload file securely":"ፋይሉን በደህና ጫን",
+ "Appearance":"መልክ",
+ "Display theme":"የማሳያ ገጽታ",
+ "Dark blue":"ጥቁር ሰማያዊ",
+ "Light":"ብሩህ",
+ "Learning Preferences":"የትምህርት ምርጫዎች",
+ "Show learning reminder on dashboard":"በዋና ገጽ ላይ የትምህርት ማስታወሻ አሳይ",
+ "Security":"ደህንነት",
+ "Your account password is managed securely through the sign-in service.":"የመለያዎ ይለፍ ቃል በደህንነቱ በተጠበቀ የመግቢያ አገልግሎት ይተዳደራል።",
+ "Request password reset email":"የይለፍ ቃል ማስተካከያ ኢሜይል ጠይቅ",
+ "About SIGMA TRADER":"ስለ SIGMA TRADER",
+ "Version":"ስሪት",
+ "Data mode":"የዳታ ሁኔታ",
+ "Offline examples":"ከመስመር ውጭ ምሳሌዎች",
+ "For education and practice only. No live market connection or trade execution.":"ለትምህርትና ለልምምድ ብቻ። ከቀጥታ ገበያ ግንኙነት ወይም የግብይት አፈጻጸም የለም።",
+ "LANGUAGE / ቋንቋ":"ቋንቋ",
+ "Home":"ዋና ገጽ"
+ };
+ const originals=new WeakMap();
+ let active="en",busy=false;
+ const walker=()=>document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ function translateNode(node){
+  const parent=node.parentElement;
+  if(!parent||parent.closest("script,style,select,option,textarea"))return;
+  if(!originals.has(node))originals.set(node,node.nodeValue);
+  const original=originals.get(node);
+  const trimmed=original.trim();
+  if(!trimmed)return;
+  const translated=dictionary[trimmed];
+  if(active==="am"&&translated){
+   const lead=original.match(/^\s*/)?.[0]||"",tail=original.match(/\s*$/)?.[0]||"";
+   node.nodeValue=lead+translated+tail;
+  }else if(active==="en"&&node.nodeValue!==original){
+   node.nodeValue=original;
+  }
+ }
+ function translateAttributes(){
+  const attrs=["placeholder","title","aria-label"];
+  document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
+   attrs.forEach(attr=>{
+    if(!el.hasAttribute(attr))return;
+    const key="data-sigma-original-"+attr;
+    if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(attr));
+    const original=el.getAttribute(key);
+    if(active==="am"&&dictionary[original])el.setAttribute(attr,dictionary[original]);
+    else if(active==="en")el.setAttribute(attr,original);
+   });
+  });
+ }
+ function apply(lang){
+  active=lang==="am"?"am":"en";busy=true;
+  document.documentElement.lang=active;
+  let node;const w=walker();while((node=w.nextNode()))translateNode(node);
+  translateAttributes();
+  const selector=document.getElementById("languageSelect");
+  if(selector&&selector.value!==active)selector.value=active;
+  try{localStorage.setItem("sigmaLanguage",active);}catch(error){}
+  busy=false;
+ }
+ const selector=document.getElementById("languageSelect");
+ if(selector)selector.addEventListener("change",()=>apply(selector.value));
+ const saved=(()=>{try{return localStorage.getItem("sigmaLanguage")||"en";}catch(error){return "en";}})();
+ apply(saved);
+ const observer=new MutationObserver(records=>{
+  if(busy)return;busy=true;
+  records.forEach(record=>{
+   if(record.type==="characterData")translateNode(record.target);
+   record.addedNodes?.forEach(added=>{
+    if(added.nodeType===Node.TEXT_NODE)translateNode(added);
+    else if(added.nodeType===Node.ELEMENT_NODE){
+     const w=document.createTreeWalker(added,NodeFilter.SHOW_TEXT);let n;
+     while((n=w.nextNode()))translateNode(n);
+    }
+   });
+  });
+  translateAttributes();busy=false;
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ window.SIGMA_SET_LANGUAGE=apply;
+})();
+
 </script>
 </body>
 </html>
