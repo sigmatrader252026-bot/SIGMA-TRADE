@@ -1241,7 +1241,7 @@ $('quizForm').addEventListener('submit',async event=>{
 event.preventDefault();
 const form=new FormData(event.currentTarget);
 const answers={q1:form.get('q1'),q2:form.get('q2'),q3:form.get('q3'),q4:form.get('q4'),q5:form.get('q5')};
-if(Object.values(answers).some(value=>!value)){$('quizMessage').textContent='Please answer all 3 questions.';return;}
+if(Object.values(answers).some(value=>!value)){$('quizMessage').textContent='Please answer all 5 questions.';return;}
 const score=Object.keys(quizAnswers).filter(key=>answers[key]===quizAnswers[key]).length;
 const row={quiz_name:'Trading Concepts Basics',score,total_questions:5,answers,completed_at:new Date().toISOString()};
 $('quizMessage').textContent='Your score: '+score+' / 5. Saving result...';
