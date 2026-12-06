@@ -8,58 +8,47 @@
 <meta name="description" content="SIGMA TRADER V9 - Bilingual Educational Trading Academy">
 <title>SIGMA TRADER V9</title>
 <style>
-:root{
- --bg:#090d18;--panel:#131d30;--panel2:#17243a;--gold:#e9b949;--gold2:#f3d477;--blue:#087cff;--green:#16c784;--red:#ff5364;--text:#f3f6ff;--muted:#aab6cc;--line:#293b58;--white:#f3f6ff;
-}
+:root{--bg:#090d18;--panel:#131d30;--panel2:#17243a;--gold:#e9b949;--blue:#087cff;--green:#16c784;--red:#ff5364;--text:#f3f6ff;--muted:#aab6cc;--line:#293b58;--white:#f3f6ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
-header{padding:20px 16px;border-bottom:2px solid var(--gold);background:linear-gradient(120deg,#101b31,#172b49)}
-.brand{color:var(--gold2);font-size:25px;font-weight:900;letter-spacing:2px}
-.tag{color:var(--muted);font-size:11px;letter-spacing:2px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:linear-gradient(120deg,#101b31,#172b49);border-bottom:2px solid var(--gold)}
+.brand{color:var(--gold);font-size:28px;font-weight:900;letter-spacing:1px}
+.tag{color:var(--muted);font-size:13px;letter-spacing:1px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-button,select{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:600}
-button:hover{background:#0068df;border-color:#0068df;color:#fff}
-button.active,.primary{background:var(--gold);color:#101827;border-color:var(--gold)}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 14px;background:#101827;border-bottom:1px solid #293b58}
-nav button{white-space:nowrap;font-size:12px}
-main{max-width:1050px;margin:auto;padding:18px 14px 60px}
-h1,h2,h3{line-height:1.25}
-h1{font-size:26px;color:var(--gold2)}
-h2{font-size:21px;color:var(--gold2)}
-h3{font-size:16px;color:var(--gold2)}
-p{color:#d7e0f0}
-small,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}
-.stat{font-size:25px;color:var(--gold2);font-weight:800}
-.progress{height:8px;background:#303238;border-radius:10px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--gold);width:0}
+button,select{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:3px;font-family:Arial,sans-serif}
+button:hover{filter:brightness(.92)}
+button.secondary{background:#28364d;color:white}
+button.gold,.primary{background:#a77b20;color:white;border-color:#a77b20}
+button:disabled{opacity:.45}
+nav{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#101827;position:sticky;top:0;z-index:5;border-bottom:1px solid #293b58}
+nav button{white-space:nowrap}
+main{max-width:1050px;margin:auto;padding:14px}
+h1,h2,h3{color:var(--gold);line-height:1.3}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+p{color:var(--text)}
+small,.muted,.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid #293b58;border-radius:14px;padding:16px;margin-bottom:14px}
+.stat{background:#0c1729;padding:14px;border-radius:10px;text-align:center;color:var(--gold);font-size:24px;font-weight:bold}
+.progress{height:10px;background:#26354b;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0}
 .lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.lesson-btn{text-align:left;min-height:90px}
-.lesson-btn strong{display:block;color:var(--gold2);margin-bottom:5px}
-.lesson-image{width:100%;max-height:300px;object-fit:contain;
- background:#090909;border:1px solid var(--line);border-radius:12px;
- margin:10px 0}
+.lesson-btn{text-align:left;min-height:90px;background:#28364d}
+.lesson-btn strong{display:block;color:var(--gold);margin-bottom:5px}
+.lesson-image{width:100%;max-height:300px;object-fit:contain;background:#0b1423;border:1px solid #435a79;border-radius:12px;margin:10px 0}
 .lesson-image.hidden{display:none}
-.lesson-text{white-space:pre-line}
+.lesson-text{white-space:pre-line;line-height:1.8}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-input,textarea{width:100%;background:#101216;color:white;
- border:1px solid var(--line);border-radius:9px;padding:12px;
- margin:7px 0;font:inherit}
+input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #40536f;background:#0b1423;color:white;font-size:15px;font-family:Arial,sans-serif}
 textarea{min-height:110px;resize:vertical}
-.gold{color:var(--gold2)}
+.gold{color:var(--gold)}
 .question{padding:14px 0;border-bottom:1px solid var(--line)}
-.option{display:block;width:100%;text-align:left;margin:7px 0}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#1d2c43;padding:13px;border-radius:9px}
 .feedback{color:var(--green);font-weight:bold}
-canvas{width:100%;height:260px;background:#0c0e11;
- border:1px solid var(--line);border-radius:10px}
-footer{text-align:center;padding:25px;color:var(--muted);
- border-top:1px solid var(--line);font-size:12px}
+canvas{width:100%;height:260px;background:#081321;border:1px solid var(--line);border-radius:10px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
 .hidden{display:none!important}
-@media(max-width:500px){
- .brand{font-size:20px}main{padding:13px 10px 45px}
- h1{font-size:23px}.card{padding:13px}
-}
+@media(max-width:500px){.brand{font-size:22px}main{padding:13px 10px 45px}h1{font-size:24px}.card{padding:13px}}
 </style>
 </head>
 <body>
