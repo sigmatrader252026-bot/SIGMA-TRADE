@@ -1,0 +1,319 @@
+
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>SIGMA TRADER V5</title>
+<style>
+:root{--bg:#101216;--panel:#191d24;--gold:#d6ad55;--muted:#a7aab2;--line:#30343d;--green:#55c795;--red:#e87979}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f4f4;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(130deg,#242019,#111318);border-bottom:1px solid #574522}
+header h1{margin:0;color:var(--gold);font-size:25px;letter-spacing:2px}
+header p{color:var(--muted);font-size:12px;margin:7px 0 0}
+nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#14171c;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#20242b;color:white;padding:10px 13px;border-radius:9px}
+nav button.active{background:var(--gold);color:#171717;font-weight:bold}
+main{padding:14px;max-width:850px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:13px}
+h2{color:var(--gold);font-size:19px;margin:0 0 13px}
+h3{font-size:15px;color:#e7c879}
+p,.muted{color:var(--muted);line-height:1.55;font-size:14px}
+.stat{font-size:25px;color:var(--gold);font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,.action{cursor:pointer}
+.action{background:var(--gold);color:#171717;border:0;padding:11px 14px;border-radius:8px;font-weight:bold}
+.secondary{background:#292e36;color:white;border:1px solid var(--line);padding:10px;border-radius:8px}
+input,textarea,select{width:100%;background:#101318;border:1px solid var(--line);border-radius:8px;color:white;padding:11px;margin:6px 0 12px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:#30343d;border-radius:9px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--gold);transition:.2s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson:last-child{border:0}
+.lesson label{display:flex;gap:10px;align-items:flex-start;color:white}
+.lesson input{width:auto;margin:2px 0}
+#chart{width:100%;height:220px;background:#101318;border-radius:8px}
+.candle-note{font-size:12px;color:var(--muted)}
+.note{border:1px solid var(--line);padding:12px;border-radius:9px;margin:9px 0}
+.note p{white-space:pre-wrap}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#20242b;color:white}
+.answer.correct{border-color:var(--green)}
+.answer.wrong{border-color:var(--red)}
+footer{text-align:center;padding:20px;color:#777;font-size:11px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<h1>SIGMA TRADER <span style="font-size:13px">V5</span></h1>
+<p>LEARN • PRACTICE • REVIEW | EDUCATIONAL MARKET LAB</p>
+</header>
+
+<nav>
+<button class="active" data-tab="home">Dashboard</button>
+<button data-tab="learn">Learning</button>
+<button data-tab="sim">Simulator</button>
+<button data-tab="risk">Calculator</button>
+<button data-tab="journal">Journal</button>
+<button data-tab="quiz">Quiz</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to SIGMA TRADER</h2>
+<p>የTrading እውቀትህን በትምህርት፣ በልምምድ እና በግምገማ አሳድግ።</p>
+<p><span class="muted">MODE</span><br><strong style="color:var(--green)">EDUCATIONAL / SIMULATION ONLY</strong></p>
+</div>
+<div class="grid">
+<div class="card"><p>Lessons completed</p><div class="stat" id="homeProgress">0 / 5</div></div>
+<div class="card"><p>Journal notes</p><div class="stat" id="homeNotes">0</div></div>
+<div class="card"><p>Quiz score</p><div class="stat" id="homeScore">—</div></div>
+<div class="card"><p>Practice chart</p><div class="stat">DEMO</div></div>
+</div>
+<div class="card">
+<h2>Learning progress</h2>
+<div class="progress"><div id="homeBar"></div></div>
+<p id="progressText">0% completed</p>
+<button class="action" onclick="showTab('learn')">Continue Learning</button>
+</div>
+<div class="card">
+<h2>Our study framework</h2>
+<p>1. H1 trend concept</p>
+<p>2. M5 pullback concept</p>
+<p>3. Fibonacci study zone</p>
+<p>4. Candle close confirmation</p>
+<p>5. Risk awareness and journal review</p>
+</div>
+</section>
+
+<section id="learn">
+<div class="card">
+<h2>Learning Center</h2>
+<p>እያንዳንዱን ትምህርት ካነበብክ በኋላ ምልክት አድርግ። Progress በዚህ browser ውስጥ ይቀመጣል።</p>
+<div class="progress"><div id="learnBar"></div></div>
+<p id="learnCount">0 / 5 completed</p>
+<div id="lessons"></div>
+</div>
+</section>
+
+<section id="sim">
+<div class="card">
+<h2>Practice Chart Simulator</h2>
+<p>ይህ ቻርት ለልምምድ ብቻ የተፈጠሩ synthetic candles ያሳያል። የገበያ ዋጋ ወይም የBUY/SELL signal አይደለም።</p>
+<canvas id="chart"></canvas>
+<p class="candle-note">SIMULATED DATA • NOT LIVE MARKET DATA</p>
+<button class="action" onclick="drawChart()">Generate practice candles</button>
+</div>
+<div class="card">
+<h3>Chart observation</h3>
+<p>የምታየውን ነገር ተመልከት፦</p>
+<ul class="muted">
+<li>ከፍተኛና ዝቅተኛ ነጥቦችን ለይ።</li>
+<li>የcandles አቅጣጫ ተመልከት።</li>
+<li>አንድ candle ብቻ የtrend ለውጥን አያረጋግጥም።</li>
+<li>ውጤትን በJournal መዝግብ።</li>
+</ul>
+</div>
+</section>
+
+<section id="risk">
+<div class="card">
+<h2>Educational Percentage Calculator</h2>
+<p>ይህ ቀላል የመቶኛ ሂሳብ ነው። Position size ወይም የtrade ምክር አይሰጥም።</p>
+<label>Practice amount</label>
+<input id="amount" type="number" min="0" placeholder="Example: 100">
+<label>Percentage (%)</label>
+<input id="percent" type="number" min="0" max="100" placeholder="Example: 1">
+<button class="action" onclick="calculate()">Calculate</button>
+<div class="card" style="margin-top:14px">
+<p>Calculation result</p>
+<div class="stat" id="result">0.00</div>
+<p id="formula">Enter values to begin.</p>
+</div>
+</div>
+<div class="card">
+<h3>Risk management lesson</h3>
+<p>Risk management ማለት ያልታወቀ ውጤትን መረዳትና ኪሳራን ለመቆጣጠር የሚያግዙ መርሆዎችን መማር ነው። ምንም ስትራቴጂ ትርፍን አያረጋግጥም።</p>
+</div>
+</section>
+
+<section id="journal">
+<div class="card">
+<h2>Learning Journal</h2>
+<label>Topic</label>
+<input id="topic" placeholder="Example: Fibonacci lesson">
+<label>Your learning note</label>
+<textarea id="noteText" placeholder="What did you learn today?"></textarea>
+<button class="action" onclick="saveNote()">Save note</button>
+<p id="journalMessage"></p>
+</div>
+<div class="card">
+<h2>Journal History</h2>
+<div id="notesList"></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<h2>Knowledge Quiz</h2>
+<p>መልስህን ምረጥ። ከጨረስክ በኋላ ውጤትህን ተመልከት።</p>
+<div id="quizQuestions"></div>
+<button class="action" onclick="gradeQuiz()">Check answers</button>
+<p id="quizResult"></p>
+</div>
+</section>
+</main>
+
+<footer>SIGMA TRADER V5 • EDUCATION & PRACTICE ONLY</footer>
+
+<script>
+const lessons=[
+["EMA","EMA ማለት Exponential Moving Average ነው። የቀድሞ ዋጋዎችን በክብደት በመጠቀም አጠቃላይ አቅጣጫን ለማጥናት ይረዳል።"],
+["Fibonacci","Fibonacci Retracement እንደ 50% እና 61.8% ያሉ የጥናት ደረጃዎችን ያሳያል። እነዚህ ዋስትና ወይም የመግቢያ ምልክት አይደሉም።"],
+["Pullback","Pullback ማለት በአጠቃላይ አቅጣጫ ውስጥ የሚታይ ጊዜያዊ ተቃራኒ እንቅስቃሴ ነው።"],
+["Risk Management","Risk management ያልታወቀ ውጤትን መረዳትና የገንዘብ ውሳኔዎችን በጥንቃቄ ማጥናት ነው።"],
+["Trading Journal","Journal የተማርከውን፣ ያየኸውን እና የምታስተካክለውን ለመመዝገብ ይረዳል።"]
+];
+const key="sigma_v5_progress";
+const noteKey="sigma_v5_notes";
+const scoreKey="sigma_v5_score";
+let completed=JSON.parse(localStorage.getItem(key)||"[]");
+let notes=JSON.parse(localStorage.getItem(noteKey)||"[]");
+const $=id=>document.getElementById(id);
+
+function showTab(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+ if(id==="sim")drawChart();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+
+function renderLessons(){
+ $("lessons").innerHTML=lessons.map((l,i)=>`
+ <div class="lesson">
+ <label><input type="checkbox" ${completed.includes(i)?"checked":""} onchange="toggleLesson(${i},this.checked)">
+ <span><strong>${l[0]}</strong><br><span class="muted">${l[1]}</span></span></label>
+ </div>`).join("");
+ updateProgress();
+}
+function toggleLesson(i,checked){
+ completed=checked?[...new Set([...completed,i])]:completed.filter(x=>x!==i);
+ localStorage.setItem(key,JSON.stringify(completed));
+ updateProgress();
+}
+function updateProgress(){
+ const n=completed.length,p=Math.round(n/lessons.length*100);
+ $("homeProgress").textContent=n+" / 5";
+ $("learnCount").textContent=n+" / 5 completed";
+ $("homeBar").style.width=p+"%";
+ $("learnBar").style.width=p+"%";
+ $("progressText").textContent=p+"% completed";
+}
+function calculate(){
+ const a=Number($("amount").value),p=Number($("percent").value);
+ if(!Number.isFinite(a)||!Number.isFinite(p)||a<0||p<0||p>100){
+ $("result").textContent="—";$("formula").textContent="Please enter valid values (0–100%).";return;
+ }
+ const r=a*p/100;
+ $("result").textContent=r.toFixed(2);
+ $("formula").textContent=a+" × "+p+" ÷ 100 = "+r.toFixed(2);
+}
+function saveNote(){
+ const topic=$("topic").value.trim(),body=$("noteText").value.trim();
+ if(!topic||!body){$("journalMessage").textContent="Please enter a topic and note.";return;}
+ notes.unshift({id:Date.now(),topic,body,date:new Date().toLocaleString()});
+ localStorage.setItem(noteKey,JSON.stringify(notes));
+ $("topic").value="";$("noteText").value="";
+ $("journalMessage").textContent="Learning note saved on this device.";
+ renderNotes();updateHome();
+}
+function renderNotes(){
+ $("notesList").innerHTML=notes.length?notes.map(n=>`
+ <div class="note"><strong>${escapeHTML(n.topic)}</strong>
+ <p>${escapeHTML(n.body)}</p><small class="muted">${escapeHTML(n.date)}</small><br>
+ <button class="secondary" onclick="editNote(${n.id})">Edit</button>
+ <button class="secondary" onclick="deleteNote(${n.id})">Delete</button></div>`).join(""):"<p>No notes yet. Add your first learning note.</p>";
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function editNote(id){
+ const n=notes.find(x=>x.id===id);if(!n)return;
+ const topic=prompt("Edit topic",n.topic);if(topic===null)return;
+ const body=prompt("Edit note",n.body);if(body===null)return;
+ if(!topic.trim()||!body.trim())return;
+ n.topic=topic.trim();n.body=body.trim();
+ localStorage.setItem(noteKey,JSON.stringify(notes));renderNotes();
+}
+function deleteNote(id){
+ if(!confirm("Delete this note?"))return;
+ notes=notes.filter(n=>n.id!==id);
+ localStorage.setItem(noteKey,JSON.stringify(notes));renderNotes();updateHome();
+}
+function updateHome(){
+ $("homeNotes").textContent=notes.length;
+ const score=localStorage.getItem(scoreKey);
+ $("homeScore").textContent=score===null?"—":score+"%";
+}
+
+function drawChart(){
+ const c=$("chart");if(!c)return;
+ const w=c.clientWidth||320,h=220,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;
+ const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+ ctx.fillStyle="#101318";ctx.fillRect(0,0,w,h);
+ for(let i=1;i<5;i++){ctx.strokeStyle="#252a32";ctx.beginPath();ctx.moveTo(0,i*h/5);ctx.lineTo(w,i*h/5);ctx.stroke();}
+ let price=110, candles=[];
+ for(let i=0;i<28;i++){
+  const open=price,change=(Math.random()-.48)*8,close=open+change;
+  const high=Math.max(open,close)+Math.random()*4;
+  const low=Math.min(open,close)-Math.random()*4;
+  candles.push({open,close,high,low});price=close;
+ }
+ const min=Math.min(...candles.map(x=>x.low))-3,max=Math.max(...candles.map(x=>x.high))+3;
+ const y=v=>h-12-(v-min)/(max-min)*(h-24);
+ const step=w/candles.length;
+ candles.forEach((d,i)=>{
+  const x=i*step+step/2,up=d.close>=d.open;
+  ctx.strokeStyle=up?"#55c795":"#e87979";
+  ctx.fillStyle=ctx.strokeStyle;
+  ctx.beginPath();ctx.moveTo(x,y(d.high));ctx.lineTo(x,y(d.low));ctx.stroke();
+  const top=Math.min(y(d.open),y(d.close)),height=Math.max(2,Math.abs(y(d.open)-y(d.close)));
+  ctx.fillRect(x-step*.28,top,step*.56,height);
+ });
+}
+const questions=[
+ {q:"What does EMA stand for?",a:["Exponential Moving Average","Estimated Market Amount","Easy Moving Action"],c:0},
+ {q:"Fibonacci levels are:",a:["Guaranteed turning points","Study levels, not guarantees","Always exact entry signals"],c:1},
+ {q:"What is a trading journal used for?",a:["Guaranteeing profits","Recording observations and learning","Predicting every candle"],c:1},
+ {q:"Does one candle always confirm a trend change?",a:["Yes, always","No, it does not","Only on weekends"],c:1},
+ {q:"What does risk management help us understand?",a:["Uncertainty and potential losses","Guaranteed returns","Future prices"],c:0}
+];
+function renderQuiz(){
+ $("quizQuestions").innerHTML=questions.map((q,i)=>`
+ <div class="lesson"><strong>${i+1}. ${q.q}</strong>
+ ${q.a.map((a,j)=>`<label class="answer"><input type="radio" name="q${i}" value="${j}" style="width:auto;margin-right:8px">${a}</label>`).join("")}</div>`).join("");
+}
+function gradeQuiz(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+ const selected=document.querySelector('input[name="q'+i+'"]:checked');
+ if(selected){answered++;if(Number(selected.value)===q.c)score++;}
+ });
+ if(answered<questions.length){$("quizResult").textContent="Please answer all questions first.";return;}
+ const pct=Math.round(score/questions.length*100);
+ localStorage.setItem(scoreKey,String(pct));
+ $("quizResult").textContent="Your score: "+score+"/"+questions.length+" ("+pct+"%). "+(pct>=80?"Great learning!":"Review the lessons and try again.");
+ updateHome();
+}
+renderLessons();renderNotes();renderQuiz();updateHome();
+window.addEventListener("resize",()=>{if($("sim").classList.contains("active"))drawChart();});
+</script>
+</body>
+</html>
