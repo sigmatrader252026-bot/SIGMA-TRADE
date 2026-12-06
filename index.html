@@ -648,7 +648,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <section id="quiz" class="page">
 <div class="card">
 <h2>Trading Concepts Quiz</h2>
-<p class="muted">3 ጥያቄዎች · የትምህርት ፈተና ብቻ</p>
+<p class="muted">5 ጥያቄዎች · የትምህርት ፈተና ብቻ</p>
 <form id="quizForm">
 <div class="check"><b>1. EMA በዋናነት ምንን ለማጥናት ይረዳል?</b>
 <label><input type="radio" name="q1" value="a" style="width:auto"> የአጠቃላይ የዋጋ አቅጣጫ</label>
@@ -664,6 +664,16 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <label><input type="radio" name="q3" value="a" style="width:auto"> ትርፍን ማረጋገጥ</label>
 <label><input type="radio" name="q3" value="b" style="width:auto"> የገበያ ዋጋን መቆጣጠር</label>
 <label><input type="radio" name="q3" value="c" style="width:auto"> ትምህርትንና ምልከታን መመዝገብ</label>
+</div>
+<div class="check"><b>4. ሻማ ከመዝጋቱ በፊት ምን ሊሆን ይችላል?</b>
+<label><input type="radio" name="q4" value="a" style="width:auto"> ቅርጹ እንደገና ሊቀየር ይችላል</label>
+<label><input type="radio" name="q4" value="b" style="width:auto"> ቀጣዩን እንቅስቃሴ ያረጋግጣል</label>
+<label><input type="radio" name="q4" value="c" style="width:auto"> አይቀየርም</label>
+</div>
+<div class="check"><b>5. የRisk Management ዋና ዓላማ ምንድነው?</b>
+<label><input type="radio" name="q5" value="a" style="width:auto"> ትርፍን ማረጋገጥ</label>
+<label><input type="radio" name="q5" value="b" style="width:auto"> እያንዳንዱን እርግጠኛ ውጤት መተንበይ</label>
+<label><input type="radio" name="q5" value="c" style="width:auto"> አደጋን መለየትና መገደብ</label>
 </div>
 <button class="primary" type="submit">Submit quiz</button>
 </form>
@@ -1210,7 +1220,7 @@ await renderPracticeSessions();
 }catch(error){$('practiceMessage').textContent='Save failed: '+(error?.message||'Unknown error');}
 finally{$('savePractice').disabled=false;}
 });
-const quizAnswers={q1:'a',q2:'b',q3:'c'};
+const quizAnswers={q1:'a',q2:'b',q3:'c',q4:'a',q5:'c'};
 async function renderQuizResults(){
 const box=$('quizList');box.replaceChildren();
 let rows=[];
@@ -1230,22 +1240,22 @@ item.append(line,date);box.append(item);
 $('quizForm').addEventListener('submit',async event=>{
 event.preventDefault();
 const form=new FormData(event.currentTarget);
-const answers={q1:form.get('q1'),q2:form.get('q2'),q3:form.get('q3')};
+const answers={q1:form.get('q1'),q2:form.get('q2'),q3:form.get('q3'),q4:form.get('q4'),q5:form.get('q5')};
 if(Object.values(answers).some(value=>!value)){$('quizMessage').textContent='Please answer all 3 questions.';return;}
 const score=Object.keys(quizAnswers).filter(key=>answers[key]===quizAnswers[key]).length;
-const row={quiz_name:'Trading Concepts Basics',score,total_questions:3,answers,completed_at:new Date().toISOString()};
-$('quizMessage').textContent='Your score: '+score+' / 3. Saving result...';
+const row={quiz_name:'Trading Concepts Basics',score,total_questions:5,answers,completed_at:new Date().toISOString()};
+$('quizMessage').textContent='Your score: '+score+' / 5. Saving result...';
 try{
 if(currentUser){
 const {error}=await db.from('quiz_results').insert({user_id:currentUser.id,...row});
-if(error){$('quizMessage').textContent='Score: '+score+' / 3. Cloud save failed: '+error.message;return;}
+if(error){$('quizMessage').textContent='Score: '+score+' / 5. Cloud save failed: '+error.message;return;}
 }else{
 const rows=readLocalArray('sigmaQuizV3');rows.unshift(row);
 localStorage.setItem('sigmaQuizV3',JSON.stringify(rows.slice(0,30)));
 }
-$('quizMessage').textContent='Your score: '+score+' / 3. Result saved.';
+$('quizMessage').textContent='Your score: '+score+' / 5. Result saved.';
 await renderQuizResults();
-}catch(error){$('quizMessage').textContent='Score: '+score+' / 3. Save failed: '+(error?.message||'Unknown error');}
+}catch(error){$('quizMessage').textContent='Score: '+score+' / 5. Save failed: '+(error?.message||'Unknown error');}
 });
 
 if(currentUser){
