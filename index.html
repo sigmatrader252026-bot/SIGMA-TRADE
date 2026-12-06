@@ -303,6 +303,30 @@ footer{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1p
 .quick-action small{font:9px ui-monospace,monospace;color:#8197a9}
 .quick-action:hover{background:#14283a;border-color:#4c829f}
 
+/* FULL-SCREEN MODULE NAVIGATION */
+.module-topbar{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:15px 16px;margin:0 0 14px;
+ background:linear-gradient(110deg,#12304a,#10202f);
+ border:1px solid #31516a;border-radius:8px;
+}
+.module-topbar h1{margin:0;color:#e3eff8;font:800 17px ui-monospace,monospace;letter-spacing:.5px}
+.module-topbar p{margin:5px 0 0;color:#91abc0;font:10px ui-monospace,monospace}
+.module-back{white-space:nowrap;min-width:82px;background:#1b4b67;border-color:#4e94b7}
+.app-layout.module-open{grid-template-columns:minmax(0,1fr)}
+.app-layout.module-open>.tabs{display:none}
+.app-layout.module-open>.page-content{max-width:100%;width:100%}
+.app-layout.module-open .page{max-width:1120px;margin:0 auto}
+body.light-mode .module-topbar{background:linear-gradient(110deg,#e2eef9,#f5f9fd);border-color:#c5d9ea}
+body.light-mode .module-topbar h1{color:#173d6a}
+body.light-mode .module-topbar p{color:#60768c}
+@media(max-width:640px){
+ .module-topbar{padding:12px;gap:8px}
+ .module-topbar h1{font-size:14px}
+ .module-topbar p{font-size:8px}
+ .module-back{min-width:70px;padding:8px;font-size:10px}
+}
+
 /* BANK-STYLE QUICK SERVICE ROWS */
 .quick-heading{margin-bottom:14px}
 .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -730,7 +754,39 @@ window.addEventListener('unhandledrejection',event=>{
 showUnexpectedError('Network or background operation failed',event.reason);
 });
 
+/* Dedicated module screens with a clear return-to-home control */
+const moduleTitles={
+ analysis:{title:'Market Analysis',sub:'Market structure and analysis lessons'},
+ risk:{title:'Risk Lab',sub:'Risk concepts and percentage mathematics'},
+ journal:{title:'My Journal',sub:'Write, save and review learning notes'},
+ learn:{title:'Learning Center',sub:'Step-by-step learning topics'},
+ practice:{title:'Practice',sub:'Educational market-study exercises'},
+ quiz:{title:'Knowledge Quiz',sub:'Questions and saved learning results'},
+ settings:{title:'Settings',sub:'Profile, preferences and account security'}
+};
+Object.entries(moduleTitles).forEach(([id,meta])=>{
+ const section=$(id);
+ if(!section)return;
+ const bar=document.createElement('div');
+ bar.className='module-topbar';
+ const copy=document.createElement('div');
+ const heading=document.createElement('h1');
+ heading.textContent=meta.title;
+ const detail=document.createElement('p');
+ detail.textContent=meta.sub;
+ copy.append(heading,detail);
+ const back=document.createElement('button');
+ back.type='button';
+ back.className='module-back';
+ back.textContent='‹  Home';
+ back.addEventListener('click',()=>showPage('dashboard'));
+ bar.append(copy,back);
+ section.prepend(bar);
+});
+
 function showPage(pageId){
+const appLayout=document.querySelector('.app-layout');
+if(appLayout)appLayout.classList.toggle('module-open',pageId!=='dashboard');
 const pages=[...document.querySelectorAll('main .page')];
 const tabs=[...document.querySelectorAll('.tabs .tab')];
 const target=pages.find(page=>page.id===pageId);
