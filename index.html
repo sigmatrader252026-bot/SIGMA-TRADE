@@ -87,6 +87,8 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="tab" data-page="risk">Risk</button>
 <button class="tab" data-page="journal">Journal</button>
 <button class="tab" data-page="learn">Learning</button>
+<button class="tab" data-page="practice">Practice</button>
+<button class="tab" data-page="quiz">Quiz</button>
 </div>
 
 <section id="dashboard" class="page active">
@@ -170,6 +172,66 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <p class="muted">Risk management ማለት አደጋን መለየት፣ መለካት እና መቆጣጠር ላይ የሚያተኩር የትምህርት መርህ ነው።</p>
 <h3>What is a Trading Journal?</h3>
 <p class="muted">የተማርከውን፣ የተመለከትከውን እና የተሳሳትከውን ለመመዝገብ የሚረዳ ማስታወሻ ነው።</p>
+</div>
+</section>
+
+
+<section id="practice" class="page">
+<div class="card">
+<h2>Market Study Practice</h2>
+<p class="muted">የገበያ ሁኔታን በትምህርት ደረጃ ብቻ መመዝገቢያ ነው። የግብይት ትዕዛዝ አይፈጽምም።</p>
+<label for="practiceScenario">Study scenario</label>
+<select id="practiceScenario">
+<option value="H1 trend observation">H1 trend observation</option>
+<option value="M5 pullback observation">M5 pullback observation</option>
+<option value="Fibonacci retracement study">Fibonacci retracement study</option>
+<option value="Candle close observation">Candle close observation</option>
+<option value="Risk concept exercise">Risk concept exercise</option>
+</select>
+<label for="practiceNotes">Your observations</label>
+<textarea id="practiceNotes" maxlength="1500" placeholder="Write what you observed and learned..."></textarea>
+<label for="practiceResult">Learning conclusion</label>
+<select id="practiceResult">
+<option value="Completed">Completed</option>
+<option value="Need more study">Need more study</option>
+<option value="Unclear">Unclear</option>
+</select>
+<button class="primary" id="savePractice" type="button">Save practice session</button>
+<p class="muted" id="practiceMessage" role="status">Sign in to sync sessions to your account. Without sign-in, they stay on this device.</p>
+</div>
+<div class="card">
+<h2>Previous Practice Sessions</h2>
+<div id="practiceList"></div>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<div class="card">
+<h2>Trading Concepts Quiz</h2>
+<p class="muted">3 ጥያቄዎች · የትምህርት ፈተና ብቻ</p>
+<form id="quizForm">
+<div class="check"><b>1. EMA በዋናነት ምንን ለማጥናት ይረዳል?</b>
+<label><input type="radio" name="q1" value="a" style="width:auto"> የአጠቃላይ የዋጋ አቅጣጫ</label>
+<label><input type="radio" name="q1" value="b" style="width:auto"> የወደፊት ዋጋን በእርግጠኝነት መተንበይ</label>
+<label><input type="radio" name="q1" value="c" style="width:auto"> የገበያ የመዝጊያ ሰዓት</label>
+</div>
+<div class="check"><b>2. Fibonacci retracement ምን ያሳያል?</b>
+<label><input type="radio" name="q2" value="a" style="width:auto"> የተረጋገጠ የግብይት ምልክት</label>
+<label><input type="radio" name="q2" value="b" style="width:auto"> የሚቻሉ የመመለሻ ደረጃዎች</label>
+<label><input type="radio" name="q2" value="c" style="width:auto"> የአካውንት ቀሪ ሂሳብ</label>
+</div>
+<div class="check"><b>3. የTrading Journal ዋና ጥቅሙ ምንድነው?</b>
+<label><input type="radio" name="q3" value="a" style="width:auto"> ትርፍን ማረጋገጥ</label>
+<label><input type="radio" name="q3" value="b" style="width:auto"> የገበያ ዋጋን መቆጣጠር</label>
+<label><input type="radio" name="q3" value="c" style="width:auto"> ትምህርትንና ምልከታን መመዝገብ</label>
+</div>
+<button class="primary" type="submit">Submit quiz</button>
+</form>
+<p id="quizMessage" class="muted" role="status">Complete all questions to see your score.</p>
+</div>
+<div class="card">
+<h2>Previous Quiz Results</h2>
+<div id="quizList"></div>
 </div>
 </section>
 
@@ -431,7 +493,89 @@ if(error){$('authMessage').textContent='Auth connection error: '+error.message;r
 if(!currentUser)showAuthState(data.session?.user||null);
 });
 
+
+function readLocalArray(key){
+try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch(error){return [];}
+}
+function safeText(value){return String(value??'');}
+async function renderPracticeSessions(){
+const box=$('practiceList');box.replaceChildren();
+let rows=[];
+if(currentUser){
+const {data,error}=await db.from('practice_sessions').select('id,scenario,analysis_notes,result,created_at').order('created_at',{ascending:false}).limit(30);
+if(error){$('practiceMessage').textContent='Could not load sessions: '+error.message;return;}
+rows=data||[];
+}else rows=readLocalArray('sigmaPracticeV3');
+if(!rows.length){box.textContent='No practice sessions saved yet.';return;}
+rows.forEach(row=>{
+const item=document.createElement('div');item.className='note';
+const title=document.createElement('b');title.textContent=safeText(row.scenario);
+const notes=document.createElement('p');notes.textContent=safeText(row.analysis_notes);
+const result=document.createElement('p');result.className='muted';result.textContent='Conclusion: '+safeText(row.result);
+item.append(title,notes,result);box.append(item);
+});
+}
+$('savePractice').addEventListener('click',async()=>{
+const scenario=$('practiceScenario').value;
+const analysis_notes=$('practiceNotes').value.trim();
+const result=$('practiceResult').value;
+if(!analysis_notes){$('practiceMessage').textContent='Please add your observations first.';return;}
+$('savePractice').disabled=true;
+try{
+if(currentUser){
+const {error}=await db.from('practice_sessions').insert({user_id:currentUser.id,scenario,analysis_notes,result});
+if(error){$('practiceMessage').textContent='Save failed: '+error.message;return;}
+}else{
+const rows=readLocalArray('sigmaPracticeV3');rows.unshift({scenario,analysis_notes,result,created_at:new Date().toISOString()});
+localStorage.setItem('sigmaPracticeV3',JSON.stringify(rows.slice(0,30)));
+}
+$('practiceNotes').value='';
+$('practiceMessage').textContent='Practice session saved.';
+await renderPracticeSessions();
+}catch(error){$('practiceMessage').textContent='Save failed: '+(error?.message||'Unknown error');}
+finally{$('savePractice').disabled=false;}
+});
+const quizAnswers={q1:'a',q2:'b',q3:'c'};
+async function renderQuizResults(){
+const box=$('quizList');box.replaceChildren();
+let rows=[];
+if(currentUser){
+const {data,error}=await db.from('quiz_results').select('id,quiz_name,score,total_questions,completed_at').order('completed_at',{ascending:false}).limit(30);
+if(error){$('quizMessage').textContent='Could not load quiz results: '+error.message;return;}
+rows=data||[];
+}else rows=readLocalArray('sigmaQuizV3');
+if(!rows.length){box.textContent='No quiz results yet.';return;}
+rows.forEach(row=>{
+const item=document.createElement('div');item.className='note';
+const line=document.createElement('b');line.textContent=safeText(row.quiz_name)+' — '+safeText(row.score)+' / '+safeText(row.total_questions);
+const date=document.createElement('p');date.className='muted';date.textContent=row.completed_at?new Date(row.completed_at).toLocaleString():'Saved on this device';
+item.append(line,date);box.append(item);
+});
+}
+$('quizForm').addEventListener('submit',async event=>{
+event.preventDefault();
+const form=new FormData(event.currentTarget);
+const answers={q1:form.get('q1'),q2:form.get('q2'),q3:form.get('q3')};
+if(Object.values(answers).some(value=>!value)){$('quizMessage').textContent='Please answer all 3 questions.';return;}
+const score=Object.keys(quizAnswers).filter(key=>answers[key]===quizAnswers[key]).length;
+const row={quiz_name:'Trading Concepts Basics',score,total_questions:3,answers,completed_at:new Date().toISOString()};
+$('quizMessage').textContent='Your score: '+score+' / 3. Saving result...';
+try{
+if(currentUser){
+const {error}=await db.from('quiz_results').insert({user_id:currentUser.id,...row});
+if(error){$('quizMessage').textContent='Score: '+score+' / 3. Cloud save failed: '+error.message;return;}
+}else{
+const rows=readLocalArray('sigmaQuizV3');rows.unshift(row);
+localStorage.setItem('sigmaQuizV3',JSON.stringify(rows.slice(0,30)));
+}
+$('quizMessage').textContent='Your score: '+score+' / 3. Result saved.';
+await renderQuizResults();
+}catch(error){$('quizMessage').textContent='Score: '+score+' / 3. Save failed: '+(error?.message||'Unknown error');}
+});
+
 renderNotes();
+renderPracticeSessions();
+renderQuizResults();
 </script>
 </body>
 </html>
