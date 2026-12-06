@@ -1685,13 +1685,14 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
  "Phase labels can be ambiguous, especially before a range is complete.":"የደረጃ ስሞች በተለይ የዋጋ ክልሉ ሳይጠናቀቅ ግልጽ ላይሆኑ ይችላሉ።",
  "Session times vary by market and timezone. A range break does not guarantee continuation.":"የSession ሰዓቶች እንደ ገበያውና የሰዓት ክልሉ ይለያያሉ። ከክልሉ መውጣት እንቅስቃሴው እንደሚቀጥል አያረጋግጥም።"
  };
- const originals=new WeakMap();
+ const originals=new WeakMap(),rendered=new WeakMap();
  let active="en",busy=false;
  const walker=()=>document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  function translateNode(node){
   const parent=node.parentElement;
   if(!parent||parent.closest("script,style,select,option,textarea"))return;
   if(!originals.has(node))originals.set(node,node.nodeValue);
+  else if(rendered.has(node)&&node.nodeValue!==rendered.get(node))originals.set(node,node.nodeValue);
   const original=originals.get(node);
   const trimmed=original.trim();
   if(!trimmed)return;
@@ -1703,6 +1704,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   }else if(active==="en"&&node.nodeValue!==original){
    node.nodeValue=original;
   }
+  rendered.set(node,node.nodeValue);
  }
  function translateAttributes(){
   const attrs=["placeholder","title","aria-label"];
@@ -1734,7 +1736,6 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
  const observer=new MutationObserver(records=>{
   if(busy)return;busy=true;
   records.forEach(record=>{
-   if(record.type==="characterData")translateNode(record.target);
    record.addedNodes?.forEach(added=>{
     if(added.nodeType===Node.TEXT_NODE)translateNode(added);
     else if(added.nodeType===Node.ELEMENT_NODE){
@@ -1745,7 +1746,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   });
   translateAttributes();busy=false;
  });
- observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ observer.observe(document.body,{subtree:true,childList:true});
  window.SIGMA_SET_LANGUAGE=apply;
 })();
 
