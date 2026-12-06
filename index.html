@@ -174,8 +174,33 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 const $=id=>document.getElementById(id);
 const SUPABASE_URL='https://ogqvefntybfwhelyzwrb.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9z4tVYRbREh9cwDQXXhO-w_qMqoAyl8';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let db=null;
 let currentUser=null;
+
+function setStatus(message){
+const status=$('authMessage');
+if(status)status.textContent=String(message||'');
+}
+function showUnexpectedError(context,error){
+const detail=error?.message||'Unexpected error';
+setStatus(context+': '+detail);
+console.error('[SIGMA TRADER] '+context,error);
+}
+try{
+if(window.supabase?.createClient){
+db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+}else{
+setStatus('Cloud service unavailable. Local learning mode is still available.');
+}
+}catch(error){
+showUnexpectedError('Cloud connection initialization failed',error);
+}
+window.addEventListener('error',event=>{
+showUnexpectedError('App error',event.error||event.message);
+});
+window.addEventListener('unhandledrejection',event=>{
+showUnexpectedError('Network or background operation failed',event.reason);
+});
 
 document.querySelectorAll('.tab').forEach(button=>{
 button.addEventListener('click',()=>{
@@ -309,6 +334,7 @@ void renderNotes();
 void loadProgress();
 }
 $('signUpBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
 const email=$('authEmail').value.trim(),password=$('authPassword').value;
 if(!email||password.length<8){$('authMessage').textContent='Enter a valid email and a password with at least 8 characters.';return;}
 $('authMessage').textContent='Creating account...';
@@ -317,6 +343,7 @@ if(error){$('authMessage').textContent=error.message;return;}
 $('authMessage').textContent=data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.';
 });
 $('signInBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
 const email=$('authEmail').value.trim(),password=$('authPassword').value;
 if(!email||!password){$('authMessage').textContent='Enter your email and password.';return;}
 $('authMessage').textContent='Signing in...';
@@ -324,11 +351,13 @@ const {error}=await db.auth.signInWithPassword({email,password});
 if(error)$('authMessage').textContent=error.message;
 });
 $('signOutBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable.');return;}
 const {error}=await db.auth.signOut();
 if(error)$('authMessage').textContent=error.message;
 });
 
 $('syncLocalBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable. Local notes were kept on this device.');return;}
 if(!currentUser){$('authMessage').textContent='Sign in before syncing notes.';return;}
 const localNotes=getNotes();
 if(!localNotes.length){$('authMessage').textContent='No notes on this device to sync.';return;}
@@ -342,7 +371,7 @@ localStorage.removeItem('sigmaNotesV3');
 $('authMessage').textContent=localNotes.length+' local notes synced successfully.';
 await renderNotes();
 });
-db.auth.onAuthStateChange((_event,session)=>{
+if(db)db.auth.onAuthStateChange((_event,session)=>{
 currentUser=session?.user||null;
 $('authForm').hidden=!!currentUser;
 $('signedInPanel').hidden=!currentUser;
@@ -350,7 +379,7 @@ $('signedInEmail').textContent=currentUser?currentUser.email:'';
 $('authMessage').textContent=currentUser?'Signed in · Cloud sync enabled':'Not signed in · Local device storage';
 Promise.resolve().then(()=>{void renderNotes();void loadProgress();});
 });
-db.auth.getSession().then(({data,error})=>{
+if(db)db.auth.getSession().then(({data,error})=>{
 if(error){$('authMessage').textContent='Auth connection error: '+error.message;return;}
 if(!currentUser)showAuthState(data.session?.user||null);
 });
