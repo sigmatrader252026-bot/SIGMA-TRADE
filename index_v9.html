@@ -144,9 +144,19 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
  data-am="ይህ ለትምህርት የተፈጠረ ምስል ነው፤ የቀጥታ ገበያ መረጃ አይደለም።">
  This is a generated educational illustration, not live market data.</p>
  <div class="card">
-  <h3 data-en="Synthetic Practice Chart" data-am="ሰው ሰራሽ የልምምድ ቻርት">Synthetic Practice Chart</h3>
+  <h3 data-en="Interactive Chart Exercise" data-am="ተሳትፎ የሚጠይቅ የቻርት ልምምድ">Interactive Chart Exercise</h3>
+  <p class="small" data-en="Study this synthetic chart and classify its broad movement. It is not a trading signal."
+   data-am="ይህን ሰው ሰራሽ ቻርት ተመልከትና አጠቃላይ እንቅስቃሴውን ለይ። የግብይት ምልክት አይደለም።">Study this synthetic chart and classify its broad movement. It is not a trading signal.</p>
   <canvas id="practiceChart" width="900" height="300"></canvas>
-  <div class="actions"><button class="primary" onclick="newChart()" data-en="Generate New Chart" data-am="አዲስ ቻርት ፍጠር">Generate New Chart</button></div>
+  <div class="actions"><button class="primary" onclick="newChart()" data-en="New Scenario" data-am="አዲስ ሁኔታ">New Scenario</button></div>
+  <h3 data-en="What pattern do you observe?" data-am="ምን ዓይነት እንቅስቃሴ ታያለህ?">What pattern do you observe?</h3>
+  <div class="actions">
+   <button onclick="checkPattern('up')" data-en="Upward movement" data-am="ወደ ላይ">Upward movement</button>
+   <button onclick="checkPattern('down')" data-en="Downward movement" data-am="ወደ ታች">Downward movement</button>
+   <button onclick="checkPattern('range')" data-en="Sideways / range" data-am="ወደ ጎን">Sideways / range</button>
+  </div>
+  <p id="patternFeedback" aria-live="polite"></p>
+  <p class="small" id="practiceScore"></p>
  </div>
  <div class="card">
   <h3 data-en="Observation Exercise" data-am="የትንተና ልምምድ">Observation Exercise</h3>
@@ -450,27 +460,37 @@ function finishQuiz(){
  updateDashboard();
 }
 function restartQuiz(){if(quizMode==="review"){reviewMistakes();return}qIndex=0;score=0;renderQuestion()}
+let practicePattern="up",practiceCorrect=0,practiceAttempts=0,practiceAnswered=false;
 function drawChart(){
- const c=document.getElementById("practiceChart"),ctx=c.getContext("2d");
- ctx.clearRect(0,0,c.width,c.height);
- ctx.strokeStyle="#34302a";ctx.lineWidth=1;
+ const c=document.getElementById("practiceChart");if(!c)return;const ctx=c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="#081321";ctx.fillRect(0,0,c.width,c.height);
+ ctx.strokeStyle="#243b59";ctx.lineWidth=1;
  for(let y=35;y<300;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}
- let price=150,values=[];
- for(let i=0;i<42;i++){price+=(Math.random()-.47)*17;values.push(price)}
- const min=Math.min(...values)-15,max=Math.max(...values)+15;
+ const scenarios=["up","down","range"];practicePattern=scenarios[Math.floor(Math.random()*scenarios.length)];practiceAnswered=false;
+ let base=155,vals=[];
+ for(let i=0;i<38;i++){
+  let drift=practicePattern==="up"?1.8:practicePattern==="down"?-1.8:0;
+  base+=drift+(Math.random()-.5)*13;vals.push(base);
+ }
+ const min=Math.min(...vals)-18,max=Math.max(...vals)+18;
  const y=v=>270-(v-min)/(max-min)*230;
- values.forEach((v,i)=>{
-  const x=25+i*20;
-  const up=i===0||v>=values[i-1];
-  ctx.strokeStyle=up?"#66c69a":"#d36b61";
-  ctx.fillStyle=ctx.strokeStyle;
-  ctx.beginPath();ctx.moveTo(x,y(v)-10);ctx.lineTo(x,y(v)+10);ctx.stroke();
-  ctx.fillRect(x-5,y(v)-5,10,10);
+ vals.forEach((v,i)=>{const px=18+i*23,prev=i?vals[i-1]:v-1;
+  const open=prev+(Math.random()-.5)*7,close=v,high=Math.max(open,close)+3+Math.random()*6,low=Math.min(open,close)-3-Math.random()*6;
+  const color=close>=open?"#16c784":"#ff5364";
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px,y(high));ctx.lineTo(px,y(low));ctx.stroke();
+  ctx.fillStyle=color;ctx.fillRect(px-6,y(Math.max(open,close)),12,Math.max(3,Math.abs(y(open)-y(close))));
  });
- ctx.fillStyle="#d6ad55";ctx.font="14px Arial";
- ctx.fillText(t("SYNTHETIC PRACTICE DATA","ሰው ሰራሽ የልምምድ መረጃ"),20,20);
+ ctx.fillStyle="#aab6cc";ctx.font="bold 14px Arial";ctx.fillText(t("SYNTHETIC DATA • NO LIVE MARKET FEED","ሰው ሰራሽ መረጃ • የቀጥታ ገበያ መረጃ አይደለም"),18,22);
+ const fb=document.getElementById("patternFeedback");if(fb)fb.textContent=t("Choose the broad movement you observe.","የተመለከትከውን አጠቃላይ እንቅስቃሴ ምረጥ።");
 }
 function newChart(){drawChart()}
+function checkPattern(answer){
+ if(practiceAnswered){document.getElementById("patternFeedback").textContent=t("Generate a new scenario to try again.","እንደገና ለመሞከር አዲስ ሁኔታ ፍጠር።");return}
+ practiceAttempts++;practiceAnswered=true;
+ if(answer===practicePattern){practiceCorrect++;document.getElementById("patternFeedback").textContent=t("Correct observation! This chart broadly shows ","ትክክለኛ ምልከታ! ይህ ቻርት በአጠቃላይ የሚያሳየው፦ ")+(practicePattern==="up"?t("upward movement.","ወደ ላይ እንቅስቃሴ ነው።"):practicePattern==="down"?t("downward movement.","ወደ ታች እንቅስቃሴ ነው።"):t("sideways movement.","ወደ ጎን እንቅስቃሴ ነው።"))}
+ else document.getElementById("patternFeedback").textContent=t("Not quite. Observe the sequence of swing highs and lows, then try a new chart.","ሙሉ በሙሉ አልተዛመደም። የSwing Highs እና Lows ቅደም ተከተልን ተመልከትና አዲስ ቻርት ሞክር።");
+ document.getElementById("practiceScore").textContent=t("Practice accuracy: ","የልምምድ ትክክለኛነት፦ ")+practiceCorrect+"/"+practiceAttempts;
+}
 function savePractice(){
  const text=document.getElementById("observation").value.trim();
  if(!text){document.getElementById("practiceFeedback").textContent=t("Write an observation first.","መጀመሪያ ምልከታህን ጻፍ።");return}
