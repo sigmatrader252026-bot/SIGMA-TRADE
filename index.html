@@ -302,6 +302,37 @@ footer{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1p
 .quick-action b{font:700 10px ui-monospace,monospace;color:#dceaf3}
 .quick-action small{font:9px ui-monospace,monospace;color:#8197a9}
 .quick-action:hover{background:#14283a;border-color:#4c829f}
+
+/* BANK-STYLE QUICK SERVICE ROWS */
+.quick-heading{margin-bottom:14px}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-action{
+ display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;
+ gap:11px;min-height:76px;padding:12px 13px;
+ background:linear-gradient(105deg,#10263a,#10202f 72%,#122b3b);
+ border:1px solid #2c506b;border-radius:8px;text-align:left;
+}
+.quick-action>i{
+ width:36px;height:36px;border-radius:50%;font-size:18px;
+ background:linear-gradient(145deg,#1d5c91,#173b60);color:#d4eaff;
+ border:1px solid #477ca7;
+}
+.quick-action>span{display:block;min-width:0}
+.quick-action b{display:block;font:700 11px ui-monospace,monospace;color:#e3eff8}
+.quick-action small{display:block;font:9px/1.5 ui-monospace,monospace;color:#91abc0;margin-top:4px}
+.quick-action>strong{font-size:20px;font-weight:400;color:#7faac9;text-align:right}
+.quick-action:hover{background:linear-gradient(105deg,#173b59,#163047);border-color:#5a91b7}
+body.light-mode .quick-action{background:linear-gradient(105deg,#eaf3fb,#f7faff);border-color:#c5d9ea}
+body.light-mode .quick-action b{color:#173d6a}
+body.light-mode .quick-action small{color:#60768c}
+@media(max-width:640px){
+ .quick-grid{grid-template-columns:1fr;gap:7px}
+ .quick-action{min-height:68px;padding:9px 10px;grid-template-columns:34px minmax(0,1fr) 14px}
+ .quick-action>i{width:32px;height:32px;font-size:16px}
+ .quick-action b{font-size:10px}
+ .quick-action small{font-size:8px}
+}
+
 #authCard h2{color:#d7e5ef}
 @media(max-width:640px){
  .bank-welcome{display:block;padding:13px}
@@ -449,14 +480,15 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
   </div>
 </div>
 <div class="quick-panel">
-  <div class="quick-heading"><h2>Quick Services</h2><span>SELECT A MODULE</span></div>
+  <div class="quick-heading"><h2>Quick Access</h2><span>CHOOSE A SERVICE</span></div>
   <div class="quick-grid">
-    <button class="quick-action" data-target="analysis"><i>⌁</i><b>Market Analysis</b><small>Study concepts</small></button>
-    <button class="quick-action" data-target="risk"><i>◇</i><b>Risk Lab</b><small>Math practice</small></button>
-    <button class="quick-action" data-target="journal"><i>▤</i><b>My Journal</b><small>Saved notes</small></button>
-    <button class="quick-action" data-target="learn"><i>▣</i><b>Learning</b><small>Study lessons</small></button>
-    <button class="quick-action" data-target="practice"><i>◎</i><b>Practice</b><small>Study scenarios</small></button>
-    <button class="quick-action" data-target="quiz"><i>✓</i><b>Knowledge Quiz</b><small>Test learning</small></button>
+    <button class="quick-action" type="button" data-target="analysis"><i>⌁</i><span><b>Market Analysis</b><small>Open analysis workspace</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="risk"><i>◇</i><span><b>Risk Lab</b><small>Practice risk mathematics</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="journal"><i>▤</i><span><b>My Journal</b><small>Write and review notes</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="learn"><i>▣</i><span><b>Learning Center</b><small>Continue your lessons</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="practice"><i>◎</i><span><b>Practice</b><small>Explore study scenarios</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="quiz"><i>✓</i><span><b>Knowledge Quiz</b><small>Check your understanding</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="settings"><i>⚙</i><span><b>Quick Settings</b><small>Profile and preferences</small></span><strong>›</strong></button>
   </div>
 </div>
 <div class="brand-hero" aria-label="SIGMA TRADER branded welcome board">
