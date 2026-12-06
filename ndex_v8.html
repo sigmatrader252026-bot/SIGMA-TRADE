@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101216">
+<title>SIGMA TRADER V8</title>
+<style>
+:root{
+ --bg:#101216;--panel:#191d24;--panel2:#202630;
+ --gold:#d6ad55;--text:#f3f3f3;--muted:#aab1bc;
+ --green:#43c58a;--red:#ef7777;--line:#303844;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+ padding:22px 16px;text-align:center;
+ background:linear-gradient(135deg,#171b22,#292315);
+ border-bottom:1px solid var(--gold);
+}
+header h1{margin:0;color:var(--gold);letter-spacing:2px}
+header p{margin:5px 0;color:var(--muted);font-size:13px}
+.container{max-width:950px;margin:auto;padding:15px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--line);padding:10px 13px;
+ border-radius:9px;font-size:14px;cursor:pointer;
+}
+button:hover{border-color:var(--gold)}
+button.active{background:var(--gold);color:#171717;font-weight:bold}
+nav{display:flex;gap:7px;overflow-x:auto;padding:13px 0}
+nav button{white-space:nowrap}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:16px;margin:12px 0;
+}
+.card h2,.card h3{color:var(--gold);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--panel2);padding:14px;border-radius:10px}
+.stat strong{display:block;color:var(--gold);font-size:24px}
+.small{color:var(--muted);font-size:13px}
+.gold{color:var(--gold)}
+.progress{height:9px;background:#343b46;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+.lesson{border-left:3px solid var(--gold);padding:12px;margin:10px 0;background:var(--panel2);border-radius:7px}
+.lesson p{margin:7px 0}
+.lesson button{margin-top:8px}
+input,textarea{
+ width:100%;background:#11151b;color:white;
+ border:1px solid var(--line);border-radius:8px;
+ padding:12px;margin:6px 0 12px;font:inherit;
+}
+textarea{min-height:100px;resize:vertical}
+.option{
+ display:block;width:100%;text-align:left;margin:8px 0;
+ background:var(--panel2);
+}
+.option.correct{border-color:var(--green);color:var(--green)}
+.option.wrong{border-color:var(--red);color:var(--red)}
+.candle-wrap{
+ display:flex;align-items:center;justify-content:center;
+ gap:9px;height:180px;background:#11151b;
+ border-radius:10px;margin:12px 0;
+}
+.candle{width:17px;height:90px;position:relative;background:var(--green);border-radius:2px}
+.candle:before{content:"";position:absolute;width:2px;height:130%;background:inherit;left:7px;top:-15%}
+.candle.down{background:var(--red)}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.notice{border:1px solid #80652e;background:#292315;padding:12px;border-radius:9px;color:#f0d79e}
+</style>
+</head>
+<body>
+<header>
+ <h1>SIGMA TRADER V8</h1>
+ <p>COMPLETE TRADING ACADEMY • LEARN • PRACTICE • REVIEW</p>
+ <p id="modeText">የትምህርት ሁኔታ / EDUCATIONAL MODE ONLY</p>
+</header>
+
+<div class="container">
+ <div class="topbar">
+  <div><b class="gold">SIGMA ACADEMY</b><div class="small">Version 8.0</div></div>
+  <button id="langBtn" onclick="toggleLanguage()">English</button>
+ </div>
+
+ <nav>
+  <button class="active" onclick="showPage('dashboard',this)" data-am="ዳሽቦርድ" data-en="Dashboard">ዳሽቦርድ</button>
+  <button onclick="showPage('learning',this)" data-am="ትምህርት" data-en="Learning">ትምህርት</button>
+  <button onclick="showPage('quiz',this)" data-am="Quiz" data-en="Quiz">Quiz</button>
+  <button onclick="showPage('practice',this)" data-am="ልምምድ" data-en="Practice">ልምምድ</button>
+  <button onclick="showPage('journal',this)" data-am="Journal" data-en="Journal">Journal</button>
+  <button onclick="showPage('report',this)" data-am="ሪፖርት" data-en="Report">ሪፖርት</button>
+ </nav>
+
+ <section id="dashboard" class="page">
+  <div class="card">
+   <h2 data-am="እንኳን ወደ SIGMA TRADER V8 በደህና መጡ" data-en="Welcome to SIGMA TRADER V8">እንኳን ወደ SIGMA TRADER V8 በደህና መጡ</h2>
+   <p data-am="ከመሠረታዊ እስከ የላቀ የገበያ እውቀት በደረጃ ይማሩ።" data-en="Learn market concepts step by step, from fundamentals to advanced topics.">ከመሠረታዊ እስከ የላቀ የገበያ እውቀት በደረጃ ይማሩ።</p>
+   <div class="notice" data-am="ይህ አፕ ለትምህርት ብቻ ነው። የቀጥታ የገበያ ውሂብ ወይም የእውነተኛ ግብይት ባህሪ የለውም።" data-en="Educational use only. No live market data or real-money trading functionality.">ይህ አፕ ለትምህርት ብቻ ነው። የቀጥታ የገበያ ውሂብ ወይም የእውነተኛ ግብይት ባህሪ የለውም።</div>
+  </div>
+  <div class="grid">
+   <div class="stat"><strong id="doneCount">0/10</strong><span data-am="የተጠናቀቁ ትምህርቶች" data-en="Lessons completed">የተጠናቀቁ ትምህርቶች</span></div>
+   <div class="stat"><strong id="bestScore">0%</strong><span data-am="ምርጥ Quiz" data-en="Best quiz">ምርጥ Quiz</span></div>
+   <div class="stat"><strong id="journalCount">0</strong><span data-am="Journal ጽሁፎች" data-en="Journal entries">Journal ጽሁፎች</span></div>
+   <div class="stat"><strong id="practiceCount">0</strong><span data-am="የልምምድ ክፍለ ጊዜዎች" data-en="Practice sessions">የልምምድ ክፍለ ጊዜዎች</span></div>
+  </div>
+  <div class="card">
+   <h3 data-am="የትምህርት እድገት" data-en="Learning progress">የትምህርት እድገት</h3>
+   <div class="progress"><span id="progressBar"></span></div>
+   <p id="progressText">0% complete</p>
+   <button onclick="showPage('learning') " data-am="ትምህርት ጀምር" data-en="Start learning">ትምህርት ጀምር</button>
+  </div>
+ </section>
+
+ <section id="learning" class="page hidden">
+  <div class="card">
+   <h2 data-am="ሙሉ የትምህርት መንገድ" data-en="Complete Learning Path">ሙሉ የትምህርት መንገድ</h2>
+   <p class="small" data-am="እያንዳንዱን ትምህርት አንብበው ሲጨርሱ Mark Complete ይጫኑ።" data-en="Read each lesson, then select Mark Complete.">እያንዳንዱን ትምህርት አንብበው ሲጨርሱ Mark Complete ይጫኑ።</p>
+   <div id="lessons"></div>
+  </div>
+ </section>
+
+ <section id="quiz" class="page hidden">
+  <div class="card">
+   <h2 data-am="የእውቀት ፈተና" data-en="Knowledge Quiz">የእውቀት ፈተና</h2>
+   <p id="quizProgress">Question 1 / 10</p>
+   <div class="progress"><span id="quizBar"></span></div>
+   <h3 id="questionText"></h3>
+   <div id="answers"></div>
+   <p id="feedback"></p>
+   <button id="nextBtn" onclick="nextQuestion()" disabled data-am="ቀጣይ" data-en="Next">ቀጣይ</button>
+   <button onclick="restartQuiz()" data-am="እንደገና ጀምር" data-en="Restart Quiz">እንደገና ጀምር</button>
+   <h3 id="quizResult"></h3>
+  </div>
+ </section>
+
+ <section id="practice" class="page hidden">
+  <div class="card">
+   <h2 data-am="የልምምድ ላብ" data-en="Practice Lab">የልምምድ ላብ</h2>
+   <p data-am="ይህ ሰው ሰራሽ የCandlestick ማሳያ ነው፤ የቀጥታ ገበያ ውሂብ አይደለም።" data-en="This is a synthetic candlestick illustration, not live market data.">ይህ ሰው ሰራሽ የCandlestick ማሳያ ነው፤ የቀጥታ ገበያ ውሂብ አይደለም።</p>
+   <div class="candle-wrap" id="candles"></div>
+   <button onclick="newPractice()" data-am="አዲስ ሰው ሰራሽ ገበታ" data-en="New synthetic chart">አዲስ ሰው ሰራሽ ገበታ</button>
+   <label data-am="ምን አየህ? የገበታ ምልከታህን ጻፍ።" data-en="What did you observe? Write your chart observation.">ምን አየህ? የገበታ ምልከታህን ጻፍ።</label>
+   <textarea id="observation" placeholder="Describe what you observed..."></textarea>
+   <button onclick="savePractice()" data-am="ምልከታዬን አስቀምጥ" data-en="Save observation">ምልከታዬን አስቀምጥ</button>
+   <p id="practiceMsg"></p>
+  </div>
+ </section>
+
+ <section id="journal" class="page hidden">
+  <div class="card">
+   <h2>Trading Journal</h2>
+   <p data-am="የተማርከውን እና ያየኸውን ነገር መዝግብ።" data-en="Record what you learned and observed.">የተማርከውን እና ያየኸውን ነገር መዝግብ።</p>
+   <label data-am="ርዕስ" data-en="Title">ርዕስ</label>
+   <input id="journalTitle" placeholder="e.g. Market Structure">
+   <label data-am="ማስታወሻ" data-en="Note">ማስታወሻ</label>
+   <textarea id="journalNote" placeholder="Write your learning notes..."></textarea>
+   <button onclick="saveJournal()" data-am="አስቀምጥ" data-en="Save">አስቀምጥ</button>
+   <h3 data-am="የቀድሞ ማስታወሻዎች" data-en="Journal History">የቀድሞ ማስታወሻዎች</h3>
+   <div id="journalList"></div>
+  </div>
+ </section>
+
+ <section id="report" class="page hidden">
+  <div class="card">
+   <h2 data-am="የእድገት ሪፖርት" data-en="Performance Report">የእድገት ሪፖርት</h2>
+   <div id="reportContent"></div>
+   <button onclick="downloadReport()" data-am="ሪፖርት አውርድ" data-en="Download Report">ሪፖርት አውርድ</button>
+  </div>
+ </section>
+</div>
+
+<footer>SIGMA TRADER V8 • EDUCATIONAL / SIMULATION ONLY</footer>
+
+<script>
+const lessons=[
+{am:"Trading Fundamentals",en:"Trading Fundamentals",bodyAm:"Trading ማለት በገበያ ውስጥ የንብረት ዋጋ እንቅስቃሴን ማጥናት ነው። Forex የገንዘብ ልውውጥ ገበያ ነው። XAUUSD የወርቅን ዋጋ ከUS Dollar ጋር ያሳያል። Spread የግዢና የሽያጭ ዋጋ ልዩነት ነው።",bodyEn:"Trading is the study of price movement in markets. Forex is the foreign exchange market. XAUUSD represents gold priced against the US dollar. Spread is the difference between bid and ask prices."},
+{am:"Candlesticks",en:"Candlesticks",bodyAm:"Candlestick የተወሰነ ጊዜ የዋጋ ክፍት፣ ከፍተኛ፣ ዝቅተኛ እና መዝጊያ ዋጋዎችን ያሳያል። አንድ ያልተዘጋ candle ቅርጹን ሊቀይር ይችላል።",bodyEn:"A candlestick displays open, high, low and close prices for a time period. An unfinished candle can change before it closes."},
+{am:"Market Structure",en:"Market Structure",bodyAm:"Higher High (HH) ከቀድሞው ከፍተኛ ዋጋ በላይ የሆነ ከፍተኛ ነጥብ ነው። Higher Low (HL) ከቀድሞው ዝቅተኛ ነጥብ በላይ ነው። Lower High (LH) እና Lower Low (LL) ደግሞ ዝቅ ያሉ የዋጋ ነጥቦች ናቸው።",bodyEn:"A Higher High is a peak above the previous peak. A Higher Low is a low above the previous low. Lower High and Lower Low describe declining swing points."},
+{am:"Trend Analysis",en:"Trend Analysis",bodyAm:"Uptrend ብዙ ጊዜ HH እና HL ያሳያል። Downtrend ብዙ ጊዜ LH እና LL ያሳያል። Sideways market ደግሞ በአንድ ክልል ውስጥ ይንቀሳቀሳል።",bodyEn:"An uptrend often forms HH and HL. A downtrend often forms LH and LL. A sideways market moves within a range."},
+{am:"Support and Resistance",en:"Support and Resistance",bodyAm:"Support ዋጋው ቀድሞ የቆመበት ወይም ምላሽ ያሳየበት አካባቢ ነው። Resistance ደግሞ ከላይ የዋጋ ምላሽ የታየበት አካባቢ ነው። ሁለቱም ትክክለኛ የመመለሻ ዋስትና አይደሉም።",bodyEn:"Support is an area where price previously paused or reacted. Resistance is an area where price reacted from above. Neither guarantees a reversal."},
+{am:"EMA, RSI and ATR",en:"EMA, RSI and ATR",bodyAm:"EMA ለቅርብ ዋጋዎች ክብደት የሚሰጥ Moving Average ነው። RSI የዋጋ ፍጥነትን ይለካል። ATR የእንቅስቃሴ መጠንን ይገልጻል። ኢንዲኬተሮች የወደፊት ዋጋን አያረጋግጡም።",bodyEn:"EMA is a moving average that gives more weight to recent prices. RSI measures momentum. ATR describes volatility. Indicators cannot guarantee future prices."},
+{am:"Fibonacci",en:"Fibonacci",bodyAm:"Fibonacci Retracement በዋጋ እንቅስቃሴ ላይ የማጥኛ ደረጃዎችን ያሳያል። 50% እና 61.8% ብዙ ጊዜ ይጠናሉ። እነዚህ ዋስትና ያላቸው የመመለሻ ነጥቦች አይደሉም።",bodyEn:"Fibonacci retracement provides reference levels for studying price movement. 50% and 61.8% are commonly studied. They are not guaranteed reversal points."},
+{am:"BOS, CHoCH and Liquidity",en:"BOS, CHoCH and Liquidity",bodyAm:"BOS (Break of Structure) የቀድሞ የSwing ነጥብ መሰበርን ይገልጻል። CHoCH የመዋቅር ባህሪ ሊቀየር እንደሚችል የሚያመለክት ጽንሰ-ሀሳብ ነው። Liquidity በገበያ ውስጥ የግዢና የሽያጭ ፍላጎት መኖርን ይመለከታል።",bodyEn:"BOS describes a break of a previous swing point. CHoCH is a concept that may indicate a change in market structure. Liquidity concerns the availability of buyers and sellers."},
+{am:"FVG and Multi-Timeframe",en:"FVG and Multi-Timeframe",bodyAm:"Fair Value Gap (FVG) በሶስት Candles መካከል የሚታይ የዋጋ ክፍተት ጽንሰ-ሀሳብ ነው። Multi-Timeframe Analysis ትልቅና ትንሽ የጊዜ ክፍሎችን አንድ ላይ ማጥናት ነው።",bodyEn:"Fair Value Gap is a price-imbalance concept observed across three candles. Multi-timeframe analysis studies larger and smaller chart timeframes together."},
+{am:"Risk Management and Psychology",en:"Risk Management and Psychology",bodyAm:"Risk Management ማለት አደጋንና እርግጠኛ ያልሆነ ውጤትን መረዳት ነው። Drawdown የሂሳብ ዋጋ ከቀድሞ ከፍተኛ ነጥብ መቀነስ ነው። Journal የተማርከውንና ያየኸውን ይመዘግባል። ትዕግስትና የስሜት ቁጥጥር የትምህርት ክፍሎች ናቸው።",bodyEn:"Risk management means understanding uncertainty and potential loss. Drawdown is a decline from a previous account peak. A journal records observations and lessons. Patience and emotional awareness are important learning topics."}
+];
+
+let lang="am";
+let completed=JSON.parse(localStorage.getItem("v8_lessons")||"[]");
+let notes=JSON.parse(localStorage.getItem("v8_notes")||"[]");
+let sessions=Number(localStorage.getItem("v8_sessions")||0);
+let best=Number(localStorage.getItem("v8_best")||0);
+
+function t(am,en){return lang==="am"?am:en}
+function toggleLanguage(){
+ lang=lang==="am"?"en":"am";
+ document.getElementById("langBtn").textContent=lang==="am"?"English":"አማርኛ";
+ document.querySelectorAll("[data-am]").forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+ renderLessons();renderQuiz();renderJournal();updateDashboard();updateReport();
+}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="report")updateReport();
+ if(id==="journal")renderJournal();
+}
+function renderLessons(){
+ const box=document.getElementById("lessons");
+ box.innerHTML="";
+ lessons.forEach((l,i)=>{
+  const done=completed.includes(i);
+  const div=document.createElement("div");
+  div.className="lesson";
+  const h=document.createElement("h3");
+  h.textContent=(i+1)+". "+l[lang];
+  const p=document.createElement("p");
+  p.textContent=lang==="am"?l.bodyAm:l.bodyEn;
+  const b=document.createElement("button");
+  b.textContent=done?t("✓ ተጠናቋል","✓ Completed"):t("Mark Complete","Mark Complete");
+  b.disabled=done;
+  b.onclick=()=>{completed.push(i);localStorage.setItem("v8_lessons",JSON.stringify(completed));renderLessons();updateDashboard();};
+  div.append(h,p,b);box.appendChild(div);
+ });
+}
+function updateDashboard(){
+ const n=completed.length;
+ document.getElementById("doneCount").textContent=n+"/10";
+ document.getElementById("bestScore").textContent=best+"%";
+ document.getElementById("journalCount").textContent=notes.length;
+ document.getElementById("practiceCount").textContent=sessions;
+ document.getElementById("progressBar").style.width=(n*10)+"%";
+ document.getElementById("progressText").textContent=(n*10)+"% complete";
+}
+const questions=[
+{am:"Higher High (HH) ምንድነው?",en:"What is a Higher High?",a:["ከቀድሞው ከፍተኛ ነጥብ በላይ","ከቀድሞው ዝቅተኛ ነጥብ በታች","የግዢ ዋስትና"],e:["A peak above the previous peak","A low below the previous low","A guaranteed buy"],c:0},
+{am:"EMA ምንድነው?",en:"What is an EMA?",a:["የዋጋ ዋስትና","ለቅርብ ዋጋዎች ክብደት የሚሰጥ Moving Average","የBroker ሂሳብ"],e:["A price guarantee","A moving average weighted toward recent prices","A broker account"],c:1},
+{am:"RSI ምንን ይለካል?",en:"What does RSI measure?",a:["Momentum","የገንዘብ ቀሪ ሂሳብ","የBroker ክፍያ"],e:["Momentum","Account balance","Broker fees"],c:0},
+{am:"Fibonacci ደረጃዎች ምንድናቸው?",en:"What are Fibonacci levels?",a:["ዋስትና ያላቸው መመለሻዎች","የማጥኛ ማጣቀሻ ደረጃዎች","የገንዘብ አይነት"],e:["Guaranteed reversals","Study reference levels","A currency"],c:1},
+{am:"BOS ምንን ይገልጻል?",en:"What does BOS describe?",a:["የSwing ነጥብ መሰበር","የገበያ መዝጋት","የSpread መጠን"],e:["A break of a swing point","Market closing","Spread size"],c:0},
+{am:"ATR ምንን ይገልጻል?",en:"What does ATR describe?",a:["የእንቅስቃሴ መጠን","የገንዘብ ሂሳብ","የገበያ ሰዓት"],e:["Volatility","Account balance","Market hours"],c:0},
+{am:"Support ምንድነው?",en:"What is Support?",a:["የቀድሞ የዋጋ ምላሽ አካባቢ","ዋስትና ያለው ግዢ","የBroker ስም"],e:["An area of previous price reaction","A guaranteed buy","A broker name"],c:0},
+{am:"FVG ምንድነው?",en:"What is an FVG?",a:["የዋጋ ክፍተት ጽንሰ-ሀሳብ","የገንዘብ ክፍያ","የጊዜ ሰሌዳ"],e:["A price imbalance concept","A money fee","A timetable"],c:0},
+{am:"Trading Journal ለምን ይጠቅማል?",en:"What is a Trading Journal for?",a:["ትርፍ ለማረጋገጥ","ምልከታና ትምህርት ለመመዝገብ","የወደፊት ዋጋን ለማወቅ"],e:["Guaranteeing profit","Recording observations and lessons","Knowing future prices"],c:1},
+{am:"ያልተዘጋ Candle ምን ሊያደርግ ይችላል?",en:"What can an unfinished candle do?",a:["ቅርጹን ሊቀይር ይችላል","የሚቀጥለውን ዋጋ ያረጋግጣል","ሁልጊዜ አረንጓዴ ይሆናል"],e:["It can change shape","It guarantees the next price","It is always green"],c:0}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const q=questions[qi];
+ if(!q)return;
+ answered=false;
+ document.getElementById("quizProgress").textContent=t("ጥያቄ "+(qi+1)+" / 10","Question "+(qi+1)+" / 10");
+ document.getElementById("quizBar").style.width=((qi+1)*10)+"%";
+ document.getElementById("questionText").textContent=lang==="am"?q.am:q.en;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("nextBtn").disabled=true;
+ document.getElementById("nextBtn").textContent=qi===9?t("Quiz ጨርስ","Finish Quiz"):t("ቀጣይ","Next");
+ const box=document.getElementById("answers");box.innerHTML="";
+ (lang==="am"?q.a:q.e).forEach((a,i)=>{
+  const b=document.createElement("button");b.className="option";b.textContent=a;
+  b.onclick=()=>answer(i,b);box.appendChild(b);
+ });
+}
+function answer(i,btn){
+ if(answered)return;answered=true;
+ const q=questions[qi];
+ const right=i===q.c;if(right)score++;
+ document.querySelectorAll(".option").forEach((b,j)=>{
+  b.disabled=true;if(j===q.c)b.classList.add("correct");
+  if(j===i&&!right)b.classList.add("wrong");
+ });
+ document.getElementById("feedback").textContent=right?t("ትክክል!","Correct!"):t("ትክክል አይደለም።","Not quite.");
+ document.getElementById("nextBtn").disabled=false;
+}
+function nextQuestion(){
+ if(!answered)return;
+ if(qi===9){
+  const result=Math.round(score/10*100);
+  best=Math.max(best,result);localStorage.setItem("v8_best",best);
+  document.getElementById("quizResult").textContent=t("ውጤትህ፦ ","Your score: ")+score+"/10 ("+result+"%)";
+  document.getElementById("nextBtn").disabled=true;
+  document.getElementById("nextBtn").textContent=t("ተጠናቋል","Completed");
+  updateDashboard();return;
+ }
+ qi++;renderQuiz();
+}
+function restartQuiz(){qi=0;score=0;renderQuiz();}
+function newPractice(){
+ const box=document.getElementById("candles");box.innerHTML="";
+ for(let i=0;i<12;i++){
+  const c=document.createElement("div");c.className="candle "+(Math.random()>.5?"":"down");
+  c.style.height=(35+Math.random()*90)+"px";box.appendChild(c);
+ }
+ document.getElementById("practiceMsg").textContent="";
+}
+function savePractice(){
+ const value=document.getElementById("observation").value.trim();
+ if(!value){document.getElementById("practiceMsg").textContent=t("እባክህ ምልከታህን ጻፍ።","Please write your observation.");return;}
+ sessions++;localStorage.setItem("v8_sessions",sessions);
+ document.getElementById("observation").value="";
+ document.getElementById("practiceMsg").textContent=t("ልምምድህ ተመዝግቧል።","Practice saved.");
+ updateDashboard();
+}
+function saveJournal(){
+ const title=document.getElementById("journalTitle").value.trim();
+ const note=document.getElementById("journalNote").value.trim();
+ if(!title||!note){alert(t("ርዕስና ማስታወሻ አስገባ።","Enter a title and note."));return;}
+ notes.unshift({title,note,date:new Date().toLocaleDateString()});
+ localStorage.setItem("v8_notes",JSON.stringify(notes));
+ document.getElementById("journalTitle").value="";
+ document.getElementById("journalNote").value="";
+ renderJournal();updateDashboard();
+}
+function renderJournal(){
+ const box=document.getElementById("journalList");box.innerHTML="";
+ if(!notes.length){box.textContent=t("ምንም ማስታወሻ የለም።","No journal entries yet.");return;}
+ notes.forEach(n=>{
+  const d=document.createElement("div");d.className="lesson";
+  const h=document.createElement("h3");h.textContent=n.title;
+  const p=document.createElement("p");p.textContent=n.note;
+  const s=document.createElement("small");s.textContent=n.date;
+  d.append(h,p,s);box.appendChild(d);
+ });
+}
+function updateReport(){
+ document.getElementById("reportContent").textContent=
+ t("ትምህርቶች፦ ","Lessons: ")+completed.length+"/10\n"+
+ t("ምርጥ Quiz፦ ","Best quiz: ")+best+"%\n"+
+ t("Journal ጽሁፎች፦ ","Journal entries: ")+notes.length+"\n"+
+ t("የልምምድ ጊዜዎች፦ ","Practice sessions: ")+sessions+"\n"+
+ t("አጠቃላይ እድገት፦ ","Overall progress: ")+(completed.length*10)+"%";
+}
+function downloadReport(){
+ updateReport();
+ const text=document.getElementById("reportContent").textContent;
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="SIGMA_TRADER_V8_Report.txt";a.click();
+ URL.revokeObjectURL(url);
+}
+renderLessons();renderQuiz();newPractice();renderJournal();updateDashboard();updateReport();
+</script>
+</body>
+</html>
