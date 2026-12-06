@@ -118,10 +118,19 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
  data-am="በትምህርቶቹ ያገኘኸውን ግንዛቤ ፈትሽ።">
  Test your understanding of the learning modules.</p>
  <div class="card">
+  <h3 data-en="Choose your quiz level" data-am="የፈተና ደረጃ ምረጥ">Choose your quiz level</h3>
+  <div class="actions">
+   <button onclick="startQuizLevel('foundation')" data-en="Foundation" data-am="መሠረታዊ">Foundation</button>
+   <button onclick="startQuizLevel('intermediate')" data-en="Intermediate" data-am="መካከለኛ">Intermediate</button>
+   <button onclick="startQuizLevel('advanced')" data-en="Advanced" data-am="ከፍተኛ">Advanced</button>
+   <button onclick="startQuizLevel('all')" data-en="All questions" data-am="ሁሉንም ጥያቄዎች">All questions</button>
+  </div>
+  <p id="quizLevelInfo" class="small"></p>
   <div id="quizArea"></div>
   <div class="actions">
    <button class="primary" onclick="nextQuestion()" id="nextBtn">Check / Next</button>
    <button onclick="restartQuiz()" data-en="Restart Quiz" data-am="ፈተናውን እንደገና ጀምር">Restart Quiz</button>
+   <button onclick="reviewMistakes()" data-en="Review mistakes" data-am="ስህተቶቼን ገምግም">Review mistakes</button>
   </div>
   <p id="quizFeedback"></p>
   <p id="quizScore" class="gold"></p>
@@ -315,6 +324,22 @@ const questions=[
 ];
 
 let qIndex=0,score=0,answered=false;
+let quizQuestions=questions;
+let quizMode="all";
+let missedQuestions=JSON.parse(localStorage.getItem("sigma8_missed")||"[]");
+function startQuizLevel(level){
+ quizMode=level;
+ const ranges={foundation:[0,7],intermediate:[7,14],advanced:[14,20],all:[0,20]};
+ const range=ranges[level]||ranges.all;
+ quizQuestions=questions.slice(range[0],range[1]);
+ qIndex=0;score=0;renderQuestion();
+ document.getElementById("quizLevelInfo").textContent=t("Selected level: ","የተመረጠው ደረጃ፦ ")+t(level==="foundation"?"Foundation":level==="intermediate"?"Intermediate":level==="advanced"?"Advanced":"All questions",level==="foundation"?"መሠረታዊ":level==="intermediate"?"መካከለኛ":level==="advanced"?"ከፍተኛ":"ሁሉም ጥያቄዎች");
+}
+function reviewMistakes(){
+ if(!missedQuestions.length){document.getElementById("quizFeedback").textContent=t("No mistakes saved. Complete a quiz first.","የተመዘገበ ስህተት የለም። መጀመሪያ ፈተና ጨርስ።");return}
+ quizMode="review";quizQuestions=missedQuestions.map(i=>questions[i]);qIndex=0;score=0;renderQuestion();
+ document.getElementById("quizLevelInfo").textContent=t("Reviewing questions you previously missed.","ቀደም ሲል የተሳሳቱትን ጥያቄዎች እየገመገምክ ነው።");
+}
 
 function t(en,am){return lang==="am"?am:en}
 function updatePlaceholders(){
@@ -380,11 +405,11 @@ function completeLesson(i){
  renderLessons();openLesson(i,false);updateDashboard();updateReport();
 }
 function renderQuestion(){
- const q=questions[qIndex];
+ const q=quizQuestions[qIndex];
  if(!q){finishQuiz();return}
  answered=false;
  document.getElementById("quizArea").innerHTML=`
- <small>${t("Question","ጥያቄ")} ${qIndex+1} / ${questions.length}</small>
+ <small>${t("Question","ጥያቄ")} ${qIndex+1} / ${quizQuestions.length}</small>
  <h3>${q[lang]}</h3>
  ${q[lang==="en"?"opts":"optsAm"].map((o,i)=>`<button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}`;
  document.getElementById("quizFeedback").textContent="";
@@ -396,8 +421,10 @@ function renderQuestion(){
 function answerQuestion(i){
  if(answered)return;
  answered=true;
- const q=questions[qIndex];
- if(i===q.a)score++;
+ const q=quizQuestions[qIndex];
+ const originalIndex=questions.indexOf(q);
+ if(i===q.a){score++;if(quizMode==="review"){missedQuestions=missedQuestions.filter(n=>n!==originalIndex);localStorage.setItem("sigma8_missed",JSON.stringify(missedQuestions));}}
+ else if(!missedQuestions.includes(originalIndex)){missedQuestions.push(originalIndex);localStorage.setItem("sigma8_missed",JSON.stringify(missedQuestions));}
  document.querySelectorAll("#quizArea .option").forEach((b,n)=>{
   b.disabled=true;
   if(n===q.a)b.style.borderColor="#66c69a";
@@ -406,23 +433,23 @@ function answerQuestion(i){
  (i===q.a?t("Correct! ","ትክክል! "):t("Not quite. ","ትክክል አይደለም። "))+q[lang==="en"?"why":"whyAm"];
  document.getElementById("nextBtn").disabled=false;
  document.getElementById("nextBtn").textContent=
- qIndex===questions.length-1?t("Finish Quiz","ፈተናውን ጨርስ"):t("Next Question","ቀጣይ ጥያቄ");
+ qIndex===quizQuestions.length-1?t("Finish Quiz","ፈተናውን ጨርስ"):t("Next Question","ቀጣይ ጥያቄ");
 }
 function nextQuestion(){
  if(!answered)return;
  qIndex++;
- if(qIndex<questions.length)renderQuestion();else finishQuiz();
+ if(qIndex<quizQuestions.length)renderQuestion();else finishQuiz();
 }
 function finishQuiz(){
- const result=Math.round(score/questions.length*100);
+ const result=Math.round(score/quizQuestions.length*100);
  if(result>best){best=result;localStorage.setItem("sigma8_best",best)}
- document.getElementById("quizArea").innerHTML=`<h2>${t("Quiz completed!","ፈተናው ተጠናቋል!")}</h2><div class="stat">${score}/${questions.length}</div>`;
+ document.getElementById("quizArea").innerHTML=`<h2>${t("Quiz completed!","ፈተናው ተጠናቋል!")}</h2><div class="stat">${score}/${quizQuestions.length}</div><p>${t("Questions to review: ","ለመገምገም የቀሩ ጥያቄዎች፦ ")+missedQuestions.length}</p>`;
  document.getElementById("quizFeedback").textContent=t("Your score: ","ውጤትህ፦ ")+result+"%";
  document.getElementById("quizScore").textContent=t("Best score: ","ምርጥ ውጤት፦ ")+best+"%";
  document.getElementById("nextBtn").disabled=true;
  updateDashboard();
 }
-function restartQuiz(){qIndex=0;score=0;renderQuestion()}
+function restartQuiz(){if(quizMode==="review"){reviewMistakes();return}qIndex=0;score=0;renderQuestion()}
 function drawChart(){
  const c=document.getElementById("practiceChart"),ctx=c.getContext("2d");
  ctx.clearRect(0,0,c.width,c.height);
