@@ -81,6 +81,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <p class="muted" id="authMessage" role="status" aria-live="polite">Checking connection...</p>
 </div>
 
+<div id="appContent" hidden>
 <div class="tabs">
 <button class="tab active" data-page="dashboard">Dashboard</button>
 <button class="tab" data-page="analysis">Analysis</button>
@@ -236,6 +237,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </section>
 
 <footer>SIGMA TRADER V3 · EDUCATIONAL USE ONLY · NO LIVE DATA · NO TRADE EXECUTION</footer>
+</div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -395,12 +397,18 @@ updateProgressUI();
 
 function showAuthState(user){
 currentUser=user||null;
-$('authForm').hidden=!!user;
-$('signedInPanel').hidden=!user;
-$('signedInEmail').textContent=user?user.email:'';
-$('authMessage').textContent=user?'Signed in · Cloud sync enabled':'Not signed in · Local device storage';
+const signedIn=!!currentUser;
+$('authForm').hidden=signedIn;
+$('signedInPanel').hidden=!signedIn;
+$('appContent').hidden=!signedIn;
+$('signedInEmail').textContent=signedIn?currentUser.email:'';
+$('authMessage').textContent=signedIn?'Signed in · Cloud sync enabled':'Please sign in or create an account to continue.';
+if(signedIn){
 void renderNotes();
 void loadProgress();
+void renderPracticeSessions();
+void renderQuizResults();
+}
 }
 $('signUpBtn').addEventListener('click',async()=>{
 if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
@@ -486,13 +494,9 @@ $('signedInPanel').hidden=true;
 setStatus('Password recovery link verified. Enter your new password below.');
 return;
 }
-currentUser=session?.user||null;
+const user=session?.user||null;
 $('recoveryPanel').hidden=true;
-$('authForm').hidden=!!currentUser;
-$('signedInPanel').hidden=!currentUser;
-$('signedInEmail').textContent=currentUser?currentUser.email:'';
-$('authMessage').textContent=currentUser?'Signed in · Cloud sync enabled':'Not signed in · Local device storage';
-Promise.resolve().then(()=>{void renderNotes();void loadProgress();});
+showAuthState(user);
 });
 if(db)db.auth.getSession().then(({data,error})=>{
 if(error){$('authMessage').textContent='Auth connection error: '+error.message;return;}
@@ -579,9 +583,11 @@ await renderQuizResults();
 }catch(error){$('quizMessage').textContent='Score: '+score+' / 3. Save failed: '+(error?.message||'Unknown error');}
 });
 
+if(currentUser){
 void renderNotes();
 void renderPracticeSessions();
 void renderQuizResults();
+}
 </script>
 </body>
 </html>
