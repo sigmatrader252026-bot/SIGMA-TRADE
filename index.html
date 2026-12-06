@@ -66,7 +66,10 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </div>
 <div id="signedInPanel" hidden>
 <p class="tag" id="signedInEmail"></p>
+<div class="grid">
+<button id="syncLocalBtn" type="button">Sync this device's notes</button>
 <button id="signOutBtn" type="button">Sign out</button>
+</div>
 </div>
 <p class="muted" id="authMessage" role="status" aria-live="polite">Checking connection...</p>
 </div>
@@ -144,7 +147,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <label for="note">What did you learn today?</label>
 <textarea id="note" maxlength="500" placeholder="Write your learning note..."></textarea>
 <button class="primary" id="save">Save note</button>
-<p class="muted">Signed-in notes sync to your account. When signed out, notes stay on this device.</p>
+<p class="muted">Signed-in notes sync to your account. Notes saved before signing in remain on this device until you choose “Sync this device's notes”.</p>
 <div id="notes"></div>
 </div>
 </section>
@@ -212,37 +215,6 @@ const data=JSON.parse(localStorage.getItem('sigmaNotesV3')||'[]');
 return Array.isArray(data)?data:[];
 }catch(error){return [];}
 }
-
-function renderNotes(){
-const container=$('notes');
-container.replaceChildren();
-getNotes().forEach((note,index)=>{
-const item=document.createElement('div');
-item.className='note';
-const content=document.createElement('p');
-content.textContent=note;
-const remove=document.createElement('button');
-remove.textContent='Delete note';
-remove.addEventListener('click',()=>{
-const notes=getNotes();
-notes.splice(index,1);
-localStorage.setItem('sigmaNotesV3',JSON.stringify(notes));
-renderNotes();
-});
-item.append(content,remove);
-container.append(item);
-});
-}
-
-$('save').addEventListener('click',()=>{
-const value=$('note').value.trim();
-if(!value)return;
-const notes=getNotes();
-notes.unshift(value);
-localStorage.setItem('sigmaNotesV3',JSON.stringify(notes.slice(0,50)));
-$('note').value='';
-renderNotes();
-});
 
 async function renderNotes(){
 const container=$('notes');
@@ -354,6 +326,21 @@ if(error)$('authMessage').textContent=error.message;
 $('signOutBtn').addEventListener('click',async()=>{
 const {error}=await db.auth.signOut();
 if(error)$('authMessage').textContent=error.message;
+});
+
+$('syncLocalBtn').addEventListener('click',async()=>{
+if(!currentUser){$('authMessage').textContent='Sign in before syncing notes.';return;}
+const localNotes=getNotes();
+if(!localNotes.length){$('authMessage').textContent='No notes on this device to sync.';return;}
+$('syncLocalBtn').disabled=true;
+$('authMessage').textContent='Syncing local notes...';
+const rows=localNotes.map(content=>({user_id:currentUser.id,title:'Learning Note',content}));
+const {error}=await db.from('journal_entries').insert(rows);
+$('syncLocalBtn').disabled=false;
+if(error){$('authMessage').textContent='Sync error: '+error.message+' · Local notes were kept.';return;}
+localStorage.removeItem('sigmaNotesV3');
+$('authMessage').textContent=localNotes.length+' local notes synced successfully.';
+await renderNotes();
 });
 db.auth.onAuthStateChange((_event,session)=>{
 currentUser=session?.user||null;
