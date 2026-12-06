@@ -317,6 +317,62 @@ footer{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1p
  .quick-heading h2{font-size:11px}
 }
 
+
+/* DASHEN-INSPIRED APP FLOW: secure entry, account home and profile settings */
+.login-brand{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:15px;border-radius:8px;background:linear-gradient(120deg,#102d68,#174b9a 62%,#1a75b8);border:1px solid #3d70b7}
+.login-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e9f2ff;color:#174b9a;font:800 26px Georgia,serif}
+.login-brand strong,.login-brand span{display:block}
+.login-brand strong{font:800 15px ui-monospace,monospace;letter-spacing:1.5px;color:#fff}
+.login-brand span{font:700 8px ui-monospace,monospace;letter-spacing:1.3px;color:#c6dcff;margin-top:5px}
+#authCard{border-color:#2c4d7c;background:linear-gradient(160deg,#101c30,#101923 72%);padding:20px}
+#authCard h2{font-size:22px;color:#f0f6ff}
+#authCard>.muted{color:#a7bdd5}
+#authCard label{color:#c6d5e5;font-size:12px;font-weight:650}
+#authCard input{background:#091322;border-color:#34516e}
+#authCard .primary{background:linear-gradient(110deg,#2466c4,#17488f);border-color:#4d83cf;color:white}
+#authCard button:not(.primary){background:#15283d;border-color:#34516e}
+.password-toggle{min-height:30px!important;padding:5px 9px!important;font-size:10px!important;margin:-5px 0 10px}
+.settings-head{padding:18px 19px;margin:0 0 12px;border-radius:7px;background:linear-gradient(115deg,#12346d,#174f98 65%,#146caa);border:1px solid #386eae}
+.settings-kicker{font:700 9px ui-monospace,monospace;letter-spacing:1.4px;color:#b9d7ff;margin:0 0 7px}
+.settings-head h2{font-size:23px;color:#fff;margin:0 0 5px}
+.settings-head p:last-child{font-size:11px;color:#d0e2f8;margin:0}
+.settings-profile{display:flex;align-items:center;gap:14px}
+.profile-avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#2d72c8,#163f79);color:#fff;font:800 27px Georgia,serif;border:1px solid #6da0db}
+.profile-data{min-width:0}.profile-data b,.profile-data span,.profile-data small{display:block;overflow-wrap:anywhere}
+.profile-data b{font-size:15px;color:#e5eff9}.profile-data span{font-size:11px;color:#a7bacb;margin-top:4px}.profile-data small{font:700 8px ui-monospace,monospace;color:#79acd0;letter-spacing:1px;margin-top:6px}
+.setting-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #263849;font-size:11px;color:#9fb1c1}
+.setting-row:last-of-type{margin-bottom:12px}
+.setting-value{text-align:right;color:#dceaf3;font-size:10px}
+.setting-check{display:flex;align-items:center;color:#c7d6e4;font-size:11px}
+.signout-button{margin-left:7px!important;border-color:#8d4c55!important;color:#ffdce0!important;background:#3a2029!important}
+.tabs .tab[data-page="settings"]:before{content:"08"}
+body.light-mode{background:#eaf1f8;color:#203247}
+body.light-mode header{background:#edf4fb;border-color:#c9d8e7}
+body.light-mode header h1{color:#174b8d}
+body.light-mode header p,body.light-mode header:after{color:#57718b}
+body.light-mode .card,body.light-mode .quick-panel{background:#fff;border-color:#d2deea;color:#203247}
+body.light-mode .card h2,body.light-mode .quick-heading h2{color:#24496e}
+body.light-mode .metric,body.light-mode .note{background:#f2f6fa;border-color:#d5e0eb;color:#38516a}
+body.light-mode .metric b,body.light-mode .quick-action b{color:#173d6a}
+body.light-mode .quick-action{background:#f3f7fb;border-color:#d4e0ec}
+body.light-mode .quick-action small,body.light-mode .muted{color:#60768c}
+body.light-mode input,body.light-mode select,body.light-mode textarea{background:#fff;color:#203247;border-color:#c6d5e4}
+body.light-mode .tabs{background:#f6f9fc;border-color:#ccd9e6}
+body.light-mode .tabs .tab{color:#38536d}
+body.light-mode .settings-head{background:linear-gradient(115deg,#17488f,#2472b9)}
+body.light-mode .setting-row{color:#516a82;border-color:#dce5ee}
+body.light-mode .setting-value{color:#24496e}
+@media(max-width:640px){
+ #authCard{margin:18px auto;padding:15px}
+ .login-brand{padding:12px}
+ .settings-head{padding:14px}
+ .settings-head h2{font-size:20px}
+ .setting-row{font-size:10px}
+ .setting-value{font-size:9px}
+ .settings-profile{padding:12px}
+ .signout-button{margin:8px 0 0!important}
+}
+
 </style>
 </head>
 <body>
@@ -331,6 +387,10 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 
 
 <div class="card" id="authCard">
+<div class="login-brand">
+  <div class="login-mark">Σ</div>
+  <div><strong>SIGMA TRADER</strong><span>SECURE LEARNING ACCESS</span></div>
+</div>
 <h2>Welcome Back!</h2>
 <p class="muted">Sign in securely to open your SIGMA TRADER learning account and sync your progress.</p>
 <div id="authForm">
@@ -338,6 +398,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
 <label for="authPassword">Account password</label>
 <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
+<button class="password-toggle" id="togglePassword" type="button" aria-pressed="false">Show password</button>
 <div class="grid">
 <button class="primary" id="signInBtn" type="button">Sign in</button>
 <button id="signUpBtn" type="button">Create account</button>
@@ -370,6 +431,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="tab" data-page="learn">Learning</button>
 <button class="tab" data-page="practice">Practice</button>
 <button class="tab" data-page="quiz">Quiz</button>
+<button class="tab" data-page="settings">Settings</button>
 </nav>
 <div class="page-content">
 
@@ -550,9 +612,54 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <h2>Previous Quiz Results</h2>
 <div id="quizList"></div>
 </div>
+
 </section>
 
-<footer>SIGMA TRADER V3 · EDUCATIONAL USE ONLY · NO LIVE DATA · NO TRADE EXECUTION</footer>
+<section id="settings" class="page">
+<div class="settings-head">
+  <p class="settings-kicker">PERSONAL ACCOUNT</p>
+  <h2>Settings</h2>
+  <p>Manage your SIGMA TRADER learning profile and app preferences.</p>
+</div>
+<div class="card settings-profile">
+  <div class="profile-avatar">Σ</div>
+  <div class="profile-data"><b id="settingsName">Trader</b><span id="settingsEmail">Account email</span><small>LEARNING ACCOUNT · EDUCATIONAL MODE</small></div>
+</div>
+<div class="card">
+  <h2>Account Information</h2>
+  <div class="setting-row"><span>Account status</span><b class="setting-value" id="settingsStatus">Connected</b></div>
+  <div class="setting-row"><span>Cloud synchronization</span><b class="setting-value">Available when signed in</b></div>
+  <button id="settingsSyncBtn" type="button">Sync this device's notes</button>
+</div>
+<div class="card">
+  <h2>Appearance</h2>
+  <label for="appearanceSelect">Display theme</label>
+  <select id="appearanceSelect">
+    <option value="dark">Dark blue</option>
+    <option value="light">Light</option>
+  </select>
+  <p class="muted">Your choice is saved on this device.</p>
+</div>
+<div class="card">
+  <h2>Learning Preferences</h2>
+  <label class="setting-check"><input id="learningReminder" type="checkbox" style="width:auto;margin-right:8px"> Show learning reminder on dashboard</label>
+  <p class="muted">This preference is stored on this device only.</p>
+</div>
+<div class="card">
+  <h2>Security</h2>
+  <p class="muted">Your account password is managed securely through the sign-in service.</p>
+  <button id="settingsPasswordBtn" type="button">Request password reset email</button>
+  <button class="signout-button" id="settingsSignOutBtn" type="button">Sign out</button>
+</div>
+<div class="card">
+  <h2>About SIGMA TRADER</h2>
+  <div class="setting-row"><span>Version</span><b class="setting-value">Learning Lab V4</b></div>
+  <div class="setting-row"><span>Data mode</span><b class="setting-value">Offline examples</b></div>
+  <p class="muted">For education and practice only. No live market connection or trade execution.</p>
+</div>
+</section>
+
+<footer>SIGMA TRADER · EDUCATIONAL USE ONLY · NO LIVE DATA · NO TRADE EXECUTION</footer>
 </div>
 </div>
 </div>
@@ -611,6 +718,36 @@ tab.setAttribute('aria-pressed',active?'true':'false');
 window.scrollTo({top:0,behavior:'auto'});
 return true;
 }
+
+/* Local display and learning preferences */
+const savedTheme=localStorage.getItem('sigmaTheme')||'dark';
+document.body.classList.toggle('light-mode',savedTheme==='light');
+if($('appearanceSelect'))$('appearanceSelect').value=savedTheme;
+if($('learningReminder'))$('learningReminder').checked=localStorage.getItem('sigmaLearningReminder')!=='off';
+$('appearanceSelect')?.addEventListener('change',()=>{
+const theme=$('appearanceSelect').value;
+document.body.classList.toggle('light-mode',theme==='light');
+localStorage.setItem('sigmaTheme',theme);
+});
+$('learningReminder')?.addEventListener('change',()=>{
+localStorage.setItem('sigmaLearningReminder',$('learningReminder').checked?'on':'off');
+const reminder=document.querySelector('.bank-welcome + .quick-panel + .brand-hero');
+if(reminder)reminder.hidden=!$('learningReminder').checked;
+});
+$('settingsSyncBtn')?.addEventListener('click',()=>$('syncLocalBtn').click());
+$('settingsSignOutBtn')?.addEventListener('click',()=>$('signOutBtn').click());
+$('settingsPasswordBtn')?.addEventListener('click',async()=>{
+if(!db||!currentUser?.email){$('authMessage').textContent='Sign in to request a password reset.';return;}
+$('authEmail').value=currentUser.email;
+$('forgotPasswordBtn').click();
+});
+$('togglePassword')?.addEventListener('click',()=>{
+const field=$('authPassword');
+const reveal=field.type==='password';
+field.type=reveal?'text':'password';
+$('togglePassword').textContent=reveal?'Hide password':'Show password';
+$('togglePassword').setAttribute('aria-pressed',reveal?'true':'false');
+});
 document.querySelectorAll('.quick-action').forEach(button=>{
 button.addEventListener('click',()=>showPage(button.dataset.target));
 });
@@ -747,6 +884,9 @@ $('signedInEmail').textContent=signedIn?currentUser.email:'';
 const displayName=signedIn?(currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'Trader'):'Trader';
 if($('welcomeName'))$('welcomeName').textContent=displayName;
 if($('accountSyncLabel'))$('accountSyncLabel').textContent=signedIn?'SYNC ACTIVE':'LOCAL MODE';
+if($('settingsName'))$('settingsName').textContent=displayName;
+if($('settingsEmail'))$('settingsEmail').textContent=signedIn?currentUser.email:'';
+if($('settingsStatus'))$('settingsStatus').textContent=signedIn?'ACTIVE':'NOT SIGNED IN';
 $('authMessage').textContent=signedIn?'Signed in · Cloud sync enabled':'Please sign in or create an account to continue.';
 if(signedIn){
 void renderNotes();
