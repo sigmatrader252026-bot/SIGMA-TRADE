@@ -847,16 +847,6 @@ page.setAttribute('aria-hidden',page.id==='dashboard'?'false':'true');
 });
 showPage('dashboard');
 
-$('asset').addEventListener('change',()=>{
-const bitcoin=$('asset').value==='bitcoin';
-$('assetname').textContent=bitcoin?'Bitcoin':'Gold';
-$('trend').textContent=bitcoin?'Trend study':'Trend study';
-$('setup').textContent=bitcoin?'Volatility study':'Pullback study';
-$('explain').textContent=bitcoin
-?'Bitcoin is an example for studying volatility and market structure. No live data is used.'
-:'Gold is an example for studying trend, pullback and price structure. No live data is used.';
-});
-
 $('calculate').addEventListener('click',()=>{
 const balance=Number($('balance').value);
 const pct=Number($('riskpct').value);
