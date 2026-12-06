@@ -428,12 +428,50 @@ body.light-mode .setting-value{color:#24496e}
  .signout-button{margin:8px 0 0!important}
 }
 
+
+/* CLEAN MOBILE-BANKING HOME */
+.notice{display:none!important}
+.app-header{padding:13px 18px!important;min-height:58px;background:#0c141e!important;border-bottom:1px solid #263849!important;box-shadow:none!important}
+.app-header:after{display:none!important}
+.app-header h1{font-size:17px!important;letter-spacing:1.5px!important}
+.app-header p{font-size:8px!important;letter-spacing:1px!important;margin:3px 0 0!important}
+#authCard{max-width:430px!important;margin:clamp(30px,9vh,90px) auto 24px!important;border-radius:14px!important}
+#authCard .login-brand{margin-bottom:18px}
+#authCard h2{margin-bottom:6px}
+.app-layout{display:block!important;max-width:760px;margin:14px auto 0!important}
+.app-layout>.tabs{display:none!important}
+.app-layout>.page-content{max-width:none!important;width:100%}
+.bank-welcome{align-items:flex-start;padding:16px!important;margin-bottom:12px!important;border-radius:12px!important}
+.welcome-copy h2{font-size:21px!important}
+.account-strip{min-width:0!important;grid-template-columns:1fr!important;gap:5px!important}
+.account-strip div{padding:7px 9px!important}
+.quick-panel{border-radius:12px!important;padding:14px!important}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.quick-action{min-height:78px!important;border-radius:10px!important;padding:10px!important}
+.quick-action>i{width:32px!important;height:32px!important}
+.quick-action>strong{font-size:19px!important}
+@media(max-width:640px){
+ .app-header{padding:12px 14px!important}
+ #authCard{margin:34px 8px 20px!important;padding:16px!important}
+ .bank-welcome{display:flex!important;flex-direction:column!important;gap:12px!important}
+ .account-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
+ .account-strip div{padding:7px 5px!important;min-width:0}
+ .account-strip span{font-size:7px!important}
+ .account-strip b{font-size:9px!important;overflow-wrap:anywhere}
+ .quick-panel{padding:11px!important}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .quick-action{grid-template-columns:29px minmax(0,1fr) 10px!important;gap:6px!important;min-height:72px!important;padding:8px!important}
+ .quick-action>i{width:28px!important;height:28px!important;font-size:14px!important}
+ .quick-action b{font-size:9px!important}
+ .quick-action small{font-size:7px!important}
+}
+
 </style>
 </head>
 <body>
-<header>
+<header class="app-header">
 <h1>SIGMA TRADER</h1>
-<p>INSTITUTIONAL TERMINAL · EDUCATIONAL MARKET LAB</p>
+<p>LEARNING ACCOUNT</p>
 </header>
 <main>
 <div class="notice">
@@ -493,69 +531,29 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <section id="dashboard" class="page active">
 <div class="bank-welcome">
   <div class="welcome-copy">
-    <p class="welcome-kicker">SIGMA TRADER · PERSONAL LEARNING SPACE</p>
-    <h2>Hello, <span id="welcomeName">Trader</span></h2>
-    <p>Welcome back! Continue your market-learning journey.</p>
+    <p class="welcome-kicker">SIGMA TRADER</p>
+    <h2>Welcome, <span id="welcomeName">Trader</span></h2>
+    <p>Your learning space is ready.</p>
   </div>
   <div class="account-strip">
-    <div><span>ACCOUNT</span><b>Learning Account</b></div>
-    <div><span>SYNC STATUS</span><b id="accountSyncLabel">Connected</b></div>
-    <div><span>MODE</span><b>EDUCATIONAL</b></div>
+    <div><span>ACCOUNT</span><b>Learning</b></div>
+    <div><span>SYNC</span><b id="accountSyncLabel">Connected</b></div>
+    <div><span>MODE</span><b>EDUCATION</b></div>
   </div>
 </div>
 <div class="quick-panel">
-  <div class="quick-heading"><h2>Quick Access</h2><span>CHOOSE A SERVICE</span></div>
+  <div class="quick-heading"><h2>Services</h2><span>SELECT TO OPEN</span></div>
   <div class="quick-grid">
-    <button class="quick-action" type="button" data-target="analysis"><i>⌁</i><span><b>Market Analysis</b><small>Open analysis workspace</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="risk"><i>◇</i><span><b>Risk Lab</b><small>Practice risk mathematics</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="journal"><i>▤</i><span><b>My Journal</b><small>Write and review notes</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="learn"><i>▣</i><span><b>Learning Center</b><small>Continue your lessons</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="practice"><i>◎</i><span><b>Practice</b><small>Explore study scenarios</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="quiz"><i>✓</i><span><b>Knowledge Quiz</b><small>Check your understanding</small></span><strong>›</strong></button>
-    <button class="quick-action" type="button" data-target="settings"><i>⚙</i><span><b>Quick Settings</b><small>Profile and preferences</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="analysis"><i>⌁</i><span><b>Market Analysis</b><small>Study market structure</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="risk"><i>◇</i><span><b>Risk Lab</b><small>Learn risk concepts</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="journal"><i>▤</i><span><b>My Journal</b><small>Your saved notes</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="learn"><i>▣</i><span><b>Learning Center</b><small>Continue lessons</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="practice"><i>◎</i><span><b>Practice</b><small>Study scenarios</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="quiz"><i>✓</i><span><b>Knowledge Quiz</b><small>Review knowledge</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="settings"><i>⚙</i><span><b>Settings</b><small>Account preferences</small></span><strong>›</strong></button>
   </div>
 </div>
-<div class="brand-hero" aria-label="SIGMA TRADER branded welcome board">
-<svg class="brand-emblem" viewBox="0 0 360 245" role="img" aria-label="Gold crown, S monogram and rising arrow">
-<defs><linearGradient id="sigmaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".48" stop-color="#d8ad4b"/><stop offset="1" stop-color="#8b6420"/></linearGradient></defs>
-<circle cx="180" cy="126" r="105" fill="#101216" stroke="url(#sigmaGold)" stroke-width="3"/><circle cx="180" cy="126" r="94" fill="none" stroke="#d8ad4b66" stroke-width="1.5"/>
-<path d="M112 69 126 38 151 59 180 25 209 59 234 38 248 69Z" fill="url(#sigmaGold)" stroke="#f4d98e" stroke-width="2"/><path d="M112 76H248L240 88H120Z" fill="#b8862d"/>
-<text x="180" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="118" font-weight="bold" fill="url(#sigmaGold)">S</text>
-<path d="m91 188 46-33 28 14 54-53 23 12 36-45" fill="none" stroke="#fff0ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 83h22v22" fill="none" stroke="#fff0ad" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<div class="brand-title">SIGMA TRADER</div>
-<p class="brand-tagline">DISCIPLINE · PRECISION · CONSISTENCY</p>
-<p class="brand-caption">WELCOME TO SIGMA TRADER</p>
-</div>
-<div class="card">
-<h2>Market Learning Dashboard</h2>
-<label for="asset">Choose learning example</label>
-<select id="asset">
-<option value="gold">XAUUSD · Gold</option>
-<option value="bitcoin">BTCUSD · Bitcoin</option>
-</select>
-<div class="grid">
-<div class="metric">Example asset<b id="assetname">Gold</b></div>
-<div class="metric">Data mode<b>OFFLINE</b></div>
-<div class="metric">H1 concept<b id="trend">Trend study</b></div>
-<div class="metric">M5 concept<b id="setup">Pullback study</b></div>
-</div>
-</div>
-<div class="card">
-<h2>Learning Status</h2>
-<div class="metric">
-<b id="status">STUDY MODE</b>
-<p class="muted" id="explain">Study the concepts below. No trade signal is generated.</p>
-</div>
-<h3>Learning progress</h3>
-<div class="bar"><span id="progress" style="width:0%"></span></div>
-<p class="muted" id="progressText">0 of 4 concepts reviewed</p>
-</div>
-<div class="card">
-<h2>Today's Learning Reminder</h2>
-<p>ከመተንተንህ በፊት ገበያውን ተመልከት። ሁሉንም ሁኔታዎች ለመረዳት ጊዜ ውሰድ።</p>
-</div>
-</section>
+</section>>
 
 <section id="analysis" class="page">
 <div class="card">
