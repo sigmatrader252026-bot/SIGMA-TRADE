@@ -283,6 +283,40 @@ footer{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1p
  .tabs .tab{font-size:11px;padding:8px}
 }
 
+
+/* BANK-INSPIRED PERSONAL DASHBOARD — SIGMA branding, learning-only actions */
+.bank-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px;margin:0 0 12px;background:linear-gradient(120deg,#122438,#10202d 58%,#17251f);border:1px solid #34536a;border-radius:9px;box-shadow:0 12px 28px #0004}
+.welcome-copy{min-width:0}.welcome-kicker{font:700 9px ui-monospace,monospace;letter-spacing:1.4px;color:#83abc4;margin:0 0 8px}
+.welcome-copy h2{font-size:23px;color:#e4edf5;margin:0 0 5px}.welcome-copy p:last-child{font-size:12px;color:#9db1c1;margin:0}
+.account-strip{display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:7px;min-width:48%}
+.account-strip div{padding:11px;background:#0a1520;border:1px solid #2b4357;border-radius:6px}
+.account-strip span{display:block;color:#7893a8;font:700 8px ui-monospace,monospace;letter-spacing:1px;margin-bottom:6px}
+.account-strip b{display:block;color:#dceaf3;font:700 11px ui-monospace,monospace}
+.quick-panel{background:#101923;border:1px solid #263849;border-radius:7px;padding:15px;margin:0 0 13px;box-shadow:0 8px 22px #0003}
+.quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.quick-heading h2{font:700 13px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:#c6d6e3;margin:0}
+.quick-heading span{font:700 8px ui-monospace,monospace;letter-spacing:1px;color:#748da1}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick-action{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:88px;padding:11px;background:#0b1621;border:1px solid #2a4052;border-radius:6px;text-align:left}
+.quick-action i{display:grid;place-items:center;width:25px;height:25px;background:#173248;border-radius:5px;color:#8dc6e3;font-style:normal;font-size:16px}
+.quick-action b{font:700 10px ui-monospace,monospace;color:#dceaf3}
+.quick-action small{font:9px ui-monospace,monospace;color:#8197a9}
+.quick-action:hover{background:#14283a;border-color:#4c829f}
+#authCard h2{color:#d7e5ef}
+@media(max-width:640px){
+ .bank-welcome{display:block;padding:13px}
+ .welcome-copy h2{font-size:19px}
+ .account-strip{grid-template-columns:1fr;min-width:0;margin-top:13px}
+ .account-strip div{padding:8px}
+ .account-strip span{margin-bottom:3px}
+ .quick-panel{padding:10px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .quick-action{min-height:80px;padding:9px}
+ .quick-action b{font-size:9px}
+ .quick-action small{font-size:8px}
+ .quick-heading h2{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -297,12 +331,12 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 
 
 <div class="card" id="authCard">
-<h2>Account · Cloud Sync</h2>
-<p class="muted">Create an account or sign in to sync your learning progress and journal securely.</p>
+<h2>Welcome Back!</h2>
+<p class="muted">Sign in securely to open your SIGMA TRADER learning account and sync your progress.</p>
 <div id="authForm">
 <label for="authEmail">Email</label>
 <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-<label for="authPassword">Password</label>
+<label for="authPassword">Account password</label>
 <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
 <div class="grid">
 <button class="primary" id="signInBtn" type="button">Sign in</button>
@@ -340,6 +374,29 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <div class="page-content">
 
 <section id="dashboard" class="page active">
+<div class="bank-welcome">
+  <div class="welcome-copy">
+    <p class="welcome-kicker">SIGMA TRADER · PERSONAL LEARNING SPACE</p>
+    <h2>Hello, <span id="welcomeName">Trader</span></h2>
+    <p>Welcome back! Continue your market-learning journey.</p>
+  </div>
+  <div class="account-strip">
+    <div><span>ACCOUNT</span><b>Learning Account</b></div>
+    <div><span>SYNC STATUS</span><b id="accountSyncLabel">Connected</b></div>
+    <div><span>MODE</span><b>EDUCATIONAL</b></div>
+  </div>
+</div>
+<div class="quick-panel">
+  <div class="quick-heading"><h2>Quick Services</h2><span>SELECT A MODULE</span></div>
+  <div class="quick-grid">
+    <button class="quick-action" data-target="analysis"><i>⌁</i><b>Market Analysis</b><small>Study concepts</small></button>
+    <button class="quick-action" data-target="risk"><i>◇</i><b>Risk Lab</b><small>Math practice</small></button>
+    <button class="quick-action" data-target="journal"><i>▤</i><b>My Journal</b><small>Saved notes</small></button>
+    <button class="quick-action" data-target="learn"><i>▣</i><b>Learning</b><small>Study lessons</small></button>
+    <button class="quick-action" data-target="practice"><i>◎</i><b>Practice</b><small>Study scenarios</small></button>
+    <button class="quick-action" data-target="quiz"><i>✓</i><b>Knowledge Quiz</b><small>Test learning</small></button>
+  </div>
+</div>
 <div class="brand-hero" aria-label="SIGMA TRADER branded welcome board">
 <svg class="brand-emblem" viewBox="0 0 360 245" role="img" aria-label="Gold crown, S monogram and rising arrow">
 <defs><linearGradient id="sigmaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".48" stop-color="#d8ad4b"/><stop offset="1" stop-color="#8b6420"/></linearGradient></defs>
@@ -554,6 +611,9 @@ tab.setAttribute('aria-pressed',active?'true':'false');
 window.scrollTo({top:0,behavior:'auto'});
 return true;
 }
+document.querySelectorAll('.quick-action').forEach(button=>{
+button.addEventListener('click',()=>showPage(button.dataset.target));
+});
 document.querySelectorAll('.tabs .tab').forEach(button=>{
 button.setAttribute('type','button');
 button.addEventListener('click',()=>showPage(button.dataset.page));
@@ -684,6 +744,9 @@ $('authForm').hidden=signedIn;
 $('signedInPanel').hidden=!signedIn;
 $('appContent').hidden=!signedIn;
 $('signedInEmail').textContent=signedIn?currentUser.email:'';
+const displayName=signedIn?(currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'Trader'):'Trader';
+if($('welcomeName'))$('welcomeName').textContent=displayName;
+if($('accountSyncLabel'))$('accountSyncLabel').textContent=signedIn?'SYNC ACTIVE':'LOCAL MODE';
 $('authMessage').textContent=signedIn?'Signed in · Cloud sync enabled':'Please sign in or create an account to continue.';
 if(signedIn){
 void renderNotes();
