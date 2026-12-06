@@ -63,6 +63,13 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="primary" id="signInBtn" type="button">Sign in</button>
 <button id="signUpBtn" type="button">Create account</button>
 </div>
+<button id="forgotPasswordBtn" type="button">Forgot Password?</button>
+</div>
+<div id="recoveryPanel" hidden>
+<p class="muted">Set a new password for your account.</p>
+<label for="newPassword">New password</label>
+<input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+<button class="primary" id="updatePasswordBtn" type="button">Update password</button>
 </div>
 <div id="signedInPanel" hidden>
 <p class="tag" id="signedInEmail"></p>
@@ -350,6 +357,38 @@ $('authMessage').textContent='Signing in...';
 const {error}=await db.auth.signInWithPassword({email,password});
 if(error)$('authMessage').textContent=error.message;
 });
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
+const email=$('authEmail').value.trim();
+if(!email){setStatus('Enter your account email first, then choose Forgot Password.');$('authEmail').focus();return;}
+$('forgotPasswordBtn').disabled=true;
+setStatus('Sending password reset email...');
+try{
+const redirectTo=window.location.origin+window.location.pathname;
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+if(error){setStatus('Password reset request failed: '+error.message);return;}
+setStatus('Password reset email sent. Check your inbox and spam folder, then open the link on this device.');
+}catch(error){showUnexpectedError('Password reset request failed',error);}
+finally{$('forgotPasswordBtn').disabled=false;}
+});
+
+$('updatePasswordBtn').addEventListener('click',async()=>{
+if(!db){setStatus('Cloud service unavailable.');return;}
+const password=$('newPassword').value;
+if(password.length<8){setStatus('New password must be at least 8 characters.');return;}
+$('updatePasswordBtn').disabled=true;
+setStatus('Updating password...');
+try{
+const {error}=await db.auth.updateUser({password});
+if(error){setStatus('Password update failed: '+error.message);return;}
+$('newPassword').value='';
+$('recoveryPanel').hidden=true;
+$('authForm').hidden=false;
+setStatus('Password updated successfully. You can now sign in with your new password.');
+}catch(error){showUnexpectedError('Password update failed',error);}
+finally{$('updatePasswordBtn').disabled=false;}
+});
+
 $('signOutBtn').addEventListener('click',async()=>{
 if(!db){setStatus('Cloud service unavailable.');return;}
 const {error}=await db.auth.signOut();
@@ -371,8 +410,16 @@ localStorage.removeItem('sigmaNotesV3');
 $('authMessage').textContent=localNotes.length+' local notes synced successfully.';
 await renderNotes();
 });
-if(db)db.auth.onAuthStateChange((_event,session)=>{
+if(db)db.auth.onAuthStateChange((event,session)=>{
+if(event==='PASSWORD_RECOVERY'){
+$('recoveryPanel').hidden=false;
+$('authForm').hidden=true;
+$('signedInPanel').hidden=true;
+setStatus('Password recovery link verified. Enter your new password below.');
+return;
+}
 currentUser=session?.user||null;
+$('recoveryPanel').hidden=true;
 $('authForm').hidden=!!currentUser;
 $('signedInPanel').hidden=!currentUser;
 $('signedInEmail').textContent=currentUser?currentUser.email:'';
