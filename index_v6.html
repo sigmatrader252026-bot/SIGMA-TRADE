@@ -1,0 +1,315 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>SIGMA TRADER V6</title>
+<style>
+:root{--bg:#101216;--panel:#191d24;--gold:#d6ad55;--muted:#a8adb7;--line:#343943;--green:#62c99a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f5f5;font:15px Arial,sans-serif}
+header{padding:22px 16px;background:#171a20;border-bottom:1px solid var(--gold)}
+h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:25px}
+header p{color:var(--muted);margin:7px 0 0;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#14171c;position:sticky;top:0;z-index:2}
+nav button{background:#242933;color:#eee;border:1px solid var(--line);padding:10px 13px;border-radius:8px;white-space:nowrap}
+nav button.active{background:var(--gold);color:#111}
+main{padding:15px;max-width:900px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+h2{color:var(--gold);font-size:20px}
+h3{margin-top:0}
+p,.muted{color:var(--muted);line-height:1.55}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#222731;padding:15px;border-radius:10px}
+.stat strong{display:block;color:var(--gold);font-size:24px;margin-top:8px}
+button.action{background:var(--gold);color:#111;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;margin:5px 4px 5px 0}
+button.secondary{background:#303641;color:white;border:1px solid var(--line);padding:10px;border-radius:8px}
+input,textarea,select{width:100%;background:#101318;color:white;border:1px solid #444b58;padding:12px;border-radius:8px;margin:7px 0 12px}
+textarea{min-height:100px;resize:vertical}
+label{color:var(--muted);font-size:13px}
+.progress{height:10px;background:#303641;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+.lesson{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.lesson input{width:auto;margin:3px 0}
+canvas{width:100%;height:220px;background:#101318;border-radius:8px;border:1px solid var(--line)}
+.note{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#818792;font-size:12px}
+.small{font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>SIGMA TRADER <span style="color:white">V6</span></h1>
+<p>LEARN • PRACTICE • REVIEW | ADVANCED EDUCATIONAL LAB</p>
+</header>
+
+<nav>
+<button class="active" onclick="tab('dashboard',this)">Dashboard</button>
+<button onclick="tab('learning',this)">Learning</button>
+<button onclick="tab('chart',this)">Practice Chart</button>
+<button onclick="tab('risk',this)">Risk Lesson</button>
+<button onclick="tab('journal',this)">Journal</button>
+<button onclick="tab('report',this)">Weekly Report</button>
+</nav>
+
+<main>
+<section id="dashboard" class="active">
+<h2>Learning Dashboard</h2>
+<div class="card">
+<p>MODE</p>
+<h3 style="color:var(--green)">EDUCATIONAL / SIMULATION ONLY</h3>
+<p>Build knowledge through study, observation and review.</p>
+</div>
+<div class="statgrid">
+<div class="stat">Lessons completed<strong id="lessonStat">0/5</strong></div>
+<div class="stat">Learning progress<strong id="progressStat">0%</strong></div>
+<div class="stat">Journal entries<strong id="journalStat">0</strong></div>
+<div class="stat">Practice sessions<strong id="sessionStat">0</strong></div>
+</div>
+<div class="card">
+<h3>Overall Learning Progress</h3>
+<div class="progress"><span id="progressBar"></span></div>
+<p id="progressText">0% completed</p>
+<button class="action" onclick="tab('learning',document.querySelectorAll('nav button')[1])">Continue Learning</button>
+</div>
+<div class="card">
+<h3>Today's Learning Goal</h3>
+<p>Study one concept, observe a practice chart and write one journal reflection.</p>
+</div>
+</section>
+
+<section id="learning">
+<h2>Advanced Learning Path</h2>
+<p>Complete each lesson after studying it.</p>
+<div class="card" id="lessons"></div>
+</section>
+
+<section id="chart">
+<h2>Practice Chart</h2>
+<div class="card">
+<p>Illustrative synthetic candles only. This is not live market data.</p>
+<canvas id="practiceCanvas" width="800" height="300"></canvas>
+<button class="action" onclick="generateChart()">Generate Practice Chart</button>
+<p class="small" id="chartInfo">No practice session generated yet.</p>
+</div>
+<div class="card">
+<h3>Observation Questions</h3>
+<p>1. What direction does the illustrated movement suggest?</p>
+<select id="observation">
+<option value="">Choose an observation</option>
+<option>Mostly upward movement</option>
+<option>Mostly downward movement</option>
+<option>Sideways movement</option>
+</select>
+<p>2. Did you identify a confirmed trend change?</p>
+<select id="trendChange">
+<option value="">Choose an answer</option>
+<option>Not enough evidence</option>
+<option>Possible change to study</option>
+<option>Clear confirmation in this illustration</option>
+</select>
+<button class="action" onclick="saveSession()">Save Practice Session</button>
+</div>
+</section>
+
+<section id="risk">
+<h2>Risk Management Lessons</h2>
+<div class="card">
+<h3>1. Understand Uncertainty</h3>
+<p>Markets are uncertain. No indicator or strategy guarantees an outcome.</p>
+</div>
+<div class="card">
+<h3>2. Understand Percentage Risk</h3>
+<p>Percentage calculations are educational examples, not instructions to risk money.</p>
+<label>Example balance (demo units)</label>
+<input id="balance" type="number" min="0" placeholder="Example: 100">
+<label>Example percentage</label>
+<input id="percent" type="number" min="0" max="100" placeholder="Example: 1">
+<button class="action" onclick="calculate()">Calculate Example</button>
+<h3 id="riskResult">Example result: —</h3>
+</div>
+<div class="card">
+<h3>3. Protect the Learning Process</h3>
+<p>Practice without real money. Record assumptions, uncertainty and mistakes. Never treat a practice result as a promise of future performance.</p>
+</div>
+</section>
+
+<section id="journal">
+<h2>Trading Study Journal</h2>
+<div class="card">
+<label>Entry title</label>
+<input id="noteTitle" maxlength="80" placeholder="Example: Understanding EMA">
+<label>Study reflection</label>
+<textarea id="noteBody" maxlength="1500" placeholder="What did you observe or learn?"></textarea>
+<button class="action" onclick="addNote()">Save Journal Entry</button>
+</div>
+<div class="card">
+<h3>Saved Reflections</h3>
+<div id="notes"></div>
+</div>
+</section>
+
+<section id="report">
+<h2>Weekly Learning Report</h2>
+<div class="card">
+<h3>Your Progress</h3>
+<p id="weeklyLessons">Lessons completed: 0/5</p>
+<p id="weeklyNotes">Journal entries: 0</p>
+<p id="weeklySessions">Practice sessions: 0</p>
+<div class="progress"><span id="weeklyBar"></span></div>
+<h3 id="weeklyPercent">0% learning completion</h3>
+<button class="action" onclick="downloadReport()">Download Study Report</button>
+</div>
+<div class="card">
+<h3>Reflection</h3>
+<p>What concept did you understand best this week?</p>
+<p>Which topic needs more study?</p>
+<p>What will you review next week?</p>
+</div>
+</section>
+</main>
+<footer>
+SIGMA TRADER V6 • EDUCATIONAL USE ONLY<br>
+No live data • No financial advice • No trade execution
+</footer>
+
+<script>
+const lessonList=[
+["Market Structure","Study higher highs, higher lows, lower highs and lower lows."],
+["EMA Concepts","Learn how moving averages can help describe historical price direction."],
+["Fibonacci","Study retracement levels as reference areas, not guaranteed turning points."],
+["Candle Confirmation","Learn why a candle close provides more information than an unfinished candle."],
+["Trading Journal","Record observations, uncertainty, mistakes and lessons."]
+];
+let completed=JSON.parse(localStorage.getItem("sigma6_lessons")||"[]");
+let notes=JSON.parse(localStorage.getItem("sigma6_notes")||"[]");
+let sessions=Number(localStorage.getItem("sigma6_sessions")||0);
+
+function tab(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="chart" && !window.chartDrawn)generateChart();
+if(id==="report")updateReport();
+}
+function renderLessons(){
+const box=document.getElementById("lessons");
+box.innerHTML="";
+lessonList.forEach((item,i)=>{
+const div=document.createElement("div");
+div.className="lesson";
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=completed.includes(i);
+check.onchange=()=>{
+if(check.checked&&!completed.includes(i))completed.push(i);
+if(!check.checked)completed=completed.filter(x=>x!==i);
+localStorage.setItem("sigma6_lessons",JSON.stringify(completed));
+update();
+};
+const content=document.createElement("div");
+const title=document.createElement("strong");
+title.textContent=(i+1)+". "+item[0];
+const desc=document.createElement("p");
+desc.textContent=item[1];
+content.append(title,desc);
+div.append(check,content);
+box.append(div);
+});
+}
+function update(){
+const count=completed.length;
+const pct=Math.round(count/lessonList.length*100);
+document.getElementById("lessonStat").textContent=count+"/5";
+document.getElementById("progressStat").textContent=pct+"%";
+document.getElementById("progressBar").style.width=pct+"%";
+document.getElementById("progressText").textContent=pct+"% completed";
+document.getElementById("journalStat").textContent=notes.length;
+document.getElementById("sessionStat").textContent=sessions;
+}
+function generateChart(){
+const c=document.getElementById("practiceCanvas");
+const ctx=c.getContext("2d");
+ctx.clearRect(0,0,c.width,c.height);
+ctx.strokeStyle="#343943";
+ctx.lineWidth=1;
+for(let y=40;y<300;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke();}
+let price=150;
+for(let i=0;i<36;i++){
+const x=18+i*21;
+const open=price;
+price+=Math.random()*24-10;
+const close=price;
+const high=Math.max(open,close)+Math.random()*12;
+const low=Math.min(open,close)-Math.random()*12;
+const up=close>=open;
+ctx.strokeStyle=up?"#62c99a":"#e16b6b";
+ctx.fillStyle=ctx.strokeStyle;
+ctx.beginPath();ctx.moveTo(x+6,300-high);ctx.lineTo(x+6,300-low);ctx.stroke();
+ctx.fillRect(x,300-Math.max(open,close),12,Math.max(2,Math.abs(close-open)));
+}
+window.chartDrawn=true;
+document.getElementById("chartInfo").textContent="Illustrative chart generated. No real market prices are used.";
+}
+function saveSession(){
+if(!document.getElementById("observation").value||!document.getElementById("trendChange").value){alert("Please complete both observation fields.");return;}
+sessions++;
+localStorage.setItem("sigma6_sessions",sessions);
+document.getElementById("observation").value="";
+document.getElementById("trendChange").value="";
+update();
+alert("Practice session saved.");
+}
+function calculate(){
+const b=Number(document.getElementById("balance").value);
+const p=Number(document.getElementById("percent").value);
+if(!Number.isFinite(b)||!Number.isFinite(p)||b<=0||p<0||p>100){document.getElementById("riskResult").textContent="Enter valid example values.";return;}
+document.getElementById("riskResult").textContent="Example amount: "+(b*p/100).toFixed(2)+" demo units";
+}
+function addNote(){
+const title=document.getElementById("noteTitle").value.trim();
+const body=document.getElementById("noteBody").value.trim();
+if(!title||!body){alert("Enter a title and reflection.");return;}
+notes.unshift({title,body,date:new Date().toLocaleDateString()});
+localStorage.setItem("sigma6_notes",JSON.stringify(notes));
+document.getElementById("noteTitle").value="";
+document.getElementById("noteBody").value="";
+renderNotes();update();
+}
+function renderNotes(){
+const box=document.getElementById("notes");
+box.innerHTML="";
+if(!notes.length){box.textContent="No journal entries yet.";return;}
+notes.forEach(n=>{
+const div=document.createElement("div");
+div.className="note";
+const h=document.createElement("strong");h.textContent=n.title;
+const date=document.createElement("p");date.className="small";date.textContent=n.date;
+const body=document.createElement("p");body.textContent=n.body;
+div.append(h,date,body);box.append(div);
+});
+}
+function updateReport(){
+const count=completed.length,pct=Math.round(count/5*100);
+document.getElementById("weeklyLessons").textContent="Lessons completed: "+count+"/5";
+document.getElementById("weeklyNotes").textContent="Journal entries: "+notes.length;
+document.getElementById("weeklySessions").textContent="Practice sessions: "+sessions;
+document.getElementById("weeklyBar").style.width=pct+"%";
+document.getElementById("weeklyPercent").textContent=pct+"% learning completion";
+}
+function downloadReport(){
+const report="SIGMA TRADER V6 STUDY REPORT\nLessons: "+completed.length+"/5\nJournal entries: "+notes.length+"\nPractice sessions: "+sessions+"\nCompletion: "+Math.round(completed.length/5*100)+"%\nEducational use only.";
+const blob=new Blob([report],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");a.href=url;a.download="sigma-trader-study-report.txt";a.click();
+URL.revokeObjectURL(url);
+}
+renderLessons();renderNotes();update();
+</script>
+</body>
+</html>
