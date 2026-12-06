@@ -17,7 +17,7 @@ header p{margin:5px 0;color:var(--muted);font-size:12px}
 main{max-width:760px;margin:auto;padding:14px}
 .notice{padding:12px;background:#282316;border-left:3px solid var(--gold);border-radius:8px;font-size:12px;color:#eadbb8}
 .tabs{display:flex;gap:7px;overflow-x:auto;margin:14px 0}
-button{font:inherit;border:1px solid var(--line);background:#1b2028;color:white;padding:10px 13px;border-radius:10px;cursor:pointer}
+button{font:inherit;border:1px solid var(--line);background:#1b2028;color:white;padding:10px 13px;border-radius:10px;cursor:pointer;min-height:42px}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tabs button{white-space:nowrap}
 .tab.active,.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
 h2{font-size:17px;color:var(--gold);margin:0 0 12px}
@@ -315,7 +315,7 @@ const container=$('notes');
 container.replaceChildren();
 let notes=[];
 if(currentUser){
-const {data,error}=await db.from('journal_entries').select('id,title,content,created_at').order('created_at',{ascending:false}).limit(50);
+const {data,error}=await db.from('journal_entries').select('id,title,content,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);
 if(error){$('authMessage').textContent='Journal load error: '+error.message;return;}
 notes=data||[];
 }else{
@@ -330,7 +330,7 @@ const remove=document.createElement('button');
 remove.textContent='Delete note';
 remove.addEventListener('click',async()=>{
 if(currentUser){
-const {error}=await db.from('journal_entries').delete().eq('id',note.id);
+const {error}=await db.from('journal_entries').delete().eq('id',note.id).eq('user_id',currentUser.id);
 if(error){$('authMessage').textContent='Delete error: '+error.message;return;}
 }else{
 const local=getNotes();local.splice(index,1);
@@ -407,17 +407,21 @@ if(!db){setStatus('Cloud service unavailable. Please check your connection and r
 const email=$('authEmail').value.trim(),password=$('authPassword').value;
 if(!email||password.length<8){$('authMessage').textContent='Enter a valid email and a password with at least 8 characters.';return;}
 $('authMessage').textContent='Creating account...';
-const {data,error}=await db.auth.signUp({email,password});
+try{const {data,error}=await db.auth.signUp({email,password});
 if(error){$('authMessage').textContent=error.message;return;}
-$('authMessage').textContent=data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.';
+if(data.session)showAuthState(data.user||data.session.user);
+else $('authMessage').textContent='Account created. Check your email to confirm, then sign in.';
+}catch(error){showUnexpectedError('Account creation failed',error);}
 });
 $('signInBtn').addEventListener('click',async()=>{
 if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
 const email=$('authEmail').value.trim(),password=$('authPassword').value;
 if(!email||!password){$('authMessage').textContent='Enter your email and password.';return;}
 $('authMessage').textContent='Signing in...';
-const {error}=await db.auth.signInWithPassword({email,password});
-if(error)$('authMessage').textContent=error.message;
+try{const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){$('authMessage').textContent=error.message;return;}
+showAuthState(data.user||data.session?.user||null);
+}catch(error){showUnexpectedError('Sign in failed',error);}
 });
 $('forgotPasswordBtn').addEventListener('click',async()=>{
 if(!db){setStatus('Cloud service unavailable. Please check your connection and reload.');return;}
@@ -453,8 +457,10 @@ finally{$('updatePasswordBtn').disabled=false;}
 
 $('signOutBtn').addEventListener('click',async()=>{
 if(!db){setStatus('Cloud service unavailable.');return;}
-const {error}=await db.auth.signOut();
+try{const {error}=await db.auth.signOut();
 if(error)$('authMessage').textContent=error.message;
+else showAuthState(null);
+}catch(error){showUnexpectedError('Sign out failed',error);}
 });
 
 $('syncLocalBtn').addEventListener('click',async()=>{
@@ -490,8 +496,8 @@ Promise.resolve().then(()=>{void renderNotes();void loadProgress();});
 });
 if(db)db.auth.getSession().then(({data,error})=>{
 if(error){$('authMessage').textContent='Auth connection error: '+error.message;return;}
-if(!currentUser)showAuthState(data.session?.user||null);
-});
+showAuthState(data.session?.user||null);
+}).catch(error=>showUnexpectedError('Could not restore sign-in session',error));
 
 
 function readLocalArray(key){
@@ -502,7 +508,7 @@ async function renderPracticeSessions(){
 const box=$('practiceList');box.replaceChildren();
 let rows=[];
 if(currentUser){
-const {data,error}=await db.from('practice_sessions').select('id,scenario,analysis_notes,result,created_at').order('created_at',{ascending:false}).limit(30);
+const {data,error}=await db.from('practice_sessions').select('id,scenario,analysis_notes,result,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
 if(error){$('practiceMessage').textContent='Could not load sessions: '+error.message;return;}
 rows=data||[];
 }else rows=readLocalArray('sigmaPracticeV3');
@@ -540,7 +546,7 @@ async function renderQuizResults(){
 const box=$('quizList');box.replaceChildren();
 let rows=[];
 if(currentUser){
-const {data,error}=await db.from('quiz_results').select('id,quiz_name,score,total_questions,completed_at').order('completed_at',{ascending:false}).limit(30);
+const {data,error}=await db.from('quiz_results').select('id,quiz_name,score,total_questions,completed_at').eq('user_id',currentUser.id).order('completed_at',{ascending:false}).limit(30);
 if(error){$('quizMessage').textContent='Could not load quiz results: '+error.message;return;}
 rows=data||[];
 }else rows=readLocalArray('sigmaQuizV3');
@@ -573,9 +579,9 @@ await renderQuizResults();
 }catch(error){$('quizMessage').textContent='Score: '+score+' / 3. Save failed: '+(error?.message||'Unknown error');}
 });
 
-renderNotes();
-renderPracticeSessions();
-renderQuizResults();
+void renderNotes();
+void renderPracticeSessions();
+void renderQuizResults();
 </script>
 </body>
 </html>
