@@ -466,7 +466,18 @@ body.light-mode .setting-value{color:#24496e}
  .quick-action small{font-size:7px!important}
 }
 
+
+.practice-chart{width:100%;height:300px;min-height:260px;border:1px solid #263849;border-radius:6px;overflow:hidden;background:#0b131c}
+.storage-file{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;margin:7px 0;background:#0b141d;border:1px solid #273b4d;border-radius:5px}
+.storage-file-name{min-width:0;overflow-wrap:anywhere;font-size:11px;color:#cbd8e2}
+.storage-file-actions{display:flex;gap:5px;flex-shrink:0}
+.storage-file-actions button{min-height:30px;padding:5px 8px;font-size:10px}
+@media(max-width:640px){.practice-chart{height:250px;min-height:220px}.storage-file{align-items:flex-start;flex-direction:column}.storage-file-actions{width:100%}}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./sigma-icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <header class="app-header">
@@ -640,6 +651,12 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <p class="muted" id="practiceMessage" role="status">Sign in to sync sessions to your account. Without sign-in, they stay on this device.</p>
 </div>
 <div class="card">
+<h2>Interactive Candlestick Study</h2>
+<p class="muted">Synthetic sample data only — not live prices, not a signal, and not a trading tool.</p>
+<div id="sigmaPracticeChart" class="practice-chart" role="img" aria-label="Synthetic educational candlestick chart"></div>
+<p class="muted" id="chartStatus" role="status">Loading sample chart...</p>
+</div>
+<div class="card">
 <h2>Previous Practice Sessions</h2>
 <div id="practiceList"></div>
 </div>
@@ -732,6 +749,15 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
   <button id="settingsSyncBtn" type="button">Sync this device's notes</button>
 </div>
 <div class="card">
+  <h2>Learning Files · Private Cloud Storage</h2>
+  <p class="muted">Upload your own learning notes and study documents. Private to your signed-in account. PDF, PNG, JPG, TXT, DOCX · maximum 10 MB per file.</p>
+  <label for="learningFileInput">Choose a learning file</label>
+  <input id="learningFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.docx,application/pdf,image/png,image/jpeg,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+  <button class="primary" id="uploadLearningFileBtn" type="button">Upload file securely</button>
+  <p class="muted" id="learningFilesMessage" role="status">Sign in to use private cloud storage.</p>
+  <div id="learningFilesList"></div>
+</div>
+<div class="card">
   <h2>Appearance</h2>
   <label for="appearanceSelect">Display theme</label>
   <select id="appearanceSelect">
@@ -766,6 +792,9 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://browser.sentry-cdn.com/8.47.0/bundle.min.js" crossorigin="anonymous"></script>
+<script src="./sentry-config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const SUPABASE_URL='https://ogqvefntybfwhelyzwrb.supabase.co';
@@ -790,6 +819,9 @@ setStatus('Cloud service unavailable. Local learning mode is still available.');
 }
 }catch(error){
 showUnexpectedError('Cloud connection initialization failed',error);
+}
+if(window.Sentry && window.SIGMA_SENTRY_DSN){
+  window.Sentry.init({dsn:window.SIGMA_SENTRY_DSN,sendDefaultPii:false,tracesSampleRate:0});
 }
 window.addEventListener('error',event=>{
 showUnexpectedError('App error',event.error||event.message);
@@ -836,6 +868,8 @@ const pages=[...document.querySelectorAll('main .page')];
 const tabs=[...document.querySelectorAll('.tabs .tab')];
 const target=pages.find(page=>page.id===pageId);
 if(!target)return false;
+if(pageId==='practice')requestAnimationFrame(renderEducationalChart);
+if(pageId==='settings' && currentUser)void loadLearningFiles();
 pages.forEach(page=>{
 const active=page===target;
 page.classList.toggle('active',active);
@@ -1262,6 +1296,136 @@ if(currentUser){
 void renderNotes();
 void renderPracticeSessions();
 void renderQuizResults();
+void loadLearningFiles();
+}
+
+/* Educational candlestick chart: deterministic synthetic data only */
+let sigmaChartInstance=null;
+function renderEducationalChart(){
+ const host=$('sigmaPracticeChart');
+ if(!host)return;
+ if(!window.LightweightCharts){
+  $('chartStatus').textContent='Chart library did not load. Check your internet connection and reload.';
+  return;
+ }
+ if(sigmaChartInstance){
+  sigmaChartInstance.applyOptions({width:host.clientWidth});
+  $('chartStatus').textContent='Synthetic practice chart ready.';
+  return;
+ }
+ const chart=window.LightweightCharts.createChart(host,{
+  width:Math.max(host.clientWidth,280),height:host.clientHeight||300,
+  layout:{background:{type:'solid',color:'#0b131c'},textColor:'#b8c9d6'},
+  grid:{vertLines:{color:'#1d2a36'},horzLines:{color:'#1d2a36'}},
+  rightPriceScale:{borderColor:'#2a3d4f'},
+  timeScale:{borderColor:'#2a3d4f',timeVisible:false}
+ });
+ const candles=chart.addSeries(window.LightweightCharts.CandlestickSeries,{
+  upColor:'#39c99a',downColor:'#df7272',borderVisible:false,
+  wickUpColor:'#39c99a',wickDownColor:'#df7272'
+ });
+ let previous=2000;
+ const sample=[];
+ for(let i=0;i<48;i++){
+  const open=previous;
+  const drift=Math.sin(i*.43)*2.2+Math.cos(i*.17)*1.1;
+  const close=open+drift+(i%7===0?1.4:-.25);
+  const high=Math.max(open,close)+.7+(i%4)*.18;
+  const low=Math.min(open,close)-.65-(i%3)*.16;
+  const date=new Date(Date.UTC(2026,0,1+i));
+  sample.push({time:date.toISOString().slice(0,10),open,high,low,close});
+  previous=close;
+ }
+ candles.setData(sample);
+ chart.timeScale().fitContent();
+ sigmaChartInstance=chart;
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(entries=>{
+   const width=entries[0]?.contentRect?.width;
+   if(width)chart.applyOptions({width:Math.max(280,Math.floor(width))});
+  });
+  observer.observe(host);
+ }
+ $('chartStatus').textContent='48 synthetic candles · Sample data only.';
+}
+
+/* Private Supabase Storage: each file lives in the signed-in user's own folder */
+const LEARNING_BUCKET='sigma-learning-files';
+function safeFileName(name){
+ return String(name||'file').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'_').replace(/^\.+/,'').slice(-100)||'learning-file';
+}
+async function loadLearningFiles(){
+ const box=$('learningFilesList'),status=$('learningFilesMessage');
+ if(!box||!status)return;
+ box.replaceChildren();
+ if(!db||!currentUser){status.textContent='Sign in to use private cloud storage.';return;}
+ status.textContent='Loading your private files...';
+ try{
+  const {data,error}=await db.storage.from(LEARNING_BUCKET).list(currentUser.id,{limit:30,sortBy:{column:'created_at',order:'desc'}});
+  if(error)throw error;
+  const files=(data||[]).filter(item=>item.name && item.id);
+  if(!files.length){status.textContent='No learning files uploaded yet.';return;}
+  status.textContent=files.length+' private file(s).';
+  files.forEach(file=>{
+   const row=document.createElement('div');row.className='storage-file';
+   const name=document.createElement('span');name.className='storage-file-name';name.textContent=file.name;
+   const actions=document.createElement('div');actions.className='storage-file-actions';
+   const download=document.createElement('button');download.type='button';download.textContent='Download';
+   download.addEventListener('click',async()=>{
+    download.disabled=true;
+    try{
+     const {data,error}=await db.storage.from(LEARNING_BUCKET).download(currentUser.id+'/'+file.name);
+     if(error)throw error;
+     const url=URL.createObjectURL(data);const a=document.createElement('a');
+     a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch(error){status.textContent='Download failed: '+(error.message||'Unknown error');}
+    finally{download.disabled=false;}
+   });
+   const remove=document.createElement('button');remove.type='button';remove.textContent='Delete';
+   remove.addEventListener('click',async()=>{
+    if(!window.confirm('Delete this learning file?'))return;
+    remove.disabled=true;
+    try{
+     const {error}=await db.storage.from(LEARNING_BUCKET).remove([currentUser.id+'/'+file.name]);
+     if(error)throw error;
+     await loadLearningFiles();
+    }catch(error){status.textContent='Delete failed: '+(error.message||'Unknown error');remove.disabled=false;}
+   });
+   actions.append(download,remove);row.append(name,actions);box.append(row);
+  });
+ }catch(error){
+  status.textContent='Storage unavailable: '+(error.message||'Check bucket and access policies.');
+ }
+}
+$('uploadLearningFileBtn')?.addEventListener('click',async()=>{
+ const input=$('learningFileInput'),status=$('learningFilesMessage'),button=$('uploadLearningFileBtn');
+ const file=input?.files?.[0];
+ if(!currentUser||!db){status.textContent='Please sign in first.';return;}
+ if(!file){status.textContent='Choose a file first.';return;}
+ if(file.size>10*1024*1024){status.textContent='File is larger than 10 MB.';return;}
+ const allowed=['application/pdf','image/png','image/jpeg','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+ if(!allowed.includes(file.type)){status.textContent='This file type is not supported.';return;}
+ button.disabled=true;status.textContent='Uploading securely...';
+ try{
+  const path=currentUser.id+'/'+Date.now()+'-'+safeFileName(file.name);
+  const {error}=await db.storage.from(LEARNING_BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  input.value='';
+  status.textContent='Upload complete.';
+  await loadLearningFiles();
+ }catch(error){status.textContent='Upload failed: '+(error.message||'Unknown error');}
+ finally{button.disabled=false;}
+});
+window.addEventListener('resize',()=>{
+ if(sigmaChartInstance && $('sigmaPracticeChart')?.clientWidth){
+  sigmaChartInstance.applyOptions({width:$('sigmaPracticeChart').clientWidth});
+ }
+});
+
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('PWA registration unavailable',error)));
 }
 </script>
 </body>
