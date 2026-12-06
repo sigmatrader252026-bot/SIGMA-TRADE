@@ -50,6 +50,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተገናኘም። የእውነተኛ የገበያ ዋጋ፣ የግብይት ምልክት ወይም ትዕዛዝ አያቀርብም።
 </div>
 
+
+<div class="card" id="authCard">
+<h2>Account · Cloud Sync</h2>
+<p class="muted">Create an account or sign in to sync your learning progress and journal securely.</p>
+<div id="authForm">
+<label for="authEmail">Email</label>
+<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="authPassword">Password</label>
+<input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
+<div class="grid">
+<button class="primary" id="signInBtn" type="button">Sign in</button>
+<button id="signUpBtn" type="button">Create account</button>
+</div>
+</div>
+<div id="signedInPanel" hidden>
+<p class="tag" id="signedInEmail"></p>
+<button id="signOutBtn" type="button">Sign out</button>
+</div>
+<p class="muted" id="authMessage" role="status" aria-live="polite">Checking connection...</p>
+</div>
+
 <div class="tabs">
 <button class="tab active" data-page="dashboard">Dashboard</button>
 <button class="tab" data-page="analysis">Analysis</button>
@@ -80,8 +101,8 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <p class="muted" id="explain">Study the concepts below. No trade signal is generated.</p>
 </div>
 <h3>Learning progress</h3>
-<div class="bar"><span id="progress" style="width:25%"></span></div>
-<p class="muted" id="progressText">1 of 4 concepts reviewed</p>
+<div class="bar"><span id="progress" style="width:0%"></span></div>
+<p class="muted" id="progressText">0 of 4 concepts reviewed</p>
 </div>
 <div class="card">
 <h2>Today's Learning Reminder</h2>
@@ -92,10 +113,10 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <section id="analysis" class="page">
 <div class="card">
 <h2>Strategy Learning Checklist</h2>
-<div class="check"><b>1. H1 EMA20 / EMA50</b><p class="muted">EMA20 እና EMA50 የአጠቃላይ አቅጣጫን ለማጥናት ይረዳሉ። ብቻቸውን የወደፊት ዋጋን አይተነብዩም።</p></div>
-<div class="check"><b>2. M5 Pullback</b><p class="muted">Pullback ማለት ከአጠቃላይ እንቅስቃሴ በተቃራኒ የሚታይ ጊዜያዊ የዋጋ እንቅስቃሴ ነው።</p></div>
-<div class="check"><b>3. Fibonacci 50%–61.8%</b><p class="muted">ይህ የRetracement ዞን ነው። የዋጋ መመለሻን ለማጥናት ይጠቅማል፤ የመግቢያ ዋስትና አይደለም።</p></div>
-<div class="check"><b>4. Candle Close Confirmation</b><p class="muted">የካንድል መዝጊያ ከመጠበቅ በፊት የሚታይ እንቅስቃሴ የተሟላ ማረጋገጫ አይደለም።</p></div>
+<div class="check"><label><input class="lesson-check" type="checkbox" data-lesson="h1_ema" style="width:auto;margin-right:8px"> <b>1. H1 EMA20 / EMA50</b></label><p class="muted">EMA20 እና EMA50 የአጠቃላይ አቅጣጫን ለማጥናት ይረዳሉ። ብቻቸውን የወደፊት ዋጋን አይተነብዩም።</p></div>
+<div class="check"><label><input class="lesson-check" type="checkbox" data-lesson="m5_pullback" style="width:auto;margin-right:8px"> <b>2. M5 Pullback</b></label><p class="muted">Pullback ማለት ከአጠቃላይ እንቅስቃሴ በተቃራኒ የሚታይ ጊዜያዊ የዋጋ እንቅስቃሴ ነው።</p></div>
+<div class="check"><label><input class="lesson-check" type="checkbox" data-lesson="fibonacci_zone" style="width:auto;margin-right:8px"> <b>3. Fibonacci 50%–61.8%</b></label><p class="muted">ይህ የRetracement ዞን ነው። የዋጋ መመለሻን ለማጥናት ይጠቅማል፤ የመግቢያ ዋስትና አይደለም።</p></div>
+<div class="check"><label><input class="lesson-check" type="checkbox" data-lesson="candle_close" style="width:auto;margin-right:8px"> <b>4. Candle Close Confirmation</b></label><p class="muted">የካንድል መዝጊያ ከመጠበቅ በፊት የሚታይ እንቅስቃሴ የተሟላ ማረጋገጫ አይደለም።</p></div>
 </div>
 <div class="card">
 <h2>Important Lesson</h2>
@@ -123,7 +144,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <label for="note">What did you learn today?</label>
 <textarea id="note" maxlength="500" placeholder="Write your learning note..."></textarea>
 <button class="primary" id="save">Save note</button>
-<p class="muted">Notes are saved on this device/browser only.</p>
+<p class="muted">Signed-in notes sync to your account. When signed out, notes stay on this device.</p>
 <div id="notes"></div>
 </div>
 </section>
@@ -145,8 +166,13 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <footer>SIGMA TRADER V3 · EDUCATIONAL USE ONLY · NO LIVE DATA · NO TRADE EXECUTION</footer>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+const SUPABASE_URL='https://ogqvefntybfwhelyzwrb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9z4tVYRbREh9cwDQXXhO-w_qMqoAyl8';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
 
 document.querySelectorAll('.tab').forEach(button=>{
 button.addEventListener('click',()=>{
@@ -216,6 +242,130 @@ notes.unshift(value);
 localStorage.setItem('sigmaNotesV3',JSON.stringify(notes.slice(0,50)));
 $('note').value='';
 renderNotes();
+});
+
+async function renderNotes(){
+const container=$('notes');
+container.replaceChildren();
+let notes=[];
+if(currentUser){
+const {data,error}=await db.from('journal_entries').select('id,title,content,created_at').order('created_at',{ascending:false}).limit(50);
+if(error){$('authMessage').textContent='Journal load error: '+error.message;return;}
+notes=data||[];
+}else{
+notes=getNotes().map((content,index)=>({id:String(index),content}));
+}
+notes.forEach((note,index)=>{
+const item=document.createElement('div');
+item.className='note';
+const content=document.createElement('p');
+content.textContent=note.content;
+const remove=document.createElement('button');
+remove.textContent='Delete note';
+remove.addEventListener('click',async()=>{
+if(currentUser){
+const {error}=await db.from('journal_entries').delete().eq('id',note.id);
+if(error){$('authMessage').textContent='Delete error: '+error.message;return;}
+}else{
+const local=getNotes();local.splice(index,1);
+localStorage.setItem('sigmaNotesV3',JSON.stringify(local));
+}
+await renderNotes();
+});
+item.append(content,remove);
+container.append(item);
+});
+}
+
+$('save').addEventListener('click',async()=>{
+const value=$('note').value.trim();
+if(!value)return;
+if(currentUser){
+const {error}=await db.from('journal_entries').insert({user_id:currentUser.id,title:'Learning Note',content:value});
+if(error){$('authMessage').textContent='Save error: '+error.message;return;}
+}else{
+const notes=getNotes();notes.unshift(value);
+localStorage.setItem('sigmaNotesV3',JSON.stringify(notes.slice(0,50)));
+}
+$('note').value='';
+await renderNotes();
+});
+
+function getLocalProgress(){
+try{return JSON.parse(localStorage.getItem('sigmaProgressV3')||'{}')||{};}catch(error){return {};}
+}
+function updateProgressUI(){
+const boxes=[...document.querySelectorAll('.lesson-check')];
+const done=boxes.filter(box=>box.checked).length;
+$('progress').style.width=(done/boxes.length*100)+'%';
+$('progressText').textContent=done+' of '+boxes.length+' concepts reviewed';
+}
+async function loadProgress(){
+let values={};
+if(currentUser){
+const {data,error}=await db.from('learning_progress').select('lesson_key,completed').eq('user_id',currentUser.id);
+if(error){$('authMessage').textContent='Progress load error: '+error.message;return;}
+(data||[]).forEach(row=>values[row.lesson_key]=row.completed);
+}else values=getLocalProgress();
+document.querySelectorAll('.lesson-check').forEach(box=>box.checked=!!values[box.dataset.lesson]);
+updateProgressUI();
+}
+document.querySelectorAll('.lesson-check').forEach(box=>{
+box.addEventListener('change',async()=>{
+const lesson_key=box.dataset.lesson;
+if(currentUser){
+const {error}=await db.from('learning_progress').upsert({
+user_id:currentUser.id,lesson_key,lesson_title:box.parentElement.innerText.trim(),
+completed:box.checked,completed_at:box.checked?new Date().toISOString():null
+},{onConflict:'user_id,lesson_key'});
+if(error){$('authMessage').textContent='Progress save error: '+error.message;box.checked=!box.checked;}
+}else{
+const values=getLocalProgress();values[lesson_key]=box.checked;
+localStorage.setItem('sigmaProgressV3',JSON.stringify(values));
+}
+updateProgressUI();
+});
+});
+
+function showAuthState(user){
+currentUser=user||null;
+$('authForm').hidden=!!user;
+$('signedInPanel').hidden=!user;
+$('signedInEmail').textContent=user?user.email:'';
+$('authMessage').textContent=user?'Signed in · Cloud sync enabled':'Not signed in · Local device storage';
+void renderNotes();
+void loadProgress();
+}
+$('signUpBtn').addEventListener('click',async()=>{
+const email=$('authEmail').value.trim(),password=$('authPassword').value;
+if(!email||password.length<8){$('authMessage').textContent='Enter a valid email and a password with at least 8 characters.';return;}
+$('authMessage').textContent='Creating account...';
+const {data,error}=await db.auth.signUp({email,password});
+if(error){$('authMessage').textContent=error.message;return;}
+$('authMessage').textContent=data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.';
+});
+$('signInBtn').addEventListener('click',async()=>{
+const email=$('authEmail').value.trim(),password=$('authPassword').value;
+if(!email||!password){$('authMessage').textContent='Enter your email and password.';return;}
+$('authMessage').textContent='Signing in...';
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error)$('authMessage').textContent=error.message;
+});
+$('signOutBtn').addEventListener('click',async()=>{
+const {error}=await db.auth.signOut();
+if(error)$('authMessage').textContent=error.message;
+});
+db.auth.onAuthStateChange((_event,session)=>{
+currentUser=session?.user||null;
+$('authForm').hidden=!!currentUser;
+$('signedInPanel').hidden=!currentUser;
+$('signedInEmail').textContent=currentUser?currentUser.email:'';
+$('authMessage').textContent=currentUser?'Signed in · Cloud sync enabled':'Not signed in · Local device storage';
+Promise.resolve().then(()=>{void renderNotes();void loadProgress();});
+});
+db.auth.getSession().then(({data,error})=>{
+if(error){$('authMessage').textContent='Auth connection error: '+error.message;return;}
+if(!currentUser)showAuthState(data.session?.user||null);
 });
 
 renderNotes();
