@@ -524,6 +524,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="tab" data-page="learn">Learning</button>
 <button class="tab" data-page="practice">Practice</button>
 <button class="tab" data-page="quiz">Quiz</button>
+<button class="tab" data-page="report">Report</button>
 <button class="tab" data-page="settings">Settings</button>
 </nav>
 <div class="page-content">
@@ -550,6 +551,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
     <button class="quick-action" type="button" data-target="learn"><i>▣</i><span><b>Learning Center</b><small>Continue lessons</small></span><strong>›</strong></button>
     <button class="quick-action" type="button" data-target="practice"><i>◎</i><span><b>Practice</b><small>Study scenarios</small></span><strong>›</strong></button>
     <button class="quick-action" type="button" data-target="quiz"><i>✓</i><span><b>Knowledge Quiz</b><small>Review knowledge</small></span><strong>›</strong></button>
+    <button class="quick-action" type="button" data-target="report"><i>▥</i><span><b>Performance Review</b><small>Learning progress summary</small></span><strong>›</strong></button>
     <button class="quick-action" type="button" data-target="settings"><i>⚙</i><span><b>Settings</b><small>Account preferences</small></span><strong>›</strong></button>
   </div>
 </div>
@@ -674,6 +676,35 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 
 </section>
 
+<section id="report" class="page">
+<div class="card">
+<h2>Performance Review</h2>
+<p class="muted">A summary of your educational activity. These figures measure learning progress, not trading performance or future results.</p>
+<div class="grid">
+<div class="metric">Lessons completed<b id="reportLessons">0</b></div>
+<div class="metric">Journal entries<b id="reportNotes">0</b></div>
+<div class="metric">Practice sessions<b id="reportPractice">0</b></div>
+<div class="metric">Quiz attempts<b id="reportAttempts">0</b></div>
+<div class="metric">Best quiz score<b id="reportBest">—</b></div>
+<div class="metric">Learning days<b id="reportDays">0</b></div>
+</div>
+<div class="bar"><span id="reportProgress" style="width:0%"></span></div>
+<p class="muted" id="reportProgressText">Learning progress: 0%</p>
+<button class="primary" id="refreshReport" type="button">Refresh summary</button>
+<button id="downloadReport" type="button">Download summary</button>
+<p class="muted" id="reportStatus" role="status">Your report will load when you sign in.</p>
+</div>
+<div class="card">
+<h2>Weekly Reflection</h2>
+<label for="reportBestTopic">Which topic did you understand best?</label>
+<textarea id="reportBestTopic" maxlength="1000" placeholder="Write your reflection..."></textarea>
+<label for="reportNeedsWork">Which topic needs more study?</label>
+<textarea id="reportNeedsWork" maxlength="1000" placeholder="Write your reflection..."></textarea>
+<button class="primary" id="saveReportReflection" type="button">Save reflection on this device</button>
+<p class="muted" id="reflectionStatus" role="status">Reflection is stored locally on this device.</p>
+</div>
+</section>
+
 <section id="settings" class="page">
 <div class="settings-head">
   <p class="settings-kicker">PERSONAL ACCOUNT</p>
@@ -765,6 +796,7 @@ const moduleTitles={
  learn:{title:'Learning Center',sub:'Step-by-step learning topics'},
  practice:{title:'Practice',sub:'Educational market-study exercises'},
  quiz:{title:'Knowledge Quiz',sub:'Questions and saved learning results'},
+ report:{title:'Performance Review',sub:'Your learning activity summary'},
  settings:{title:'Settings',sub:'Profile, preferences and account security'}
 };
 Object.entries(moduleTitles).forEach(([id,meta])=>{
@@ -955,6 +987,72 @@ updateProgressUI();
 });
 });
 
+
+async function renderPerformanceReport(){
+ const status=$('reportStatus');
+ if(!status)return;
+ status.textContent='Loading your learning summary...';
+ let progressRows=[],journalRows=[],practiceRows=[],quizRows=[];
+ try{
+  if(currentUser){
+   const results=await Promise.all([
+    db.from('learning_progress').select('lesson_key,completed').eq('user_id',currentUser.id),
+    db.from('journal_entries').select('id,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100),
+    db.from('practice_sessions').select('id,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100),
+    db.from('quiz_results').select('score,total_questions,completed_at').eq('user_id',currentUser.id).order('completed_at',{ascending:false}).limit(100)
+   ]);
+   const failed=results.find(x=>x.error);
+   if(failed){status.textContent='Report could not load: '+failed.error.message;return;}
+   progressRows=results[0].data||[];journalRows=results[1].data||[];practiceRows=results[2].data||[];quizRows=results[3].data||[];
+  }else{
+   const progress=getLocalProgress();
+   progressRows=Object.entries(progress).filter(([,v])=>v).map(([lesson_key])=>({lesson_key,completed:true}));
+   journalRows=readLocalArray('sigmaNotesV3').map(()=>({}));
+   practiceRows=readLocalArray('sigmaPracticeV3');
+   quizRows=readLocalArray('sigmaQuizV3');
+  }
+  const completed=progressRows.filter(x=>x.completed).length;
+  const pct=Math.round(completed/Math.max(5,progressRows.length,5)*100);
+  const scores=quizRows.filter(x=>Number(x.total_questions)>0).map(x=>Math.round(Number(x.score)/Number(x.total_questions)*100));
+  const dates=[...journalRows.map(x=>x.created_at),...practiceRows.map(x=>x.created_at),...quizRows.map(x=>x.completed_at)].filter(Boolean).map(x=>new Date(x).toDateString());
+  const uniqueDays=new Set(dates);
+  $('reportLessons').textContent=completed;
+  $('reportNotes').textContent=journalRows.length;
+  $('reportPractice').textContent=practiceRows.length;
+  $('reportAttempts').textContent=quizRows.length;
+  $('reportBest').textContent=scores.length?Math.max(...scores)+'%':'—';
+  $('reportDays').textContent=uniqueDays.size;
+  $('reportProgress').style.width=pct+'%';
+  $('reportProgressText').textContent='Learning progress: '+pct+'% ('+completed+' completed)';
+  status.textContent=currentUser?'Summary loaded from your account.':'Summary loaded from this device only.';
+ }catch(error){status.textContent='Report error: '+(error?.message||'Unknown error');}
+}
+$('refreshReport')?.addEventListener('click',()=>void renderPerformanceReport());
+$('saveReportReflection')?.addEventListener('click',()=>{
+ localStorage.setItem('sigmaReportReflection',JSON.stringify({
+  best:$('reportBestTopic').value.trim(),needs:$('reportNeedsWork').value.trim()
+ }));
+ $('reflectionStatus').textContent='Reflection saved on this device.';
+});
+const savedReportReflection=JSON.parse(localStorage.getItem('sigmaReportReflection')||'{}');
+if($('reportBestTopic'))$('reportBestTopic').value=savedReportReflection.best||'';
+if($('reportNeedsWork'))$('reportNeedsWork').value=savedReportReflection.needs||'';
+$('downloadReport')?.addEventListener('click',()=>{
+ const lines=['SIGMA TRADER — LEARNING SUMMARY',
+ 'Lessons completed: '+$('reportLessons').textContent,
+ 'Journal entries: '+$('reportNotes').textContent,
+ 'Practice sessions: '+$('reportPractice').textContent,
+ 'Quiz attempts: '+$('reportAttempts').textContent,
+ 'Best quiz score: '+$('reportBest').textContent,
+ 'Learning days: '+$('reportDays').textContent,
+ $('reportProgressText').textContent,
+ 'Educational use only — not trading performance or financial advice.'];
+ const blob=new Blob([lines.join('\\n')],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='sigma-trader-learning-summary.txt';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
 function showAuthState(user){
 currentUser=user||null;
 const signedIn=!!currentUser;
@@ -974,6 +1072,7 @@ void renderNotes();
 void loadProgress();
 void renderPracticeSessions();
 void renderQuizResults();
+void renderPerformanceReport();
 }
 }
 $('signUpBtn').addEventListener('click',async()=>{
