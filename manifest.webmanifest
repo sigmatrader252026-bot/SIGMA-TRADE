@@ -1,9 +1,13 @@
 {
+  "id": "./",
   "name": "SIGMA TRADER",
   "short_name": "SIGMA",
+  "description": "Private learning journal, study practice and progress tracker",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#101216",
-  "theme_color": "#101216",
-  "description": "Educational trading analysis and risk calculator"
+  "orientation": "any",
+  "background_color": "#080d14",
+  "theme_color": "#080d14",
+  "icons": [{"src":"./sigma-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
