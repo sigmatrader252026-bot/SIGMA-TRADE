@@ -14,9 +14,23 @@ body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,sans-serif}
 header{padding:22px 18px;background:linear-gradient(135deg,#171a20,#292115);border-bottom:1px solid var(--line)}
 h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:25px}
 header p{margin:5px 0;color:var(--muted);font-size:12px}
-main{max-width:760px;margin:auto;padding:14px}
+main{max-width:1180px;margin:auto;padding:14px}
 .notice{padding:12px;background:#282316;border-left:3px solid var(--gold);border-radius:8px;font-size:12px;color:#eadbb8}
-.tabs{display:flex;gap:7px;overflow-x:auto;margin:14px 0}
+.app-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+.tabs{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;position:sticky;top:14px}
+.tabs .tab{width:100%;text-align:left;white-space:normal;padding:12px 14px;border-radius:9px}
+.page-content{min-width:0}
+@media(max-width:640px){
+ main{padding:10px}
+ .app-layout{grid-template-columns:132px minmax(0,1fr);gap:8px}
+ .tabs{padding:7px;gap:6px;top:8px}
+ .tabs .tab{font-size:12px;padding:10px 7px;min-height:40px}
+ .page-content .card{padding:11px}
+ .brand-hero{min-height:240px;padding:16px 8px}
+}
+@media(min-width:641px) and (max-width:850px){
+ .app-layout{grid-template-columns:165px minmax(0,1fr);gap:12px}
+}
 button{font:inherit;border:1px solid #087cff;background:#087cff;color:white;padding:10px 13px;border-radius:10px;cursor:pointer;min-height:42px}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.tabs button{white-space:nowrap}
 .tab.active,.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
@@ -88,7 +102,8 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </div>
 
 <div id="appContent" hidden>
-<div class="tabs">
+<div class="app-layout">
+<nav class="tabs" aria-label="Main navigation">
 <button class="tab active" data-page="dashboard">Dashboard</button>
 <button class="tab" data-page="analysis">Analysis</button>
 <button class="tab" data-page="risk">Risk</button>
@@ -96,7 +111,8 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="tab" data-page="learn">Learning</button>
 <button class="tab" data-page="practice">Practice</button>
 <button class="tab" data-page="quiz">Quiz</button>
-</div>
+</nav>
+<div class="page-content">
 
 <section id="dashboard" class="page active">
 <div class="brand-hero" aria-label="SIGMA TRADER branded welcome board">
@@ -255,6 +271,8 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </section>
 
 <footer>SIGMA TRADER V3 · EDUCATIONAL USE ONLY · NO LIVE DATA · NO TRADE EXECUTION</footer>
+</div>
+</div>
 </div>
 </main>
 
