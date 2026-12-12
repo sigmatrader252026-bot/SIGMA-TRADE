@@ -561,6 +561,7 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 <button class="tab" data-page="practice">Practice</button>
 <button class="tab" data-page="quiz">Quiz</button>
 <button class="tab" data-page="report">Report</button>
+<button class="tab" data-page="liquidity">Liquidity Lab</button>
 <button class="tab" data-page="settings">Settings</button>
 </nav>
 <div class="page-content">
@@ -796,6 +797,63 @@ DEMO / EDUCATIONAL MODE. ይህ አፕ ከቀጥታ ገበያ ጋር አልተ�
 </div>
 </section>
 
+<section id="liquidity" class="page">
+<div class="card">
+<h2>Liquidity Mapping + Stop Hunt Detection</h2>
+<p class="muted">EDUCATIONAL MARKET STUDY · MANUAL / HISTORICAL DATA ONLY · NO LIVE FEED OR TRADE SIGNALS</p>
+<div class="grid">
+<div class="metric">Instrument<b>XAUUSD · GOLD</b></div>
+<div class="metric">Study sequence<b>H1 → M15 → M5</b></div>
+</div>
+<p class="muted">Chart levels are possible liquidity reference areas, not proof of where other traders placed stop-loss orders. Enter values from a completed chart candle; do not use an unfinished candle for confirmation.</p>
+</div>
+<div class="card">
+<h2>01 · Liquidity Map / የሊኩዊዲቲ ካርታ</h2>
+<label for="liqBias">H1 market context / የH1 አቅጣጫ</label>
+<select id="liqBias"><option value="neutral">Neutral / ግልጽ አይደለም</option><option value="bullish">Bullish / ወደ ላይ</option><option value="bearish">Bearish / ወደ ታች</option></select>
+<div class="grid">
+<div><label for="liqPrevHigh">Previous Day High</label><input id="liqPrevHigh" type="number" step="0.01" placeholder="e.g. 3750.00"></div>
+<div><label for="liqPrevLow">Previous Day Low</label><input id="liqPrevLow" type="number" step="0.01" placeholder="e.g. 3700.00"></div>
+<div><label for="liqEqualHighs">Equal Highs (comma-separated)</label><input id="liqEqualHighs" type="text" placeholder="3750.00, 3751.00, 3750.50"></div>
+<div><label for="liqEqualLows">Equal Lows (comma-separated)</label><input id="liqEqualLows" type="text" placeholder="3700.00, 3699.50, 3700.20"></div>
+<div><label for="liqSwingHigh">Latest confirmed Swing High</label><input id="liqSwingHigh" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="liqSwingLow">Latest confirmed Swing Low</label><input id="liqSwingLow" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="liqRoundStep">Psychological level interval</label><select id="liqRoundStep"><option value="10">10.00</option><option value="25">25.00</option><option value="50" selected>50.00</option><option value="100">100.00</option></select></div>
+<div><label for="liqCurrentPrice">Reference price (optional)</label><input id="liqCurrentPrice" type="number" step="0.01" placeholder="Current / historical close"></div>
+</div>
+<button class="primary" id="mapLiquidityBtn" type="button">Map liquidity areas</button>
+<div id="liquidityMapOutput" class="note" role="status" aria-live="polite">Enter available levels, then map. Leave unknown fields blank.</div>
+</div>
+<div class="card">
+<h2>02 · Stop Hunt / Liquidity Sweep Study</h2>
+<p class="muted">Use a completed M5 candle and previously confirmed reference levels. A wick through a level followed by a close back inside may be labelled a sweep candidate; it is not by itself a reversal confirmation.</p>
+<div class="grid">
+<div><label for="sweepPriorHigh">Prior confirmed swing high</label><input id="sweepPriorHigh" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="sweepPriorLow">Prior confirmed swing low</label><input id="sweepPriorLow" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="sweepCandleHigh">Completed candle high</label><input id="sweepCandleHigh" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="sweepCandleLow">Completed candle low</label><input id="sweepCandleLow" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="sweepCandleClose">Completed candle close</label><input id="sweepCandleClose" type="number" step="0.01" placeholder="Price"></div>
+<div><label for="sweepInternalHigh">M5 structure high for bullish close test</label><input id="sweepInternalHigh" type="number" step="0.01" placeholder="Optional price"></div>
+<div><label for="sweepInternalLow">M5 structure low for bearish close test</label><input id="sweepInternalLow" type="number" step="0.01" placeholder="Optional price"></div>
+</div>
+<button class="primary" id="detectSweepBtn" type="button">Analyze completed candle</button>
+<div id="sweepOutput" class="note" role="status" aria-live="polite">Enter candle values and prior swing levels to study a possible sweep.</div>
+</div>
+<div class="card">
+<h2>03 · SIGMA Confirmation Checklist</h2>
+<div class="check"><label><input id="liqCheckH1" type="checkbox" style="width:auto"> H1 direction reviewed / የH1 አቅጣጫ ተመርምሯል</label></div>
+<div class="check"><label><input id="liqCheckZone" type="checkbox" style="width:auto"> M15 liquidity reference identified / የM15 ደረጃ ተለይቷል</label></div>
+<div class="check"><label><input id="liqCheckSweep" type="checkbox" style="width:auto"> Completed M5 candle shows a sweep candidate / የM5 ሻማ ተመርምሯል</label></div>
+<div class="check"><label><input id="liqCheckStructure" type="checkbox" style="width:auto"> Candle-close BOS / CHoCH independently reviewed / የመዋቅር ማረጋገጫ ተመርምሯል</label></div>
+<div class="check"><label><input id="liqCheckFib" type="checkbox" style="width:auto"> Fibonacci 50–61.8% zone studied as context only / Fibonacci ተመልክቷል</label></div>
+<div class="check"><label><input id="liqCheckRisk" type="checkbox" style="width:auto"> Risk, invalidation and stop distance reviewed / ሪስክ ተመርምሯል</label></div>
+<p class="muted">Checklist completion does not create a trade signal. Your established rules remain: protect capital, wait for confirmation, maximum two trades per day during testing, and no setup means no trade.</p>
+</div>
+<div class="card">
+<h2>Method limitations / የዘዴው ገደቦች</h2>
+<p class="muted">This module uses values you enter. It does not connect to MT5, Exness, broker order books or live XAUUSD prices. Public candles cannot identify every trader's stop-loss. Equal highs/lows and sweeps are chart interpretations; false positives are possible. Validate definitions on historical data and demo only. No automatic order placement.</p>
+</div>
+</section>
 <section id="settings" class="page">
 <div class="settings-head">
   <p class="settings-kicker">PERSONAL ACCOUNT</p>
@@ -903,6 +961,7 @@ const moduleTitles={
  practice:{title:'Practice',sub:'Educational market-study exercises'},
  quiz:{title:'Knowledge Quiz',sub:'Questions and saved learning results'},
  report:{title:'Performance Review',sub:'Your learning activity summary'},
+ liquidity:{title:'Liquidity Mapping & Stop Hunt Detection',sub:'Educational XAUUSD liquidity study · H1 / M15 / M5'},
  settings:{title:'Settings',sub:'Profile, preferences and account security'}
 };
 Object.entries(moduleTitles).forEach(([id,meta])=>{
@@ -923,6 +982,39 @@ Object.entries(moduleTitles).forEach(([id,meta])=>{
  back.addEventListener('click',()=>showPage('dashboard'));
  bar.append(copy,back);
  section.prepend(bar);
+});
+
+
+// SIGMA Liquidity Lab — deterministic educational calculations using user-entered data only.
+function readNum(id){const el=$(id);if(!el||el.value.trim()==='')return null;const n=Number(el.value);return Number.isFinite(n)?n:null;}
+function readList(id){const raw=$(id)?.value||'';return raw.split(',').map(x=>Number(x.trim())).filter(x=>x!==''&&Number.isFinite(x));}
+function fmtPrice(n){return Number(n).toFixed(2);}
+function addMapGroup(out,label,values){if(values.length)out.push('<b>'+label+'</b><br>'+values.map(v=>fmtPrice(v)).join(' · '));}
+$('mapLiquidityBtn')?.addEventListener('click',()=>{
+ const out=[];
+ const ph=readNum('liqPrevHigh'),pl=readNum('liqPrevLow'),sh=readNum('liqSwingHigh'),sl=readNum('liqSwingLow');
+ const eqh=readList('liqEqualHighs'),eql=readList('liqEqualLows'),step=Number($('liqRoundStep').value);
+ addMapGroup(out,'BUY-SIDE REFERENCE AREAS · possible liquidity above highs',[...(ph===null?[]:[ph]),...(sh===null?[]:[sh]),...eqh].sort((a,b)=>a-b));
+ addMapGroup(out,'SELL-SIDE REFERENCE AREAS · possible liquidity below lows',[...(pl===null?[]:[pl]),...(sl===null?[]:[sl]),...eql].sort((a,b)=>a-b));
+ const price=readNum('liqCurrentPrice');
+ if(price!==null&&step>0){const round=Math.round(price/step)*step;out.push('<b>Nearest psychological reference</b><br>'+fmtPrice(round)+' (interval '+step.toFixed(2)+')');}
+ const bias=$('liqBias').value;
+ out.unshift('<b>H1 context:</b> '+({bullish:'Bullish',bearish:'Bearish',neutral:'Neutral / unclear'}[bias]));
+ $('liquidityMapOutput').innerHTML=out.length>1?out.join('<br><br>'):'Enter at least one valid price level to create a map.';
+});
+$('detectSweepBtn')?.addEventListener('click',()=>{
+ const priorH=readNum('sweepPriorHigh'),priorL=readNum('sweepPriorLow'),high=readNum('sweepCandleHigh'),low=readNum('sweepCandleLow'),close=readNum('sweepCandleClose'),internalH=readNum('sweepInternalHigh'),internalL=readNum('sweepInternalLow');
+ const output=[];
+ if([high,low,close].some(v=>v===null)||high<low||close>high||close<low){$('sweepOutput').textContent='Please enter valid completed-candle values: Low ≤ Close ≤ High.';return;}
+ const sellSweep=priorH!==null&&high>priorH&&close<priorH;
+ const buySweep=priorL!==null&&low<priorL&&close>priorL;
+ if(sellSweep)output.push('<b>BUY-SIDE SWEEP CANDIDATE</b>: candle high exceeded the prior swing high and closed back below it.');
+ if(buySweep)output.push('<b>SELL-SIDE SWEEP CANDIDATE</b>: candle low moved below the prior swing low and closed back above it.');
+ if(!sellSweep&&!buySweep)output.push('<b>No sweep condition detected</b> from the entered levels and completed candle.');
+ if(buySweep&&internalH!==null)output.push(close>internalH?'Bullish structure-close condition: met against the entered internal high.':'Bullish structure-close condition: not met.');
+ if(sellSweep&&internalL!==null)output.push(close<internalL?'Bearish structure-close condition: met against the entered internal low.':'Bearish structure-close condition: not met.');
+ output.push('This is a mechanical pattern check, not proof of institutional activity, not a prediction, and not a trade instruction.');
+ $('sweepOutput').innerHTML=output.join('<br><br>');
 });
 
 function showPage(pageId){
